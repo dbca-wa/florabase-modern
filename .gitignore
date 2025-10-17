@@ -1,0 +1,42 @@
+# General
+.DS_Store
+*.DS_Store
+*.env
+*.env.staging
+*.env.production
+.env
+.jarids-todos
+.legacy-reference
+*.unlighthouse/*
+
+
+# Frontend
+node_modules
+dist
+
+
+# Backend
+backend/files/
+staticfiles
+
+publish-ghcr.yaml
+docker-compose.yml
+docker-compose.yaml
+
+
+# *.csv
+*.DS_Store
+*.dump
+*.sql
+*.env
+*.production
+*.staging
+*.tex
+*.out
+*.toc
+*.aux
+*django_session.csv
+*reversion_version.csv
+*requestsMeta.txt
+
+

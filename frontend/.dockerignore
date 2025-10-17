@@ -1,0 +1,74 @@
+*.env
+.DS_Store
+*.DS_Store
+backend/ETL/
+backend/files/
+node_modules
+dist
+dist-ssr
+*.local
+funny.txt
+structure.txt
+analytics.service.ts
+.env
+DummyREADME.md
+.DS_Store
+*.DS_Store
+*.env
+*.env.staging
+*.env.production
+.env
+.jarids-todos
+.legacy-reference
+*.unlighthouse/*
+
+
+# Version control
+.git
+.gitignore
+.github
+
+# Environments and secrets
+.env
+.env.*
+*.env
+
+# JavaScript/TypeScript
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+coverage/
+.pnp
+.pnp.js
+.turbo
+
+# Build outputs
+/dist/
+/build/
+/.next/
+/.nuxt/
+/.output/
+
+# Development/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker
+.dockerignore
+Dockerfile*
+docker-compose*
+
+# Test files
+/coverage/
+/.nyc_output/
+/cypress/videos/
+/cypress/screenshots/
+
+# Other
+README.md
+LICENSE

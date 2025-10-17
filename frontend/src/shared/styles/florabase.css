@@ -1,0 +1,175 @@
+/* FloraBase Colors and Essential Styling - Clean Version */
+
+:root {
+	/* Original FloraBase Colors - EXACT values from compiled CSS */
+	--fb-primary: #3f84e5;
+	--fb-secondary: #666666;
+	--fb-success: #3abb56;
+	--fb-danger: #b20d30;
+	--fb-warning: #c17817;
+	--fb-info: #5d98e9;
+	--fb-light: #f8f9fa;
+	--fb-dark: #000501;
+	--fb-brand: #729e62;
+	--fb-brand-50: rgba(114, 158, 98, 0.5);
+	--fb-brand-25: rgba(114, 158, 98, 0.25);
+	--fb-brand-subtle: #f4f7f2;
+	--fb-highlight: #f3f48e;
+	--fb-secondary-light: #cccccc;
+	--fb-secondary-lighter: #d6d6d6;
+	--fb-secondary-lightest: #e0e0e0;
+
+	/* Font families from compiled CSS */
+	--fb-font-sans: "Open Sans", arial, helvetica, "Liberation Sans", sans-serif;
+	--fb-font-headings: "Cabin", arial, helvetica, "Liberation Sans", sans-serif;
+	--fb-font-mono: "Source Code Pro", SFMono-Regular, Menlo, Monaco, Consolas,
+		"Liberation Mono", "Courier New", monospace;
+
+	/* Border radius from compiled CSS */
+	--fb-border-radius: 0.1rem;
+	--fb-border-radius-sm: 0.05rem;
+	--fb-border-radius-lg: 0.2rem;
+
+	/* Override Tailwind CSS variables to match FloraBase */
+	--primary: var(--fb-primary);
+	--primary-foreground: #ffffff;
+	--secondary: var(--fb-secondary);
+	--secondary-foreground: #ffffff;
+	--destructive: var(--fb-danger);
+	--destructive-foreground: #ffffff;
+	--muted: var(--fb-secondary-light);
+	--muted-foreground: var(--fb-secondary);
+	--accent: var(--fb-brand-subtle);
+	--accent-foreground: var(--fb-dark);
+	--popover: #ffffff;
+	--popover-foreground: var(--fb-dark);
+	--card: #ffffff;
+	--card-foreground: var(--fb-dark);
+	--border: var(--fb-secondary-lighter);
+	--input: var(--fb-secondary-lighter);
+	--ring: var(--fb-primary);
+	--background: #fdfdfd;
+	--foreground: var(--fb-dark);
+	--radius: 0.1rem;
+}
+
+/* Base styling - colors only */
+.fb-brand {
+	background-color: var(--fb-brand);
+}
+
+.fb-primary {
+	background-color: var(--fb-primary);
+}
+
+.fb-secondary {
+	background-color: var(--fb-secondary);
+}
+
+.fb-success {
+	background-color: var(--fb-success);
+}
+
+.fb-danger {
+	background-color: var(--fb-danger);
+}
+
+.fb-warning {
+	background-color: var(--fb-warning);
+}
+
+.fb-info {
+	background-color: var(--fb-info);
+}
+
+.fb-light {
+	background-color: var(--fb-light);
+}
+
+.fb-dark {
+	background-color: var(--fb-dark);
+}
+
+.fb-brand-subtle {
+	background-color: var(--fb-brand-subtle);
+}
+
+/* ADDITIONAL ADDED STYLES FOR IMPROVING (above has removed positional styles due to impact on layout) */
+
+/* Mobile-stable header positioning */
+.header-fixed {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0;
+	right: 0;
+	z-index: 9999;
+	height: 3.5rem; /* 56px - matches h-14 */
+	/* Prevent mobile browser viewport changes from affecting position */
+	transform: translate3d(0, 0, 0);
+	-webkit-transform: translate3d(0, 0, 0);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+html,
+body {
+	/* background-color: var(--fb-brand); */
+}
+
+/* Mobile browser viewport height fix */
+:root {
+	/* Use the stable viewport units when available */
+	--viewport-height: 100vh;
+	--header-height: 56px; /* h-14 */
+}
+
+@supports (height: 100svh) {
+	:root {
+		--viewport-height: 100svh; /* Small viewport height - excludes mobile browser UI */
+	}
+}
+
+/* Prevent mobile browser zoom/scroll issues with fixed headers */
+body {
+	/* Prevent horizontal scrolling */
+	overflow-x: hidden;
+	/* Ensure consistent font size on mobile */
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+}
+
+/* Enhanced fixed header for mobile stability */
+.mobile-stable-header {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	z-index: 9999 !important;
+
+	/* Prevent mobile browser viewport changes from affecting position */
+	transform: translate3d(0, 0, 0);
+	-webkit-transform: translate3d(0, 0, 0);
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+
+	/* Ensure header stays on top during mobile scrolling */
+	will-change: transform;
+	-webkit-will-change: transform;
+}
+
+/* Prevent touch scrolling issues on iOS */
+@media (max-width: 768px) {
+	.mobile-stable-header {
+		/* iOS Safari fix for position fixed */
+		-webkit-backface-visibility: hidden;
+		-webkit-perspective: 1000;
+		-webkit-transform: translate3d(0, 0, 0);
+		-webkit-transform-style: preserve-3d;
+	}
+
+	/* Prevent content from jumping when address bar shows/hides */
+	body {
+		min-height: var(--viewport-height);
+		position: relative;
+	}
+}
