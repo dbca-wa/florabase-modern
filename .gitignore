@@ -1,6 +1,7 @@
 # General
 .DS_Store
 .vs_code
+.vscode
 *.DS_Store
 *.env
 *.env.staging
