@@ -44,6 +44,23 @@ bun install
 bun run dev
 ```
 
+Copy `.env.example` to `.env.local` first. Two data modes are available:
+
+-   **Mock API** (default in `.env.example`): set `VITE_USE_MOCK=true` to run
+    against the in-browser mock (MSW) with seeded fixtures. No backend needed.
+    A "Mock API enabled" line is logged to the console on startup.
+-   **Real backend**: set `VITE_USE_MOCK=false` (or leave it unset) and point
+    `VITE_DEV_BACKEND_API_URL` at the running API. The same requests then hit the
+    real backend with no code change.
+
+### Testing
+
+```bash
+bun run test
+```
+
+Tests run against the same mock handlers used in the browser.
+
 ### Build
 
 ```bash

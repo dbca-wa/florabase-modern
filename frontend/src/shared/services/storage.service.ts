@@ -89,6 +89,10 @@ class StorageService {
 	}
 
 	getItem<T>(key: string): T | null {
+		// No web storage in this context (e.g. server/test tick) - treat as empty.
+		if (typeof localStorage === "undefined" || !localStorage?.getItem) {
+			return null;
+		}
 		try {
 			const storageKey = this.getStorageKey(key);
 			const stored = localStorage.getItem(storageKey);
