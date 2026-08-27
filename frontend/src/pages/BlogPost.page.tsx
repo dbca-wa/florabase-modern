@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import { cn } from "@/shared/utils";
 import { Button } from "@/shared/components/ui/button";
 import {

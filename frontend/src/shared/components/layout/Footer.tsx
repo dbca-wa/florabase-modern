@@ -1,7 +1,7 @@
 import { useUIStore } from "@/app/providers/store.provider";
 import { cn } from "@/shared/utils";
 import { observer } from "mobx-react-lite";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Button } from "../ui";
 
 const Links = observer(() => {

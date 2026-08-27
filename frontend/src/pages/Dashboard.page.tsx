@@ -1,6 +1,6 @@
 import LatestPosts from "@/features/blog/components/LatestPosts";
 import { Button } from "@/shared/components/ui";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const Preamble = () => {
 	return (

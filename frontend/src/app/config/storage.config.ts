@@ -5,7 +5,11 @@ export const STORAGE_CONFIG = {
 		// UI State
 		THEME: "florabase_theme",
 
-		// AUTH_TOKEN: "florabase_auth_token",
+		// Auth tokens (used by the shared apiClient auth seam; populated once the
+		// auth layer wires real credentials)
+		ACCESS_TOKEN: "florabase_access_token",
+		REFRESH_TOKEN: "florabase_refresh_token",
+
 		// USER_PREFERENCES: "florabase_user_preferences",
 		// SEARCH_HISTORY: "florabase_search_history",
 	},

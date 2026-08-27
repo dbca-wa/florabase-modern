@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Button } from "@/shared/components/ui/button";
 
 const Error404: React.FC = () => {

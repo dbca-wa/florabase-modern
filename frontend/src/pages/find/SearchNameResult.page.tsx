@@ -1,5 +1,5 @@
 import React from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams, Link } from "react-router";
 import { Button } from "@/shared/components/ui/button";
 
 interface SearchResultEntry {

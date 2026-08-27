@@ -7,7 +7,7 @@ import { FaLeaf } from "react-icons/fa6";
 import { PiPlantFill } from "react-icons/pi";
 import { LuSquareDashed } from "react-icons/lu";
 import { cn } from "@/shared/utils";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useMemo } from "react";
 
 // Types

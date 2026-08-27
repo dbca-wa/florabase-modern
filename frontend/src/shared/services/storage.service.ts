@@ -192,6 +192,32 @@ class StorageService {
 		sessionStorage.clear();
 	}
 
+	// Auth token accessors.
+	//
+	// These back the shared apiClient's authentication seam. Florabase's real
+	// authentication scheme is established later (it is expected to be
+	// session/cookie based like the legacy app), so these accessors currently
+	// operate on optional stored tokens and safely return null when none exist.
+	// The apiClient therefore attaches no auth header until the auth layer wires
+	// real credentials.
+	getAccessToken(): string | null {
+		return this.getItem<string>(STORAGE_CONFIG.KEYS.ACCESS_TOKEN);
+	}
+
+	getRefreshToken(): string | null {
+		return this.getItem<string>(STORAGE_CONFIG.KEYS.REFRESH_TOKEN);
+	}
+
+	setTokens(accessToken: string, refreshToken: string): void {
+		this.setItem(STORAGE_CONFIG.KEYS.ACCESS_TOKEN, accessToken);
+		this.setItem(STORAGE_CONFIG.KEYS.REFRESH_TOKEN, refreshToken);
+	}
+
+	clearTokens(): void {
+		this.removeItem(STORAGE_CONFIG.KEYS.ACCESS_TOKEN);
+		this.removeItem(STORAGE_CONFIG.KEYS.REFRESH_TOKEN);
+	}
+
 	// Theme helpers (since you're starting with this)
 	setTheme(theme: string): void {
 		this.setItem(STORAGE_CONFIG.KEYS.THEME, theme, {

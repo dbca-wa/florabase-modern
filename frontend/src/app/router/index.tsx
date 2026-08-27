@@ -57,7 +57,7 @@ import SignUpPage from "@/pages/auth/SignUp.page";
 import ForgotPasswordPage from "@/pages/auth/ForgotPassword.page";
 
 // Protected Pages
-import SearchHerbariumPage from "@/pages/find/SearchHerbariumPage";
+import SearchHerbariumPage from "@/pages/find/SearchHerbarium.page";
 import AccountPage from "@/pages/account/Account.page";
 import AccountEmailPage from "@/pages/account/AccountEmail.page";
 import AccountPasswordPage from "@/pages/account/AccountPassword.page";

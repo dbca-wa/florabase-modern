@@ -3,7 +3,7 @@ import { observer } from "mobx-react-lite";
 import { FaSignInAlt } from "react-icons/fa";
 import { ImCross } from "react-icons/im";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Button } from "../ui";
 import {
 	DropdownMenu,

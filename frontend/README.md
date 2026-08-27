@@ -8,9 +8,10 @@ React application built with Vite, TypeScript, Tailwind CSS v4, and shadcn/ui.
 -   **Vite** for build tooling and development server
 -   **Tailwind CSS v4** for styling
 -   **shadcn/ui** for UI components
--   **React Router** for routing (to be added)
--   **TanStack Query** for data fetching (to be added)
--   **Zustand** for state management (to be added)
+-   **React Router** for routing
+-   **TanStack Query** for server state and data fetching
+-   **MobX** for client-side state management
+-   **axios** as the HTTP client, wrapped by a shared `apiClient`
 
 ## Project Structure
 

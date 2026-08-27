@@ -29,7 +29,9 @@ export interface PaginationParams {
 	offset?: number;
 }
 
-export interface PaginatedResponse<T> {
+// Generic pagination envelope (client-shaped). The Django-aligned
+// PaginatedResponse used by the API client is declared further below.
+export interface EnvelopePaginatedResponse<T> {
 	data: T[];
 	pagination: {
 		page: number;
@@ -44,20 +46,21 @@ export interface PaginatedResponse<T> {
 // Search and filtering
 export interface SearchParams {
 	query?: string;
-	filters?: Record<string, any>;
+	filters?: Record<string, unknown>;
 	sort?: string;
 	order?: "asc" | "desc";
 }
 
-// Common API response patterns
-export interface ApiResponse<T> {
+// Generic response envelope. The Django-aligned ApiResponse used by the API
+// client is declared further below.
+export interface EnvelopeResponse<T> {
 	data: T;
 	message?: string;
 	status: number;
 }
 
-export interface ApiListResponse<T> extends ApiResponse<T[]> {
-	pagination?: PaginatedResponse<T>["pagination"];
+export interface ApiListResponse<T> extends EnvelopeResponse<T[]> {
+	pagination?: EnvelopePaginatedResponse<T>["pagination"];
 }
 
 // Request configuration
@@ -111,7 +114,7 @@ export interface RequestMetadata {
 }
 
 // Utility types for API endpoints
-export type EndpointFunction<T = string> = (...args: any[]) => T;
+export type EndpointFunction<T = string> = (...args: unknown[]) => T;
 export type ApiEndpoint = string | EndpointFunction;
 
 // Error codes that your app might use

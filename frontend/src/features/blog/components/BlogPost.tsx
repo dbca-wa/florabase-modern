@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { formatDisplayDate, getBlogPostDisplay, getPostKind } from "../utils";
 import { GhostPost } from "../types";
 import { Button } from "@/shared/components/ui";

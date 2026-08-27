@@ -2,7 +2,7 @@ import { ReactNode, useState, useCallback } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
 import { StoreProvider, useUIStore } from "./store.provider";
-// import { QueryProvider } from "./query.provider";
+import { QueryProvider } from "./query.provider";
 import { Toaster } from "@/shared/components/ui/sonner";
 import { ErrorBoundary } from "@/shared/components/feedback/ErrorBoundary";
 import { observer } from "mobx-react-lite";
@@ -77,12 +77,14 @@ const AppContent = ({ children }: RootProviderProps) => {
 		<div className={cn("dark:bg-gray-900 bg-gray-50")}>
 			<ErrorBoundary>
 				<HelmetProvider>
-					{/* <QueryProvider> */}
-					<TooltipProvider>
-						<LoadingOrchestrator>{children}</LoadingOrchestrator>
-						<Toaster />
-					</TooltipProvider>
-					{/* </QueryProvider> */}
+					<QueryProvider>
+						<TooltipProvider>
+							<LoadingOrchestrator>
+								{children}
+							</LoadingOrchestrator>
+							<Toaster />
+						</TooltipProvider>
+					</QueryProvider>
 				</HelmetProvider>
 			</ErrorBoundary>
 		</div>
