@@ -68,6 +68,12 @@ export interface NuytsiaHome {
 	volumes: NuytsiaVolume[];
 }
 
+/** An issue paired with the articles it contains. */
+export interface NuytsiaIssueDetail {
+	issue: NuytsiaIssue;
+	articles: NuytsiaArticle[];
+}
+
 export type NuytsiaAuthorsResponse = NuytsiaAuthor[];
 export type FloraStatisticsResponse = FloraStatistics;
 

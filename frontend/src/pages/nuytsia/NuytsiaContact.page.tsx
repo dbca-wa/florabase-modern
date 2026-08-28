@@ -4,6 +4,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/shared/components/ui/card";
+import { NuytsiaSidebar } from "./components/NuytsiaSidebar";
 
 const NuytsiaContactPage = () => {
 	const journalCoverImage = "/images/nuytsia-cover.jpg";
@@ -209,119 +210,6 @@ const NuytsiaContactPage = () => {
 				</div>
 			</div>
 		</div>
-	);
-};
-
-// Nuytsia Sidebar Component (reused)
-const NuytsiaSidebar = ({
-	journalCoverImage,
-	currentPage,
-}: {
-	journalCoverImage: string;
-	currentPage?: string;
-}) => {
-	return (
-		<Card className="bg-light mt-5 mt-lg-0">
-			<img
-				src={journalCoverImage}
-				className="img-fluid card-img-top"
-				title="Current issue of Nuytsia"
-				alt="Nuytsia journal cover"
-				onError={(e) => {
-					// Fallback for missing image
-					e.currentTarget.src =
-						"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OdXl0c2lhIENvdmVyPC90ZXh0Pjwvc3ZnPg==";
-				}}
-			/>
-
-			<div className="list-group list-group-flush border-top-0">
-				<a
-					href="/nuytsia/"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-index" ? "active" : ""
-					}`}
-				>
-					<em>Nuytsia</em> Home
-				</a>
-				<a
-					href="/nuytsia/current"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-current" ? "active" : ""
-					}`}
-				>
-					Current Issue
-				</a>
-				<a
-					href="/nuytsia/issues"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-issues" ? "active" : ""
-					}`}
-				>
-					All Issues
-				</a>
-				<a
-					href="/nuytsia/search"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-search" ? "active" : ""
-					}`}
-				>
-					<strong>Search</strong> <em>Nuytsia</em>
-				</a>
-				<a
-					href="/nuytsia/authors"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-authors" ? "active" : ""
-					}`}
-				>
-					For Authors
-				</a>
-				<a
-					href="/nuytsia/resources"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-resources" ? "active" : ""
-					}`}
-				>
-					Other Resources
-				</a>
-				<a
-					href="/nuytsia/contact"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-contact" ? "active" : ""
-					}`}
-				>
-					Contact <em>Nuytsia</em>
-				</a>
-			</div>
-
-			<div className="d-flex mx-3 my-2">
-				<div className="flex-shrink-0">
-					<a
-						className="text-reset"
-						href="/nuytsia/news"
-						title="Publication Alert news feed"
-					>
-						<i className="fa-solid fa-square-rss fa-2x"></i>
-					</a>
-				</div>
-				<div className="flex-grow-1 ms-3">
-					Subscribe to our{" "}
-					<a href="/nuytsia/news" className="text-blue-600 underline">
-						<strong>Publication Alert</strong> news feed
-					</a>
-					.
-					<span className="small">
-						(
-						<a
-							href="https://en.wikipedia.org/wiki/Web_feed"
-							className="text-blue-600 underline"
-						>
-							What is this?
-						</a>
-						)
-					</span>
-				</div>
-			</div>
-		</Card>
 	);
 };
 

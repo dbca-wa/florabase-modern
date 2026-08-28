@@ -1,5 +1,6 @@
-import { useState } from "react";
 import { useNavigate } from "react-router";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/shared/utils";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
@@ -9,6 +10,13 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/shared/components/ui/card";
+import {
+	useSubmitContact,
+	contactSchema,
+	contactDefaults,
+	type ContactInput,
+	type ContactOutput,
+} from "@/features/help";
 
 const helpNavItems = [
 	{
@@ -80,9 +88,7 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -97,59 +103,29 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 	);
 };
 
-interface FormData {
-	realName: string;
-	email: string;
-	message: string;
-}
-
 const HelpMailPage = () => {
 	const navigate = useNavigate();
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [formData, setFormData] = useState<FormData>({
-		realName: "",
-		email: "",
-		message: "",
+	const submitContact = useSubmitContact();
+
+	const {
+		register,
+		handleSubmit,
+		formState: { errors },
+	} = useForm<ContactInput, unknown, ContactOutput>({
+		resolver: zodResolver(contactSchema),
+		defaultValues: contactDefaults,
 	});
 
-	const handleInputChange = (field: keyof FormData, value: string) => {
-		setFormData((prev) => ({
-			...prev,
-			[field]: value,
-		}));
-	};
-
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-		setIsSubmitting(true);
-
-		try {
-			// TODO: Implement actual form submission
-			console.log("Form submission:", formData);
-
-			// Simulate API call
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-
-			// Navigate to success page or show success message
-			alert(
-				"Your message has been sent. We appreciate that you have taken the time to contribute to FloraBase."
-			);
-			navigate("/help");
-		} catch (error) {
-			console.error("Form submission error:", error);
-			alert(
-				"Unfortunately, we're having trouble sending email right now. We were unable to send the message as an email for an unknown reason. We will attend to this fault as soon as we can."
-			);
-		} finally {
-			setIsSubmitting(false);
-		}
+	const onSubmit = (values: ContactOutput) => {
+		submitContact.mutate(values, {
+			onSuccess: () => navigate("/help"),
+		});
 	};
 
 	return (
 		<div className="container mx-auto px-4 py-6">
 			<main id="main-content" className="space-y-8">
 				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-					{/* Main content */}
 					<div className="lg:col-span-3">
 						<div className="space-y-6">
 							<div className="prose max-w-none">
@@ -163,24 +139,16 @@ const HelpMailPage = () => {
 							</div>
 
 							<form
-								onSubmit={handleSubmit}
+								onSubmit={handleSubmit(onSubmit)}
 								className="space-y-6"
 								noValidate
 							>
-								<input
-									type="hidden"
-									name="id"
-									value="general"
-								/>
-
-								{/* Message Details Fieldset */}
 								<fieldset className="mb-3">
 									<legend className="text-lg font-semibold mb-4 pb-2 border-b border-gray-200">
 										Message Details
 									</legend>
 
 									<div className="space-y-4">
-										{/* Real Name */}
 										<div className="space-y-2">
 											<label
 												htmlFor="realName"
@@ -193,22 +161,28 @@ const HelpMailPage = () => {
 											</label>
 											<Input
 												id="realName"
-												name="realName"
 												type="text"
-												required
-												value={formData.realName}
-												onChange={(e) =>
-													handleInputChange(
-														"realName",
-														e.target.value
-													)
+												aria-invalid={!!errors.realName}
+												aria-describedby={
+													errors.realName
+														? "realName-error"
+														: undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your full name"
+												{...register("realName")}
 											/>
+											{errors.realName && (
+												<p
+													id="realName-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.realName.message}
+												</p>
+											)}
 										</div>
 
-										{/* Email */}
 										<div className="space-y-2">
 											<label
 												htmlFor="email"
@@ -221,22 +195,28 @@ const HelpMailPage = () => {
 											</label>
 											<Input
 												id="email"
-												name="email"
 												type="email"
-												required
-												value={formData.email}
-												onChange={(e) =>
-													handleInputChange(
-														"email",
-														e.target.value
-													)
+												aria-invalid={!!errors.email}
+												aria-describedby={
+													errors.email
+														? "email-error"
+														: undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your email address"
+												{...register("email")}
 											/>
+											{errors.email && (
+												<p
+													id="email-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.email.message}
+												</p>
+											)}
 										</div>
 
-										{/* Message */}
 										<div className="space-y-2">
 											<label
 												htmlFor="message"
@@ -249,15 +229,12 @@ const HelpMailPage = () => {
 											</label>
 											<textarea
 												id="message"
-												name="message"
-												required
 												rows={8}
-												value={formData.message}
-												onChange={(e) =>
-													handleInputChange(
-														"message",
-														e.target.value
-													)
+												aria-invalid={!!errors.message}
+												aria-describedby={
+													errors.message
+														? "message-error"
+														: undefined
 												}
 												className={cn(
 													"w-full min-h-[176px] touch-manipulation px-3 py-2 border border-gray-300 rounded-md",
@@ -265,28 +242,29 @@ const HelpMailPage = () => {
 													"resize-vertical"
 												)}
 												placeholder="Please enter your message, inquiry, or feedback about FloraBase"
+												{...register("message")}
 											/>
+											{errors.message && (
+												<p
+													id="message-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.message.message}
+												</p>
+											)}
 										</div>
 									</div>
 								</fieldset>
 
-								{/* CAPTCHA placeholder - In production, this would be Cloudflare Turnstile */}
-								<div className="mb-3 p-4 bg-gray-50 border border-gray-200 rounded-md">
-									<p className="text-sm text-gray-600">
-										CAPTCHA verification would appear here
-										in production
-									</p>
-								</div>
-
-								{/* Submit Button */}
 								<fieldset className="submit">
 									<div className="form-group">
 										<Button
 											type="submit"
-											disabled={isSubmitting}
+											disabled={submitContact.isPending}
 											className="btn btn-primary min-h-[44px] touch-manipulation px-8 py-3"
 										>
-											{isSubmitting
+											{submitContact.isPending
 												? "Submitting..."
 												: "Submit"}
 										</Button>
@@ -296,7 +274,6 @@ const HelpMailPage = () => {
 						</div>
 					</div>
 
-					{/* Sidebar - Help Navigation */}
 					<div className="lg:col-span-1">
 						<HelpNavigation className="sticky top-6" />
 					</div>

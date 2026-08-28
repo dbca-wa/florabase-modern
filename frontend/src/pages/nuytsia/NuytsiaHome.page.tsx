@@ -1,42 +1,17 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent } from "@/shared/components/ui/card";
+import { useNuytsiaHome } from "@/features/nuytsia";
+import { NuytsiaSidebar } from "./components/NuytsiaSidebar";
+import { formatPublishedDate } from "./nuytsia.format";
 
 const NuytsiaHomePage = () => {
 	const [showExtras, setShowExtras] = useState(false);
+	const { data, isLoading, isError } = useNuytsiaHome();
 
-	// Mock data - in real app this would come from API
-	const currentIssue = {
-		publication_date: "15 December 2023",
-		articles: [
-			{
-				id: 1,
-				title_html:
-					"New species of <em>Eucalyptus</em> (Myrtaceae) from the Pilbara region of Western Australia",
-				authors_reference: "M.D. Barrett, K.R. Thiele & M.G. Neyland",
-				has_abstract: true,
-				has_pdf: true,
-				is_corrigendum: false,
-				is_short_communication: false,
-				abstract:
-					"Three new species of <em>Eucalyptus</em> are described from the Pilbara region of Western Australia...",
-			},
-			{
-				id: 2,
-				title_html:
-					"A taxonomic revision of <em>Acacia</em> sect. <em>Phyllodineae</em> (Leguminosae: Mimosoideae) in Western Australia",
-				authors_reference: "B.R. Maslin & J.T. Hunter",
-				has_abstract: true,
-				has_pdf: true,
-				is_corrigendum: false,
-				is_short_communication: false,
-				abstract:
-					"A comprehensive taxonomic revision of <em>Acacia</em> section <em>Phyllodineae</em> in Western Australia...",
-			},
-		],
-	};
-
-	const journalCoverImage = "/images/nuytsia-cover.jpg"; // Mock image path
+	const currentIssue = data?.current_issue ?? null;
+	const journalCoverImage = "/images/nuytsia-cover.jpg";
 
 	return (
 		<div className="container mt-5">
@@ -163,256 +138,51 @@ const NuytsiaHomePage = () => {
 						New to <em>Nuytsia</em>
 					</h2>
 
-					{currentIssue.articles.length > 0 ? (
+					{isLoading && <p>Loading the latest issue…</p>}
+
+					{isError && (
+						<p>The latest issue could not be loaded right now.</p>
+					)}
+
+					{!isLoading && !isError && currentIssue && (
 						<div>
+							{currentIssue.published_date && (
+								<p className="mb-3">
+									Published on{" "}
+									{formatPublishedDate(
+										currentIssue.published_date
+									)}
+									.
+								</p>
+							)}
 							<p className="mb-3">
-								Published on {currentIssue.publication_date}.
+								Browse the latest articles in the current issue.
 							</p>
-							{currentIssue.articles.map((article) => (
-								<ArticleSummary
-									key={article.id}
-									article={article}
-								/>
-							))}
+							<Button asChild variant="outline">
+								<Link
+									to={`/nuytsia/issues/${currentIssue.id}`}
+									className="min-h-[44px] touch-manipulation"
+								>
+									View current issue
+								</Link>
+							</Button>
 						</div>
-					) : (
+					)}
+
+					{!isLoading && !isError && !currentIssue && (
 						<p>There were no records found for your search.</p>
 					)}
 				</main>
 
 				{/* Sidebar */}
 				<div className="col-lg-4 order-2 order-lg-1">
-					<NuytsiaSidebar journalCoverImage={journalCoverImage} />
+					<NuytsiaSidebar
+						journalCoverImage={journalCoverImage}
+						currentPage="nuytsia-index"
+					/>
 				</div>
 			</div>
 		</div>
-	);
-};
-
-// Article Summary Component
-interface Article {
-	id: number;
-	title_html: string;
-	authors_reference: string;
-	has_abstract: boolean;
-	has_pdf: boolean;
-	is_corrigendum: boolean;
-	is_short_communication: boolean;
-	abstract?: string;
-	pdf_uri?: string;
-	corrigendum_id?: number;
-	corrigendum_reference_id?: number;
-	has_corrigendum?: boolean;
-}
-
-const ArticleSummary = ({ article }: { article: Article }) => {
-	const [showAbstract, setShowAbstract] = useState(false);
-
-	return (
-		<div className="mb-4">
-			{article.is_corrigendum && (
-				<p className="mt-3 mb-1">
-					<span className="badge bg-secondary text-uppercase">
-						Corrigendum
-					</span>
-				</p>
-			)}
-
-			<h3
-				className={`h4 ${article.is_corrigendum ? "mt-0" : "mt-3"}`}
-				dangerouslySetInnerHTML={{ __html: article.title_html }}
-			/>
-
-			<p
-				className="mb-2 p-0"
-				dangerouslySetInnerHTML={{ __html: article.authors_reference }}
-			/>
-
-			{/* Article navigation buttons */}
-			<div
-				className="btn-group mb-0 flex flex-wrap gap-1 sm:gap-0"
-				role="group"
-				aria-label="Article navigation buttons"
-			>
-				{!article.is_short_communication && (
-					<Button
-						variant="outline"
-						size="sm"
-						className="min-h-[44px] touch-manipulation"
-						onClick={() => setShowAbstract(!showAbstract)}
-						disabled={!article.has_abstract}
-						title={
-							!article.has_abstract
-								? "Abstract unavailable"
-								: undefined
-						}
-					>
-						Abstract
-					</Button>
-				)}
-
-				<Button
-					variant="outline"
-					size="sm"
-					className="min-h-[44px] touch-manipulation"
-					onClick={() =>
-						(window.location.href = `/nuytsia/article/${article.id}`)
-					}
-				>
-					Details
-				</Button>
-
-				<Button
-					variant="outline"
-					size="sm"
-					className="min-h-[44px] touch-manipulation"
-					onClick={() =>
-						article.pdf_uri &&
-						window.open(article.pdf_uri, "_blank")
-					}
-					disabled={!article.has_pdf}
-					title={!article.has_pdf ? "PDF unavailable" : undefined}
-				>
-					PDF
-				</Button>
-
-				{article.has_corrigendum && (
-					<Button
-						variant="outline"
-						size="sm"
-						className="min-h-[44px] touch-manipulation"
-						onClick={() =>
-							(window.location.href = `/nuytsia/article/${article.corrigendum_id}`)
-						}
-					>
-						Corrigendum
-					</Button>
-				)}
-
-				{article.is_corrigendum && (
-					<Button
-						variant="outline"
-						size="sm"
-						className="min-h-[44px] touch-manipulation"
-						onClick={() =>
-							(window.location.href = `/nuytsia/article/${article.corrigendum_reference_id}`)
-						}
-					>
-						Original Article
-					</Button>
-				)}
-			</div>
-
-			{/* Abstract collapse */}
-			{article.has_abstract && showAbstract && (
-				<Card className="mt-3 bg-transparent border-light">
-					<CardContent className="p-4">
-						<div
-							dangerouslySetInnerHTML={{
-								__html: article.abstract || "",
-							}}
-						/>
-					</CardContent>
-				</Card>
-			)}
-		</div>
-	);
-};
-
-// Nuytsia Sidebar Component
-const NuytsiaSidebar = ({
-	journalCoverImage,
-}: {
-	journalCoverImage: string;
-}) => {
-	return (
-		<Card className="bg-light mt-5 mt-lg-0">
-			<img
-				src={journalCoverImage}
-				className="img-fluid card-img-top"
-				title="Current issue of Nuytsia"
-				alt="Nuytsia journal cover"
-				onError={(e) => {
-					// Fallback for missing image
-					e.currentTarget.src =
-						"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OdXl0c2lhIENvdmVyPC90ZXh0Pjwvc3ZnPg==";
-				}}
-			/>
-
-			<div className="list-group list-group-flush border-top-0">
-				<a
-					href="/nuytsia/"
-					className="list-group-item list-group-item-action active"
-				>
-					<em>Nuytsia</em> Home
-				</a>
-				<a
-					href="/nuytsia/current"
-					className="list-group-item list-group-item-action"
-				>
-					Current Issue
-				</a>
-				<a
-					href="/nuytsia/issues"
-					className="list-group-item list-group-item-action"
-				>
-					All Issues
-				</a>
-				<a
-					href="/nuytsia/search"
-					className="list-group-item list-group-item-action"
-				>
-					<strong>Search</strong> <em>Nuytsia</em>
-				</a>
-				<a
-					href="/nuytsia/authors"
-					className="list-group-item list-group-item-action"
-				>
-					For Authors
-				</a>
-				<a
-					href="/nuytsia/resources"
-					className="list-group-item list-group-item-action"
-				>
-					Other Resources
-				</a>
-				<a
-					href="/nuytsia/contact"
-					className="list-group-item list-group-item-action"
-				>
-					Contact <em>Nuytsia</em>
-				</a>
-			</div>
-
-			<div className="d-flex mx-3 my-2">
-				<div className="flex-shrink-0">
-					<a
-						className="text-reset"
-						href="/nuytsia/news"
-						title="Publication Alert news feed"
-					>
-						<i className="fa-solid fa-square-rss fa-2x"></i>
-					</a>
-				</div>
-				<div className="flex-grow-1 ms-3">
-					Subscribe to our{" "}
-					<a href="/nuytsia/news" className="text-blue-600 underline">
-						<strong>Publication Alert</strong> news feed
-					</a>
-					.
-					<span className="small">
-						(
-						<a
-							href="https://en.wikipedia.org/wiki/Web_feed"
-							className="text-blue-600 underline"
-						>
-							What is this?
-						</a>
-						)
-					</span>
-				</div>
-			</div>
-		</Card>
 	);
 };
 

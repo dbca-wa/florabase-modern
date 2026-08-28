@@ -1,5 +1,6 @@
-import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "@/shared/utils";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
@@ -16,6 +17,13 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/shared/components/ui/select";
+import {
+	useSubmitFixName,
+	fixNameSchema,
+	fixNameDefaults,
+	type FixNameInput,
+	type FixNameOutput,
+} from "@/features/help";
 
 const helpNavItems = [
 	{
@@ -87,9 +95,7 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -104,80 +110,49 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 	);
 };
 
-interface FormData {
-	realName: string;
-	email: string;
-	action: string;
-	reason: string;
-	newNameId: string;
-	newNaturalised: string;
-	newFamilyOrGenus: string;
-	newSpecies: string;
-	newInfraspecificRank: string;
-	newInfraspecies: string;
-	newAuthor: string;
-	additionalInformation: string;
-}
-
 const HelpFixNamePage = () => {
 	const { id } = useParams<{ id: string }>();
 	const navigate = useNavigate();
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [formData, setFormData] = useState<FormData>({
-		realName: "",
-		email: "",
-		action: "",
-		reason: "",
-		newNameId: "",
-		newNaturalised: "",
-		newFamilyOrGenus: "",
-		newSpecies: "",
-		newInfraspecificRank: "",
-		newInfraspecies: "",
-		newAuthor: "",
-		additionalInformation: "",
+	const submitFixName = useSubmitFixName();
+
+	const {
+		register,
+		control,
+		handleSubmit,
+		formState: { errors },
+	} = useForm<FixNameInput, unknown, FixNameOutput>({
+		resolver: zodResolver(fixNameSchema),
+		defaultValues: fixNameDefaults,
 	});
 
-	const handleInputChange = (field: keyof FormData, value: string) => {
-		setFormData((prev) => ({
-			...prev,
-			[field]: value,
-		}));
+	const onSubmit = (values: FixNameOutput) => {
+		submitFixName.mutate(
+			{
+				realName: values.realName,
+				email: values.email,
+				action: values.action,
+				reason: values.reason,
+				nameId: values.nameId || id || "",
+				naturalised: values.naturalised,
+				familyOrGenus: values.familyOrGenus,
+				species: values.species,
+				infraspecificRank: values.infraspecificRank,
+				infraspecies: values.infraspecies,
+				author: values.author,
+				additionalInformation: values.additionalInformation,
+			},
+			{
+				onSuccess: () => navigate("/help"),
+			}
+		);
 	};
 
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-		setIsSubmitting(true);
-
-		try {
-			// TODO: Implement actual form submission
-			console.log("Form submission:", { id, ...formData });
-
-			// Simulate API call
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-
-			// Navigate to success page or show success message
-			alert(
-				"Your name correction form has been sent. We appreciate the time you have taken to inform us of a problem with FloraBase."
-			);
-			navigate("/help");
-		} catch (error) {
-			console.error("Form submission error:", error);
-			alert(
-				"Unfortunately, we're having trouble sending the form right now. Please try again later."
-			);
-		} finally {
-			setIsSubmitting(false);
-		}
-	};
-
-	// If no ID is provided, show the information message
+	// Without a target name id, direct visitors to the correction icon flow.
 	if (!id) {
 		return (
 			<div className="container mx-auto px-4 py-6">
 				<main id="main-content" className="space-y-8">
 					<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-						{/* Main content */}
 						<div className="lg:col-span-3">
 							<div className="space-y-6">
 								<div className="prose max-w-none">
@@ -209,7 +184,6 @@ const HelpFixNamePage = () => {
 							</div>
 						</div>
 
-						{/* Sidebar - Help Navigation */}
 						<div className="lg:col-span-1">
 							<HelpNavigation className="sticky top-6" />
 						</div>
@@ -223,7 +197,6 @@ const HelpFixNamePage = () => {
 		<div className="container mx-auto px-4 py-6">
 			<main id="main-content" className="space-y-8">
 				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-					{/* Main content */}
 					<div className="lg:col-span-3">
 						<div className="space-y-6">
 							<p className="lead text-lg font-light">
@@ -233,20 +206,16 @@ const HelpFixNamePage = () => {
 							</p>
 
 							<form
-								onSubmit={handleSubmit}
+								onSubmit={handleSubmit(onSubmit)}
 								className="space-y-6"
 								noValidate
 							>
-								<input type="hidden" name="process" value="1" />
-
-								{/* Correction Details Fieldset */}
 								<fieldset className="mb-3">
 									<legend className="text-lg font-semibold mb-4 pb-2 border-b border-gray-200">
 										Correction Details
 									</legend>
 
 									<div className="space-y-4">
-										{/* Real Name */}
 										<div className="space-y-2">
 											<label
 												htmlFor="realName"
@@ -259,22 +228,28 @@ const HelpFixNamePage = () => {
 											</label>
 											<Input
 												id="realName"
-												name="realName"
 												type="text"
-												required
-												value={formData.realName}
-												onChange={(e) =>
-													handleInputChange(
-														"realName",
-														e.target.value
-													)
+												aria-invalid={!!errors.realName}
+												aria-describedby={
+													errors.realName
+														? "realName-error"
+														: undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your full name"
+												{...register("realName")}
 											/>
+											{errors.realName && (
+												<p
+													id="realName-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.realName.message}
+												</p>
+											)}
 										</div>
 
-										{/* Email */}
 										<div className="space-y-2">
 											<label
 												htmlFor="email"
@@ -287,22 +262,28 @@ const HelpFixNamePage = () => {
 											</label>
 											<Input
 												id="email"
-												name="email"
 												type="email"
-												required
-												value={formData.email}
-												onChange={(e) =>
-													handleInputChange(
-														"email",
-														e.target.value
-													)
+												aria-invalid={!!errors.email}
+												aria-describedby={
+													errors.email
+														? "email-error"
+														: undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your email address"
+												{...register("email")}
 											/>
+											{errors.email && (
+												<p
+													id="email-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.email.message}
+												</p>
+											)}
 										</div>
 
-										{/* Action */}
 										<div className="space-y-2">
 											<label
 												htmlFor="action"
@@ -313,43 +294,67 @@ const HelpFixNamePage = () => {
 													*
 												</span>
 											</label>
-											<Select
-												value={formData.action}
-												onValueChange={(value) =>
-													handleInputChange(
-														"action",
-														value
-													)
-												}
-											>
-												<SelectTrigger className="min-h-[44px] touch-manipulation">
-													<SelectValue placeholder="Select the type of correction needed" />
-												</SelectTrigger>
-												<SelectContent>
-													<SelectItem value="update">
-														Update existing
-														information
-													</SelectItem>
-													<SelectItem value="correct">
-														Correct incorrect
-														information
-													</SelectItem>
-													<SelectItem value="add">
-														Add missing information
-													</SelectItem>
-													<SelectItem value="remove">
-														Remove incorrect
-														information
-													</SelectItem>
-													<SelectItem value="other">
-														Other (please specify in
-														reason)
-													</SelectItem>
-												</SelectContent>
-											</Select>
+											<Controller
+												name="action"
+												control={control}
+												render={({ field }) => (
+													<Select
+														value={field.value}
+														onValueChange={
+															field.onChange
+														}
+													>
+														<SelectTrigger
+															id="action"
+															aria-invalid={
+																!!errors.action
+															}
+															aria-describedby={
+																errors.action
+																	? "action-error"
+																	: undefined
+															}
+															className="min-h-[44px] touch-manipulation"
+														>
+															<SelectValue placeholder="Select the type of correction needed" />
+														</SelectTrigger>
+														<SelectContent>
+															<SelectItem value="update">
+																Update existing
+																information
+															</SelectItem>
+															<SelectItem value="correct">
+																Correct incorrect
+																information
+															</SelectItem>
+															<SelectItem value="add">
+																Add missing
+																information
+															</SelectItem>
+															<SelectItem value="remove">
+																Remove incorrect
+																information
+															</SelectItem>
+															<SelectItem value="other">
+																Other (please
+																specify in
+																reason)
+															</SelectItem>
+														</SelectContent>
+													</Select>
+												)}
+											/>
+											{errors.action && (
+												<p
+													id="action-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.action.message}
+												</p>
+											)}
 										</div>
 
-										{/* Reason */}
 										<div className="space-y-2">
 											<label
 												htmlFor="reason"
@@ -362,15 +367,12 @@ const HelpFixNamePage = () => {
 											</label>
 											<textarea
 												id="reason"
-												name="reason"
-												required
 												rows={4}
-												value={formData.reason}
-												onChange={(e) =>
-													handleInputChange(
-														"reason",
-														e.target.value
-													)
+												aria-invalid={!!errors.reason}
+												aria-describedby={
+													errors.reason
+														? "reason-error"
+														: undefined
 												}
 												className={cn(
 													"w-full min-h-[88px] touch-manipulation px-3 py-2 border border-gray-300 rounded-md",
@@ -378,220 +380,192 @@ const HelpFixNamePage = () => {
 													"resize-vertical"
 												)}
 												placeholder="Please explain why this correction is needed and provide any supporting information"
+												{...register("reason")}
 											/>
+											{errors.reason && (
+												<p
+													id="reason-error"
+													role="alert"
+													className="text-sm text-red-600"
+												>
+													{errors.reason.message}
+												</p>
+											)}
 										</div>
 									</div>
 								</fieldset>
 
-								{/* Suggested Correction Fieldset */}
 								<fieldset className="mb-3">
 									<legend className="text-lg font-semibold mb-4 pb-2 border-b border-gray-200">
 										Suggested Correction
 									</legend>
 
 									<div className="space-y-4">
-										{/* New Name ID */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newNameId"
+												htmlFor="nameId"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Name ID
 											</label>
 											<Input
-												id="newNameId"
-												name="newNameId"
+												id="nameId"
 												type="text"
-												value={formData.newNameId}
-												onChange={(e) =>
-													handleInputChange(
-														"newNameId",
-														e.target.value
-													)
-												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter the name ID if known"
+												{...register("nameId")}
 											/>
 										</div>
 
-										{/* New Naturalised Status */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newNaturalised"
+												htmlFor="naturalised"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Naturalised Status
 											</label>
-											<Select
-												value={formData.newNaturalised}
-												onValueChange={(value) =>
-													handleInputChange(
-														"newNaturalised",
-														value
-													)
-												}
-											>
-												<SelectTrigger className="min-h-[44px] touch-manipulation">
-													<SelectValue placeholder="Select naturalised status" />
-												</SelectTrigger>
-												<SelectContent>
-													<SelectItem value="native">
-														Native
-													</SelectItem>
-													<SelectItem value="naturalised">
-														Naturalised
-													</SelectItem>
-													<SelectItem value="cultivated">
-														Cultivated
-													</SelectItem>
-													<SelectItem value="unknown">
-														Unknown
-													</SelectItem>
-												</SelectContent>
-											</Select>
+											<Controller
+												name="naturalised"
+												control={control}
+												render={({ field }) => (
+													<Select
+														value={field.value}
+														onValueChange={
+															field.onChange
+														}
+													>
+														<SelectTrigger
+															id="naturalised"
+															className="min-h-[44px] touch-manipulation"
+														>
+															<SelectValue placeholder="Select naturalised status" />
+														</SelectTrigger>
+														<SelectContent>
+															<SelectItem value="native">
+																Native
+															</SelectItem>
+															<SelectItem value="naturalised">
+																Naturalised
+															</SelectItem>
+															<SelectItem value="cultivated">
+																Cultivated
+															</SelectItem>
+															<SelectItem value="unknown">
+																Unknown
+															</SelectItem>
+														</SelectContent>
+													</Select>
+												)}
+											/>
 										</div>
 
-										{/* New Family or Genus */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newFamilyOrGenus"
+												htmlFor="familyOrGenus"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Family or Genus
 											</label>
 											<Input
-												id="newFamilyOrGenus"
-												name="newFamilyOrGenus"
+												id="familyOrGenus"
 												type="text"
-												value={
-													formData.newFamilyOrGenus
-												}
-												onChange={(e) =>
-													handleInputChange(
-														"newFamilyOrGenus",
-														e.target.value
-													)
-												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter the correct family or genus name"
+												{...register("familyOrGenus")}
 											/>
 										</div>
 
-										{/* New Species */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newSpecies"
+												htmlFor="species"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Species
 											</label>
 											<Input
-												id="newSpecies"
-												name="newSpecies"
+												id="species"
 												type="text"
-												value={formData.newSpecies}
-												onChange={(e) =>
-													handleInputChange(
-														"newSpecies",
-														e.target.value
-													)
-												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter the correct species name"
+												{...register("species")}
 											/>
 										</div>
 
-										{/* New Infraspecific Rank */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newInfraspecificRank"
+												htmlFor="infraspecificRank"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Infraspecific Rank
 											</label>
-											<Select
-												value={
-													formData.newInfraspecificRank
-												}
-												onValueChange={(value) =>
-													handleInputChange(
-														"newInfraspecificRank",
-														value
-													)
-												}
-											>
-												<SelectTrigger className="min-h-[44px] touch-manipulation">
-													<SelectValue placeholder="Select infraspecific rank" />
-												</SelectTrigger>
-												<SelectContent>
-													<SelectItem value="">
-														None
-													</SelectItem>
-													<SelectItem value="subsp.">
-														subsp. (subspecies)
-													</SelectItem>
-													<SelectItem value="var.">
-														var. (variety)
-													</SelectItem>
-													<SelectItem value="f.">
-														f. (form)
-													</SelectItem>
-													<SelectItem value="cv.">
-														cv. (cultivar)
-													</SelectItem>
-												</SelectContent>
-											</Select>
+											<Controller
+												name="infraspecificRank"
+												control={control}
+												render={({ field }) => (
+													<Select
+														value={field.value}
+														onValueChange={
+															field.onChange
+														}
+													>
+														<SelectTrigger
+															id="infraspecificRank"
+															className="min-h-[44px] touch-manipulation"
+														>
+															<SelectValue placeholder="Select infraspecific rank" />
+														</SelectTrigger>
+														<SelectContent>
+															<SelectItem value="subsp.">
+																subsp.
+																(subspecies)
+															</SelectItem>
+															<SelectItem value="var.">
+																var. (variety)
+															</SelectItem>
+															<SelectItem value="f.">
+																f. (form)
+															</SelectItem>
+															<SelectItem value="cv.">
+																cv. (cultivar)
+															</SelectItem>
+														</SelectContent>
+													</Select>
+												)}
+											/>
 										</div>
 
-										{/* New Infraspecies */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newInfraspecies"
+												htmlFor="infraspecies"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Infraspecies
 											</label>
 											<Input
-												id="newInfraspecies"
-												name="newInfraspecies"
+												id="infraspecies"
 												type="text"
-												value={formData.newInfraspecies}
-												onChange={(e) =>
-													handleInputChange(
-														"newInfraspecies",
-														e.target.value
-													)
-												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter the infraspecies name if applicable"
+												{...register("infraspecies")}
 											/>
 										</div>
 
-										{/* New Author */}
 										<div className="space-y-2">
 											<label
-												htmlFor="newAuthor"
+												htmlFor="author"
 												className="block text-sm font-medium text-gray-700"
 											>
 												Author
 											</label>
 											<Input
-												id="newAuthor"
-												name="newAuthor"
+												id="author"
 												type="text"
-												value={formData.newAuthor}
-												onChange={(e) =>
-													handleInputChange(
-														"newAuthor",
-														e.target.value
-													)
-												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter the correct author citation"
+												{...register("author")}
 											/>
 										</div>
 
-										{/* Additional Information */}
 										<div className="space-y-2">
 											<label
 												htmlFor="additionalInformation"
@@ -601,44 +575,28 @@ const HelpFixNamePage = () => {
 											</label>
 											<textarea
 												id="additionalInformation"
-												name="additionalInformation"
 												rows={4}
-												value={
-													formData.additionalInformation
-												}
-												onChange={(e) =>
-													handleInputChange(
-														"additionalInformation",
-														e.target.value
-													)
-												}
 												className={cn(
 													"w-full min-h-[88px] touch-manipulation px-3 py-2 border border-gray-300 rounded-md",
 													"focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500",
 													"resize-vertical"
 												)}
 												placeholder="Provide any additional information that may be helpful"
+												{...register(
+													"additionalInformation"
+												)}
 											/>
 										</div>
 									</div>
 								</fieldset>
 
-								{/* CAPTCHA placeholder - In production, this would be Cloudflare Turnstile */}
-								<div className="mb-3 p-4 bg-gray-50 border border-gray-200 rounded-md">
-									<p className="text-sm text-gray-600">
-										CAPTCHA verification would appear here
-										in production
-									</p>
-								</div>
-
-								{/* Submit Button */}
 								<fieldset>
 									<Button
 										type="submit"
-										disabled={isSubmitting}
+										disabled={submitFixName.isPending}
 										className="btn btn-primary btn-lg min-h-[44px] touch-manipulation px-8 py-3"
 									>
-										{isSubmitting
+										{submitFixName.isPending
 											? "Submitting..."
 											: "Submit"}
 									</Button>
@@ -647,7 +605,6 @@ const HelpFixNamePage = () => {
 						</div>
 					</div>
 
-					{/* Sidebar - Help Navigation */}
 					<div className="lg:col-span-1">
 						<HelpNavigation className="sticky top-6" />
 					</div>

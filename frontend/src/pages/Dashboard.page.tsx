@@ -1,4 +1,4 @@
-import LatestPosts from "@/features/blog/components/LatestPosts";
+import { LatestPosts } from "@/features/flora";
 import { Button } from "@/shared/components/ui";
 import { useNavigate } from "react-router";
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { cn } from "@/shared/utils";
 import { Button } from "@/shared/components/ui/button";
@@ -10,124 +10,14 @@ import {
 } from "@/shared/components/ui/card";
 import { Badge } from "@/shared/components/ui/badge";
 import { Input } from "@/shared/components/ui/input";
+import { Alert, AlertDescription } from "@/shared/components/ui/alert";
+import { ScientificName } from "@/shared/components/ScientificName";
+import { scientificNameText } from "@/shared/utils";
+import type { Name } from "@/shared/types";
+import { useNameSearch } from "@/features/taxa";
 
-// Mock data for browse results
-const mockFamilyData = {
-	id: "proteaceae",
-	name: "Proteaceae",
-	commonName: "Protea Family",
-	description:
-		"A large family of flowering plants distributed in the Southern Hemisphere, particularly diverse in Australia and South Africa.",
-	generaCount: 47,
-	speciesCount: 1847,
-};
-
-const mockGenera = [
-	{
-		id: "banksia",
-		name: "Banksia",
-		author: "L.f.",
-		speciesCount: 76,
-		commonNames: ["Banksia", "Honeysuckle"],
-		description:
-			"Woody shrubs and trees with distinctive flower spikes and serrated leaves.",
-		conservationStatus: null,
-	},
-	{
-		id: "grevillea",
-		name: "Grevillea",
-		author: "R.Br.",
-		speciesCount: 357,
-		commonNames: ["Grevillea", "Spider Flower"],
-		description:
-			"Diverse genus with distinctive toothbrush-like flowers and variable leaf forms.",
-		conservationStatus: null,
-	},
-	{
-		id: "hakea",
-		name: "Hakea",
-		author: "Schrad.",
-		speciesCount: 149,
-		commonNames: ["Hakea", "Pincushion"],
-		description:
-			"Shrubs and small trees with needle-like or broad leaves and woody seed pods.",
-		conservationStatus: null,
-	},
-	{
-		id: "dryandra",
-		name: "Dryandra",
-		author: "R.Br.",
-		speciesCount: 94,
-		commonNames: ["Dryandra"],
-		description:
-			"Shrubs with deeply lobed leaves and distinctive flower heads, now included in Banksia.",
-		conservationStatus: "Taxonomically revised",
-	},
-	{
-		id: "acacia",
-		name: "Acacia",
-		author: "Mill.",
-		speciesCount: 948,
-		commonNames: ["Wattle", "Acacia"],
-		description:
-			"Large genus of shrubs and trees, many with phyllodes instead of true leaves.",
-		conservationStatus: null,
-	},
-	{
-		id: "callistemon",
-		name: "Callistemon",
-		author: "R.Br.",
-		speciesCount: 34,
-		commonNames: ["Bottlebrush"],
-		description:
-			"Shrubs and trees with distinctive cylindrical flower spikes resembling bottle brushes.",
-		conservationStatus: null,
-	},
-];
-
-const AlphabetNavigation = ({
-	currentLetter,
-	onLetterSelect,
-}: {
-	currentLetter: string;
-	onLetterSelect: (letter: string) => void;
-}) => {
-	const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
-	return (
-		<Card>
-			<CardHeader>
-				<CardTitle className="text-lg">Browse by Letter</CardTitle>
-			</CardHeader>
-			<CardContent>
-				<div
-					className={cn(
-						"grid grid-cols-6 gap-1", // Mobile: 6 columns
-						"sm:grid-cols-8", // Tablet: 8 columns
-						"lg:grid-cols-13" // Desktop: 13 columns
-					)}
-				>
-					{alphabet.map((letter) => (
-						<Button
-							key={letter}
-							variant={
-								currentLetter === letter ? "default" : "outline"
-							}
-							onClick={() => onLetterSelect(letter)}
-							className="min-h-[44px] min-w-[44px] touch-manipulation text-sm p-2"
-						>
-							{letter}
-						</Button>
-					))}
-				</div>
-			</CardContent>
-		</Card>
-	);
-};
-
-const GenusCard = ({ genus }: { genus: (typeof mockGenera)[0] }) => {
+const NameCard = ({ name }: { name: Name }) => {
 	const navigate = useNavigate();
-
 	return (
 		<Card className="hover:shadow-md transition-shadow">
 			<CardContent className="p-4">
@@ -135,50 +25,52 @@ const GenusCard = ({ genus }: { genus: (typeof mockGenera)[0] }) => {
 					<div className="flex items-start justify-between">
 						<div className="flex-1">
 							<h3 className="text-lg font-semibold text-gray-900">
-								<em>{genus.name}</em> {genus.author}
+								<ScientificName name={name} />
 							</h3>
-							{genus.commonNames.length > 0 && (
+							{name.vernacular_name && (
 								<p className="text-sm text-gray-600 mt-1">
-									{genus.commonNames.join(", ")}
+									{name.vernacular_name}
 								</p>
 							)}
 						</div>
-						<Badge variant="secondary" className="ml-2 shrink-0">
-							{genus.speciesCount} species
-						</Badge>
+						{name.conservation_code && (
+							<Badge variant="secondary" className="ml-2 shrink-0">
+								{name.conservation_code}
+							</Badge>
+						)}
 					</div>
 
-					<p className="text-sm text-gray-700 leading-relaxed">
-						{genus.description}
-					</p>
-
-					{genus.conservationStatus && (
+					{!name.is_current && (
 						<Badge variant="outline" className="self-start text-xs">
-							{genus.conservationStatus}
+							Not current
 						</Badge>
 					)}
 
 					<div
 						className={cn(
-							"flex flex-col gap-2", // Mobile: stacked buttons
-							"sm:flex-row" // Desktop: horizontal buttons
+							"flex flex-col gap-2",
+							"sm:flex-row"
 						)}
 					>
 						<Button
 							onClick={() =>
-								navigate(`/browse/genus/${genus.id}`)
+								navigate(`/browse/profile/${name.id}`)
 							}
 							className="min-h-[44px] touch-manipulation flex-1"
 						>
-							View Species
+							View Profile
 						</Button>
-						<Button
-							variant="outline"
-							onClick={() => navigate(`/genus/${genus.id}/info`)}
-							className="min-h-[44px] touch-manipulation flex-1"
-						>
-							Genus Info
-						</Button>
+						{name.has_photo && (
+							<Button
+								variant="outline"
+								onClick={() =>
+									navigate(`/browse/image/${name.id}`)
+								}
+								className="min-h-[44px] touch-manipulation flex-1"
+							>
+								Photos
+							</Button>
+						)}
 					</div>
 				</div>
 			</CardContent>
@@ -192,61 +84,50 @@ const SearchSection = ({
 }: {
 	searchTerm: string;
 	onSearchChange: (term: string) => void;
-}) => {
-	return (
-		<Card>
-			<CardHeader>
-				<CardTitle className="text-lg">Search Genera</CardTitle>
-			</CardHeader>
-			<CardContent>
-				<Input
-					type="search"
-					placeholder="Search genus names..."
-					value={searchTerm}
-					onChange={(e) => onSearchChange(e.target.value)}
-					className="min-h-[44px] touch-manipulation"
-				/>
-			</CardContent>
-		</Card>
-	);
-};
+}) => (
+	<Card>
+		<CardHeader>
+			<CardTitle className="text-lg">Filter Names</CardTitle>
+		</CardHeader>
+		<CardContent>
+			<Input
+				type="search"
+				placeholder="Filter within family…"
+				value={searchTerm}
+				onChange={(e) => onSearchChange(e.target.value)}
+				className="min-h-[44px] touch-manipulation"
+			/>
+		</CardContent>
+	</Card>
+);
 
 const BrowseWAFloraAlphabeticalResultPage = () => {
-	const { id } = useParams();
+	const { id } = useParams<{ id: string }>();
 	const navigate = useNavigate();
-	const [currentLetter, setCurrentLetter] = useState("A");
 	const [searchTerm, setSearchTerm] = useState("");
-	const [filteredGenera, setFilteredGenera] = useState(mockGenera);
 
-	// Filter genera based on search term and selected letter
-	useEffect(() => {
-		let filtered = mockGenera;
+	// The browse route passes the family through the id segment.
+	const family = id ?? "";
 
-		// Filter by search term
-		if (searchTerm) {
-			filtered = filtered.filter(
-				(genus) =>
-					genus.name
-						.toLowerCase()
-						.includes(searchTerm.toLowerCase()) ||
-					genus.commonNames.some((name) =>
-						name.toLowerCase().includes(searchTerm.toLowerCase())
-					)
-			);
-		} else {
-			// Filter by letter if no search term
-			filtered = filtered.filter(
-				(genus) => genus.name.charAt(0).toUpperCase() === currentLetter
-			);
-		}
+	const { data, isPending, isError, error } = useNameSearch({
+		family,
+		page_size: 100,
+	});
 
-		setFilteredGenera(filtered);
-	}, [searchTerm, currentLetter]);
+	const filtered = useMemo(() => {
+		const results = data?.results ?? [];
+		if (!searchTerm) return results;
+		const needle = searchTerm.toLowerCase();
+		return results.filter((name) => {
+			const label = scientificNameText(name).toLowerCase();
+			const vernacular = name.vernacular_name?.toLowerCase() ?? "";
+			return label.includes(needle) || vernacular.includes(needle);
+		});
+	}, [data, searchTerm]);
 
 	return (
 		<div className="container mx-auto px-4 py-6">
 			<main id="main-content" className="space-y-6">
-				{/* Breadcrumb Navigation */}
 				<nav className="flex items-center space-x-2 text-sm">
 					<Button
 						variant="link"
@@ -256,34 +137,19 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 						Browse Families
 					</Button>
 					<span className="text-gray-400">›</span>
-					<span className="text-gray-600">{mockFamilyData.name}</span>
+					<span className="text-gray-600">{family}</span>
 				</nav>
 
-				{/* Family Information */}
 				<Card>
 					<CardHeader>
-						<CardTitle className="text-2xl">
-							{mockFamilyData.name}
-							<span className="block text-lg font-normal text-gray-600 mt-1">
-								{mockFamilyData.commonName}
-							</span>
-						</CardTitle>
+						<CardTitle className="text-2xl">{family}</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<p className="text-gray-700 mb-4">
-							{mockFamilyData.description}
-						</p>
 						<div className="flex flex-wrap gap-4 text-sm">
 							<div className="flex items-center space-x-2">
-								<span className="font-medium">Genera:</span>
+								<span className="font-medium">Names:</span>
 								<Badge variant="outline">
-									{mockFamilyData.generaCount}
-								</Badge>
-							</div>
-							<div className="flex items-center space-x-2">
-								<span className="font-medium">Species:</span>
-								<Badge variant="outline">
-									{mockFamilyData.speciesCount}
+									{data?.count ?? 0}
 								</Badge>
 							</div>
 						</div>
@@ -291,71 +157,80 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 				</Card>
 
 				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-					{/* Main content - Genera list */}
 					<div className="lg:col-span-3">
 						<div className="space-y-6">
 							<div className="flex items-center justify-between">
 								<h2 className="text-xl font-semibold">
-									Genera{" "}
+									Names{" "}
 									{searchTerm
 										? `matching "${searchTerm}"`
-										: `starting with "${currentLetter}"`}
+										: `in ${family}`}
 								</h2>
 								<span className="text-sm text-gray-500">
-									{filteredGenera.length} result
-									{filteredGenera.length !== 1 ? "s" : ""}
+									{filtered.length} result
+									{filtered.length !== 1 ? "s" : ""}
 								</span>
 							</div>
 
-							{filteredGenera.length > 0 ? (
-								<div
-									className={cn(
-										"grid grid-cols-1 gap-4", // Mobile: 1 column
-										"md:grid-cols-2" // Desktop: 2 columns
-									)}
-								>
-									{filteredGenera.map((genus) => (
-										<GenusCard
-											key={genus.id}
-											genus={genus}
-										/>
-									))}
-								</div>
-							) : (
-								<Card>
-									<CardContent className="text-center py-12">
-										<p className="text-gray-500 text-lg mb-4">
-											{searchTerm
-												? `No genera found matching "${searchTerm}"`
-												: `No genera found starting with "${currentLetter}"`}
-										</p>
-										{searchTerm && (
-											<Button
-												variant="outline"
-												onClick={() =>
-													setSearchTerm("")
-												}
-												className="min-h-[44px] touch-manipulation"
-											>
-												Clear Search
-											</Button>
-										)}
-									</CardContent>
-								</Card>
+							{isPending && (
+								<p className="text-gray-600" role="status">
+									Loading names…
+								</p>
 							)}
+
+							{isError && (
+								<Alert className="border-red-300 bg-red-50">
+									<AlertDescription className="text-red-800">
+										{error.message ||
+											"Something went wrong loading this family."}
+									</AlertDescription>
+								</Alert>
+							)}
+
+							{data &&
+								(filtered.length > 0 ? (
+									<div
+										className={cn(
+											"grid grid-cols-1 gap-4",
+											"md:grid-cols-2"
+										)}
+									>
+										{filtered.map((name) => (
+											<NameCard
+												key={name.id}
+												name={name}
+											/>
+										))}
+									</div>
+								) : (
+									<Card>
+										<CardContent className="text-center py-12">
+											<p className="text-gray-500 text-lg mb-4">
+												{searchTerm
+													? `No names found matching "${searchTerm}"`
+													: `No names found in ${family}`}
+											</p>
+											{searchTerm && (
+												<Button
+													variant="outline"
+													onClick={() =>
+														setSearchTerm("")
+													}
+													className="min-h-[44px] touch-manipulation"
+												>
+													Clear Filter
+												</Button>
+											)}
+										</CardContent>
+									</Card>
+								))}
 						</div>
 					</div>
 
-					{/* Sidebar - Navigation and Search */}
 					<div className="lg:col-span-1 space-y-6">
 						<SearchSection
 							searchTerm={searchTerm}
 							onSearchChange={setSearchTerm}
-						/>
-
-						<AlphabetNavigation
-							currentLetter={currentLetter}
-							onLetterSelect={setCurrentLetter}
 						/>
 					</div>
 				</div>

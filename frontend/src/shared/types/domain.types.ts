@@ -140,6 +140,18 @@ export interface InFocusPost {
 	published_date: string;
 }
 
+/**
+ * A Herbarium project surfaced under the flora section. The list view only
+ * needs slug and title; detail views may carry richer, optional content.
+ */
+export interface Project {
+	slug: string;
+	title: string;
+	subtitle?: string | null;
+	description?: string | null;
+	body?: string | null;
+}
+
 /** Flora statistics summary for the statistics dashboard. */
 export interface FloraStatistics {
 	total_names: number;

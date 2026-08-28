@@ -45,6 +45,10 @@ import NuytsiaContactPage from "@/pages/nuytsia/NuytsiaContact.page";
 import BrowseWAFlora from "@/pages/find/BrowseWAFlora.page";
 import BrowseInteractiveFloraKeysPage from "@/pages/find/BrowseInteractiveFloraKeys.page";
 import SearchWAFloraPage from "@/pages/find/SearchWAFlora.page";
+import SearchNameResultPage from "@/pages/find/SearchNameResult.page";
+import SearchCurrentPage from "@/pages/find/SearchCurrent.page";
+import BrowseProfilePage from "@/pages/find/BrowseProfile.page";
+import BrowseImagePage from "@/pages/find/BrowseImage.page";
 
 import FloraInFocusPage from "@/pages/flora/FloraInFocus.page";
 import BlogPostPage from "@/pages/BlogPost.page";
@@ -66,6 +70,7 @@ import AccountPasswordPage from "@/pages/account/AccountPassword.page";
 import AdminDashboard from "@/pages/admin/AdminDashboard.page";
 import AdminSearchUsersPage from "@/pages/admin/AdminSearchUsers.page";
 import AdminUsersPage from "@/pages/admin/AdminUsers.page";
+import AdminUserDetailPage from "@/pages/admin/AdminUserDetail.page";
 import AdminRenewalsPage from "@/pages/admin/AdminRenewals.page";
 import AdminPendingRegistrationPage from "@/pages/admin/AdminPendingRegistration.page";
 import BrowseWAFloraAlphabeticalResultPage from "@/pages/find/BrowseWAFloraAlphabeticalResult.page";
@@ -173,14 +178,18 @@ export const router = createBrowserRouter([
 					{
 						path: "browse/family",
 						element: <BrowseWAFlora />,
-						children: [
-							{
-								path: ":id",
-								element: (
-									<BrowseWAFloraAlphabeticalResultPage />
-								),
-							},
-						],
+					},
+					{
+						path: "browse/family/:id",
+						element: <BrowseWAFloraAlphabeticalResultPage />,
+					},
+					{
+						path: "browse/profile/:id",
+						element: <BrowseProfilePage />,
+					},
+					{
+						path: "browse/image/:id",
+						element: <BrowseImagePage />,
 					},
 					{
 						path: "keys",
@@ -199,6 +208,14 @@ export const router = createBrowserRouter([
 						path: "search/advanced",
 						element: <SearchWAFloraPage />,
 					},
+					{
+						path: "search/name",
+						element: <SearchNameResultPage />,
+					},
+					{
+						path: "search/current/:id?",
+						element: <SearchCurrentPage />,
+					},
 					// search/specimen is protected
 					// nuytsia link already accounted for
 
@@ -206,12 +223,10 @@ export const router = createBrowserRouter([
 					{
 						path: "in-focus",
 						element: <FloraInFocusPage />,
-						children: [
-							{
-								path: ":id",
-								element: <BlogPostPage />,
-							},
-						],
+					},
+					{
+						path: "in-focus/:id",
+						element: <BlogPostPage />,
 					},
 					{
 						path: "statistics",
@@ -273,6 +288,7 @@ export const router = createBrowserRouter([
 					{ path: "renewals", element: <AdminRenewalsPage /> },
 					{ path: "search-users", element: <AdminSearchUsersPage /> },
 					{ path: "users", element: <AdminUsersPage /> },
+					{ path: "users/:id", element: <AdminUserDetailPage /> },
 				],
 			},
 		],

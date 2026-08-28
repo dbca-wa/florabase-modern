@@ -10,8 +10,8 @@ import {
 } from "@/shared/components/ui/card";
 import { Input } from "@/shared/components/ui/input";
 
-// Mock glossary data - in production this would come from an API
-const mockGlossaryTerms = [
+// Static botanical glossary content shown on the help pages.
+const glossaryTerms = [
 	{
 		id: "abaxial",
 		term: "abaxial",
@@ -214,7 +214,7 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 	);
 };
 
-const GlossaryTerm = ({ term }: { term: (typeof mockGlossaryTerms)[0] }) => {
+const GlossaryTerm = ({ term }: { term: (typeof glossaryTerms)[0] }) => {
 	const navigate = useNavigate();
 
 	return (
@@ -260,11 +260,11 @@ const GlossaryTerm = ({ term }: { term: (typeof mockGlossaryTerms)[0] }) => {
 const HelpGlossaryPage = () => {
 	const [currentLetter, setCurrentLetter] = useState("A");
 	const [searchTerm, setSearchTerm] = useState("");
-	const [filteredTerms, setFilteredTerms] = useState(mockGlossaryTerms);
+	const [filteredTerms, setFilteredTerms] = useState(glossaryTerms);
 
 	// Filter terms based on search and selected letter
 	useEffect(() => {
-		let filtered = mockGlossaryTerms;
+		let filtered = glossaryTerms;
 
 		if (searchTerm) {
 			filtered = filtered.filter(

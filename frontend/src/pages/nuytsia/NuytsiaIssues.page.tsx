@@ -1,128 +1,62 @@
-import { useState, useEffect } from "react";
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { Button } from "@/shared/components/ui/button";
+import { useMemo, useState } from "react";
+import { Link } from "react-router";
+import type { NuytsiaIssue, NuytsiaVolume } from "@/shared/types";
+import { useNuytsiaHome, useNuytsiaIssues } from "@/features/nuytsia";
+import { NuytsiaSidebar } from "./components/NuytsiaSidebar";
+import { formatPublishedDate } from "./nuytsia.format";
 
-interface Issue {
-	id: number;
-	part?: number;
-	pages: string;
-	publication_date: string;
+interface VolumeGroup {
+	volume: NuytsiaVolume | null;
+	volumeId: number;
+	issues: NuytsiaIssue[];
 }
 
-interface VolumeEntry {
-	id: number;
-	volume: number;
-	current: boolean;
-	issues: Issue[];
-}
+// Group issues under their parent volume, most recent volume first.
+const groupIssuesByVolume = (
+	issues: NuytsiaIssue[],
+	volumes: NuytsiaVolume[]
+): VolumeGroup[] => {
+	const volumeById = new Map(volumes.map((v) => [v.id, v]));
+	const groups = new Map<number, VolumeGroup>();
+
+	for (const issue of issues) {
+		const existing = groups.get(issue.volume_id);
+		if (existing) {
+			existing.issues.push(issue);
+		} else {
+			groups.set(issue.volume_id, {
+				volume: volumeById.get(issue.volume_id) ?? null,
+				volumeId: issue.volume_id,
+				issues: [issue],
+			});
+		}
+	}
+
+	return [...groups.values()].sort(
+		(a, b) => (b.volume?.number ?? 0) - (a.volume?.number ?? 0)
+	);
+};
 
 const NuytsiaIssuesPage = () => {
 	const [expandedVolume, setExpandedVolume] = useState<number | null>(null);
-	const [statistics, setStatistics] = useState({
-		issues: 0,
-		years: 0,
-		papers: 0,
-		taxa: 0,
-	});
 
-	// Mock data - in real app this would come from API
-	const volumes: VolumeEntry[] = [
-		{
-			id: 34,
-			volume: 34,
-			current: true,
-			issues: [
-				{
-					id: 341,
-					part: 1,
-					pages: "1-156",
-					publication_date: "15 December 2023",
-				},
-			],
-		},
-		{
-			id: 33,
-			volume: 33,
-			current: false,
-			issues: [
-				{
-					id: 331,
-					part: 1,
-					pages: "1-234",
-					publication_date: "20 December 2022",
-				},
-			],
-		},
-		{
-			id: 32,
-			volume: 32,
-			current: false,
-			issues: [
-				{
-					id: 321,
-					part: 1,
-					pages: "1-189",
-					publication_date: "15 December 2021",
-				},
-			],
-		},
-		{
-			id: 31,
-			volume: 31,
-			current: false,
-			issues: [
-				{
-					id: 311,
-					part: 1,
-					pages: "1-267",
-					publication_date: "18 December 2020",
-				},
-			],
-		},
-		{
-			id: 30,
-			volume: 30,
-			current: false,
-			issues: [
-				{
-					id: 301,
-					part: 1,
-					pages: "1-198",
-					publication_date: "16 December 2019",
-				},
-			],
-		},
-	];
+	const {
+		data: issuePage,
+		isLoading: isLoadingIssues,
+		isError: isIssuesError,
+	} = useNuytsiaIssues();
+	const { data: home } = useNuytsiaHome();
+
+	const volumeGroups = useMemo(
+		() =>
+			groupIssuesByVolume(
+				issuePage?.results ?? [],
+				home?.volumes ?? []
+			),
+		[issuePage, home]
+	);
 
 	const journalCoverImage = "/images/nuytsia-cover.jpg";
-
-	// Calculate statistics on component mount
-	useEffect(() => {
-		const currentYear = new Date().getFullYear();
-		const startYear = 1970; // Nuytsia founded in 1970
-		const years = currentYear - startYear;
-
-		// Mock calculations - in real app these would come from API
-		const totalIssues = volumes.reduce(
-			(sum, volume) => sum + volume.issues.length,
-			0
-		);
-		const totalPapers = 1250; // Mock data
-		const totalTaxa = 3500; // Mock data
-
-		setStatistics({
-			issues: totalIssues,
-			years: years,
-			papers: totalPapers,
-			taxa: totalTaxa,
-		});
-
-		// Expand current volume by default
-		const currentVolume = volumes.find((v) => v.current);
-		if (currentVolume) {
-			setExpandedVolume(currentVolume.id);
-		}
-	}, [volumes]);
 
 	const toggleVolume = (volumeId: number) => {
 		setExpandedVolume(expandedVolume === volumeId ? null : volumeId);
@@ -136,122 +70,107 @@ const NuytsiaIssuesPage = () => {
 					{/* Page Title */}
 					<h2 className="display-6 mb-4">All Issues</h2>
 
-					{/* Statistics Summary */}
-					<div className="row mb-4">
-						<div className="col-6 col-md-3 text-center">
-							<div className="h4 text-primary">
-								{statistics.issues}
-							</div>
-							<div className="small text-muted">issues</div>
-						</div>
-						<div className="col-6 col-md-3 text-center">
-							<div className="h4 text-primary">
-								{statistics.years}
-							</div>
-							<div className="small text-muted">years</div>
-						</div>
-						<div className="col-6 col-md-3 text-center">
-							<div className="h4 text-primary">
-								{statistics.papers}
-							</div>
-							<div className="small text-muted">papers</div>
-						</div>
-						<div className="col-6 col-md-3 text-center">
-							<div className="h4 text-primary">
-								{statistics.taxa}
-							</div>
-							<div className="small text-muted">taxa</div>
-						</div>
-					</div>
+					{isLoadingIssues && <p>Loading issues…</p>}
 
-					{/* Issues Accordion */}
-					<div className="accordion" id="nuytsia-issues-accordion">
-						{volumes.map((volume) => (
-							<div key={volume.id} className="accordion-item">
-								<h2 className="accordion-header">
-									<button
-										className={`accordion-button ${
-											expandedVolume !== volume.id
-												? "collapsed"
-												: ""
-										} min-h-[44px] touch-manipulation`}
-										type="button"
-										onClick={() => toggleVolume(volume.id)}
-										aria-expanded={
-											expandedVolume === volume.id
-										}
-										aria-controls={`accordion-${volume.id}`}
-									>
-										Volume {volume.volume}
-										{volume.current && (
-											<span className="ms-2 text-muted">
-												(Current Issue)
-											</span>
-										)}
-									</button>
-								</h2>
-								<div
-									id={`accordion-${volume.id}`}
-									className={`accordion-collapse collapse ${
-										expandedVolume === volume.id
-											? "show"
-											: ""
-									}`}
-								>
-									<div className="accordion-body">
-										{/* Issue List */}
-										<ul className="list-group list-group-flush mb-3">
-											{volume.issues.map((issue) => (
-												<li
-													key={issue.id}
-													className="list-group-item"
+					{isIssuesError && (
+						<p>Issues could not be loaded right now.</p>
+					)}
+
+					{!isLoadingIssues &&
+						!isIssuesError &&
+						volumeGroups.length === 0 && (
+							<p>There were no records found for your search.</p>
+						)}
+
+					{!isLoadingIssues &&
+						!isIssuesError &&
+						volumeGroups.length > 0 && (
+							<div
+								className="accordion"
+								id="nuytsia-issues-accordion"
+							>
+								{volumeGroups.map((group) => {
+									const isExpanded =
+										expandedVolume === group.volumeId;
+									const volumeNumber =
+										group.volume?.number ??
+										group.volumeId;
+									return (
+										<div
+											key={group.volumeId}
+											className="accordion-item"
+										>
+											<h2 className="accordion-header">
+												<button
+													className={`accordion-button ${
+														!isExpanded
+															? "collapsed"
+															: ""
+													} min-h-[44px] touch-manipulation`}
+													type="button"
+													onClick={() =>
+														toggleVolume(
+															group.volumeId
+														)
+													}
+													aria-expanded={isExpanded}
+													aria-controls={`accordion-${group.volumeId}`}
 												>
-													<a
-														href={`/nuytsia/issues/${issue.id}`}
-														className="text-reset text-decoration-hover d-block min-h-[44px] py-2"
-													>
-														{issue.part && (
-															<>
-																<strong>
-																	Number{" "}
-																	{issue.part}
-																</strong>
-																<br />
-															</>
+													Volume {volumeNumber}
+													{group.volume?.year && (
+														<span className="ms-2 text-muted">
+															({group.volume.year}
+															)
+														</span>
+													)}
+												</button>
+											</h2>
+											<div
+												id={`accordion-${group.volumeId}`}
+												className={`accordion-collapse collapse ${
+													isExpanded ? "show" : ""
+												}`}
+											>
+												<div className="accordion-body">
+													<ul className="list-group list-group-flush mb-3">
+														{group.issues.map(
+															(issue) => (
+																<li
+																	key={
+																		issue.id
+																	}
+																	className="list-group-item"
+																>
+																	<Link
+																		to={`/nuytsia/issues/${issue.id}`}
+																		className="text-reset text-decoration-hover d-block min-h-[44px] py-2"
+																	>
+																		<strong>
+																			Number{" "}
+																			{
+																				issue.number
+																			}
+																		</strong>
+																		{issue.published_date && (
+																			<>
+																				<br />
+																				{formatPublishedDate(
+																					issue.published_date
+																				)}
+																			</>
+																		)}
+																	</Link>
+																</li>
+															)
 														)}
-														Pages {issue.pages},{" "}
-														{issue.publication_date}
-													</a>
-												</li>
-											))}
-										</ul>
-
-										{/* Volume Actions */}
-										<div className="btn-group mb-3 flex flex-wrap gap-2 sm:gap-0">
-											<Button
-												variant="outline"
-												className="min-h-[44px] touch-manipulation me-3"
-												onClick={() =>
-													(window.location.href = `/nuytsia/volumes/${volume.id}`)
-												}
-											>
-												Full Volume {volume.volume}
-											</Button>
-											<Button
-												variant="outline"
-												className="min-h-[44px] touch-manipulation"
-												onClick={() =>
-													(window.location.href = `/search/advanced?reference=nuytsia+${volume.volume}:`)
-												}
-											>
-												WA Taxa
-											</Button>
+													</ul>
+												</div>
+											</div>
 										</div>
-									</div>
-								</div>
+									);
+								})}
 							</div>
-						))}
-					</div>
+						)}
 				</main>
 
 				{/* Sidebar */}
@@ -263,119 +182,6 @@ const NuytsiaIssuesPage = () => {
 				</div>
 			</div>
 		</div>
-	);
-};
-
-// Nuytsia Sidebar Component (reused)
-const NuytsiaSidebar = ({
-	journalCoverImage,
-	currentPage,
-}: {
-	journalCoverImage: string;
-	currentPage?: string;
-}) => {
-	return (
-		<Card className="bg-light mt-5 mt-lg-0">
-			<img
-				src={journalCoverImage}
-				className="img-fluid card-img-top"
-				title="Current issue of Nuytsia"
-				alt="Nuytsia journal cover"
-				onError={(e) => {
-					// Fallback for missing image
-					e.currentTarget.src =
-						"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OdXl0c2lhIENvdmVyPC90ZXh0Pjwvc3ZnPg==";
-				}}
-			/>
-
-			<div className="list-group list-group-flush border-top-0">
-				<a
-					href="/nuytsia/"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-index" ? "active" : ""
-					}`}
-				>
-					<em>Nuytsia</em> Home
-				</a>
-				<a
-					href="/nuytsia/current"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-current" ? "active" : ""
-					}`}
-				>
-					Current Issue
-				</a>
-				<a
-					href="/nuytsia/issues"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-issues" ? "active" : ""
-					}`}
-				>
-					All Issues
-				</a>
-				<a
-					href="/nuytsia/search"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-search" ? "active" : ""
-					}`}
-				>
-					<strong>Search</strong> <em>Nuytsia</em>
-				</a>
-				<a
-					href="/nuytsia/authors"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-authors" ? "active" : ""
-					}`}
-				>
-					For Authors
-				</a>
-				<a
-					href="/nuytsia/resources"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-resources" ? "active" : ""
-					}`}
-				>
-					Other Resources
-				</a>
-				<a
-					href="/nuytsia/contact"
-					className={`list-group-item list-group-item-action ${
-						currentPage === "nuytsia-contact" ? "active" : ""
-					}`}
-				>
-					Contact <em>Nuytsia</em>
-				</a>
-			</div>
-
-			<div className="d-flex mx-3 my-2">
-				<div className="flex-shrink-0">
-					<a
-						className="text-reset"
-						href="/nuytsia/news"
-						title="Publication Alert news feed"
-					>
-						<i className="fa-solid fa-square-rss fa-2x"></i>
-					</a>
-				</div>
-				<div className="flex-grow-1 ms-3">
-					Subscribe to our{" "}
-					<a href="/nuytsia/news" className="text-blue-600 underline">
-						<strong>Publication Alert</strong> news feed
-					</a>
-					.
-					<span className="small">
-						(
-						<a
-							href="https://en.wikipedia.org/wiki/Web_feed"
-							className="text-blue-600 underline"
-						>
-							What is this?
-						</a>
-						)
-					</span>
-				</div>
-			</div>
-		</Card>
 	);
 };
 

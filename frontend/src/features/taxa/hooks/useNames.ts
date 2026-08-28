@@ -1,0 +1,55 @@
+import { useQuery } from "@tanstack/react-query";
+import type { NameSearchParams } from "@/shared/types";
+import { namesService } from "../services/names.service";
+
+// Query-key factory for taxon-name queries. Keeping keys in one place keeps
+// cache reads, invalidations, and prefetches consistent.
+export const namesKeys = {
+	all: ["names"] as const,
+	searches: () => [...namesKeys.all, "search"] as const,
+	search: (params: NameSearchParams) =>
+		[...namesKeys.searches(), params] as const,
+	currentLists: () => [...namesKeys.all, "current"] as const,
+	current: (params: NameSearchParams) =>
+		[...namesKeys.currentLists(), params] as const,
+	details: () => [...namesKeys.all, "detail"] as const,
+	detail: (id: string | number) => [...namesKeys.details(), id] as const,
+	profiles: () => [...namesKeys.all, "profile"] as const,
+	profile: (id: string | number) => [...namesKeys.profiles(), id] as const,
+};
+
+const FIVE_MINUTES = 5 * 60 * 1000;
+
+/** Search names against the advanced-search filters. */
+export const useNameSearch = (params: NameSearchParams) =>
+	useQuery({
+		queryKey: namesKeys.search(params),
+		queryFn: () => namesService.search(params),
+		staleTime: FIVE_MINUTES,
+	});
+
+/** List currently accepted names. */
+export const useCurrentNames = (params: NameSearchParams = {}) =>
+	useQuery({
+		queryKey: namesKeys.current(params),
+		queryFn: () => namesService.getCurrent(params),
+		staleTime: FIVE_MINUTES,
+	});
+
+/** Fetch a single name, skipping the request until an id is available. */
+export const useName = (id: string | number | undefined) =>
+	useQuery({
+		queryKey: namesKeys.detail(id ?? ""),
+		queryFn: () => namesService.getById(id as string | number),
+		enabled: !!id,
+		staleTime: FIVE_MINUTES,
+	});
+
+/** Fetch the aggregated taxon profile for a name. */
+export const useTaxonProfile = (id: string | number | undefined) =>
+	useQuery({
+		queryKey: namesKeys.profile(id ?? ""),
+		queryFn: () => namesService.getProfile(id as string | number),
+		enabled: !!id,
+		staleTime: FIVE_MINUTES,
+	});
