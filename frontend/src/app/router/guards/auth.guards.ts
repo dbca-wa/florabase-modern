@@ -122,105 +122,51 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 	const url = new URL(request.url);
 	const pathname = url.pathname;
 
-	console.log("[RootAuthGuard] Checking path:", { pathname });
-
 	try {
-		// Wait for store initialisation before making auth decisions
+		// Wait for store initialisation before making auth decisions.
 		await rootStore.initialise();
 	} catch (error) {
-		// Don't let API failures block the app
-		console.log(
-			"[RootAuthGuard] Store initialisation failed, but continuing with auth check",
-			{ error }
-		);
+		// A failed initialisation must not block the app; continue anonymously.
+		console.error("[Auth] Store initialisation failed", error);
 	}
 
 	const authStore = rootStore.authStore;
 
-	console.log("[RootAuthGuard] After initialisation", {
-		isInitialised: authStore.isInitialised,
-		isAuthenticated: authStore.isAuthenticated,
-		hasUser: !!authStore.user,
-		pathname,
-		isPublic: isPublicRoute(pathname),
-		isAuth: isAuthRoute(pathname),
-		isProtected: isProtectedRoute(pathname),
-		isAdmin: isAdminRoute(pathname),
-	});
-
-	// Handle public routes - allow access without authentication
+	// Public routes - allow access without authentication.
 	if (isPublicRoute(pathname)) {
-		console.log("[RootAuthGuard] Public route, allowing access");
 		return null;
 	}
 
-	// Handle auth routes
+	// Auth routes (development only) - redirect signed-in users away.
 	if (isAuthRoute(pathname)) {
-		console.log("[RootAuthGuard] Checking auth route access");
-
 		if (process.env.NODE_ENV === "development") {
-			if (authStore.isAuthenticated) {
-				console.log(
-					"[RootAuthGuard] User authenticated, redirecting from auth page to home"
-				);
-				return redirect("/");
-			}
-			console.log(
-				"[RootAuthGuard] User not authenticated, allowing access to auth pages"
-			);
-			return null;
-		} else {
-			// In production, you might not want local auth routes
-			console.log(
-				"[RootAuthGuard] Auth routes not available in production"
-			);
-			return redirect("/");
+			return authStore.isAuthenticated ? redirect("/") : null;
 		}
+		return redirect("/");
 	}
 
-	// Handle admin routes - require authentication AND admin role
+	// Admin routes - require authentication and an admin/manager role.
 	if (isAdminRoute(pathname)) {
-		console.log("[RootAuthGuard] Admin route detected");
-
 		if (!authStore.isAuthenticated) {
-			console.log(
-				"[RootAuthGuard] Admin route requires authentication, redirecting to login"
-			);
 			const returnTo = encodeURIComponent(pathname + url.search);
 			return redirect(`/auth/login?returnTo=${returnTo}`);
 		}
-
 		if (!authStore.isManager) {
-			console.log(
-				"[RootAuthGuard] User lacks admin/manager role, showing forbidden"
-			);
 			return redirect("/403");
 		}
-
-		console.log("[RootAuthGuard] Admin access granted");
 		return null;
 	}
 
-	// Handle protected routes - require authentication
+	// Protected routes - require authentication.
 	if (isProtectedRoute(pathname)) {
-		console.log("[RootAuthGuard] Protected route detected");
-
 		if (!authStore.isAuthenticated) {
-			console.log(
-				"[RootAuthGuard] Protected route requires authentication, redirecting to login"
-			);
 			const returnTo = encodeURIComponent(pathname + url.search);
 			return redirect(`/auth/login?returnTo=${returnTo}`);
 		}
-
-		console.log(
-			"[RootAuthGuard] User authenticated, allowing access to protected route"
-		);
 		return null;
 	}
 
-	// For any other routes not explicitly defined, default to public access
-	console.log("[RootAuthGuard] Unknown route, defaulting to public access");
+	// Unknown routes default to public access.
 	return null;
 };
 

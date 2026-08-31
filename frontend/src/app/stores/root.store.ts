@@ -51,30 +51,18 @@ export class RootStore implements RootStoreType {
 			return;
 		}
 
-		console.log("[RootStore] Initialising application stores...");
-
 		try {
-			// Initialise auth store FIRST
+			// Initialise the auth store first (resolves the current user).
 			await this.authStore.initialise();
 
-			console.log("[RootStore] Auth store initialised", {
-				isAuthenticated: this.authStore.isAuthenticated,
-				userId: this.authStore.user?.id,
-			});
-
-			// Init critical stores (blocking stores)
+			// Initialise critical (blocking) stores.
 			const criticalStores = [this.uiStore.initialise?.()];
-
 			await Promise.all(criticalStores.filter(Boolean));
 
-			// Init other stores that are dependent after
+			// Initialise remaining stores in the background.
 			this.initialiseNonCriticalStores();
 
 			this.isInitialised = true;
-
-			console.log(
-				"[RootStore] Application stores initialised successfully"
-			);
 		} catch (error: unknown) {
 			console.error(
 				"[RootStore] Failed to initialise critical stores",
@@ -87,10 +75,7 @@ export class RootStore implements RootStoreType {
 	// Initialise non-critical stores in background
 	private async initialiseNonCriticalStores(): Promise<void> {
 		try {
-			console.log(
-				"[RootStore] Initialising non-critical stores in background"
-			);
-			// Add other stores here as needed
+			// Additional non-blocking stores are initialised here as needed.
 		} catch (error) {
 			console.error(
 				"[RootStore] Non-critical store initialisation encountered errors",
@@ -101,8 +86,6 @@ export class RootStore implements RootStoreType {
 	}
 
 	async handleUnauthorised(): Promise<void> {
-		console.log("[RootStore] Handling unauthorised access");
-
 		try {
 			await this.authStore.logout();
 		} catch (error) {
@@ -120,10 +103,7 @@ export class RootStore implements RootStoreType {
 			document.visibilityState === "visible" &&
 			this.authStore.isAuthenticated
 		) {
-			console.log(
-				"[RootStore] Page became visible, checking auth status"
-			);
-			// refresh auth status here if needed
+			// Re-check auth status when the tab becomes visible again.
 			this.authStore.refreshUser();
 		}
 	};
@@ -137,7 +117,6 @@ export class RootStore implements RootStoreType {
 	): void {
 		this.navigate = navigate;
 		this.authStore.setNavigate(navigate);
-		console.log("[RootStore] Navigation handler set for all stores");
 	}
 
 	// Health check with enhanced logging
@@ -159,7 +138,6 @@ export class RootStore implements RootStoreType {
 			},
 		};
 
-		console.log("[RootStore] Health check performed", status);
 		return status;
 	}
 
@@ -184,7 +162,6 @@ export class RootStore implements RootStoreType {
 		if (this.isShuttingDown) return;
 
 		this.isShuttingDown = true;
-		console.log("[RootStore] Shutting down application stores...");
 
 		try {
 			// Cleanup event listeners
@@ -210,8 +187,6 @@ export class RootStore implements RootStoreType {
 
 			this.isInitialised = false;
 			this.initialisationPromise = null;
-
-			console.log("[RootStore] Application stores shutdown complete");
 		} catch (error) {
 			console.error(
 				"[RootStore] Error during application shutdown",
@@ -228,7 +203,4 @@ if (process.env.NODE_ENV === "development") {
 	(
 		window as unknown as { florabaseDevHelpers?: unknown }
 	).florabaseDevHelpers = rootStore.getDevHelpers();
-	console.log(
-		"[RootStore] Development helpers available at window.florabaseDevHelpers"
-	);
 }

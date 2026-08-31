@@ -17,7 +17,7 @@ const Preamble = () => {
 					onClick={() =>
 						window.open(
 							"https://www.dbca.wa.gov.au/science/research-tools-and-repositories/western-australian-herbarium",
-							"_blank"
+							"_blank",
 						)
 					}
 					variant={"inTextLink"}
@@ -41,7 +41,7 @@ const Preamble = () => {
 const DashButtons = () => {
 	const navigate = useNavigate();
 	return (
-		<div className="flex flex-col gap-3 w-full">
+		<div className="flex flex-col md:flex-row gap-3 w-full">
 			<Button
 				onClick={() => navigate("/search/advanced")}
 				variant={"dashButton"}

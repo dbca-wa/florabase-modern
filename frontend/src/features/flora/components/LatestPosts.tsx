@@ -14,7 +14,9 @@ export const LatestPosts = () => {
 				<Separator />
 			</div>
 
-			{isLoading && <p className="text-muted-foreground">Loading posts…</p>}
+			{isLoading && (
+				<p className="text-muted-foreground">Loading posts…</p>
+			)}
 
 			{isError && (
 				<p className="text-muted-foreground">
@@ -23,7 +25,7 @@ export const LatestPosts = () => {
 			)}
 
 			{!isLoading && !isError && (
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col gap-8 md:grid md:grid-cols-2 xl:grid-cols-3">
 					{posts.map((post) => (
 						<PostCard key={post.id} post={post} />
 					))}

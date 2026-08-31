@@ -5,6 +5,7 @@ import {
 	Card,
 	CardContent,
 	CardTitle,
+	CardFooter,
 } from "@/shared/components/ui/card";
 
 // Placeholder shown when a post has no feature image, keeping card heights even.
@@ -26,13 +27,13 @@ export const PostCard = ({ post }: { post: InFocusPost }) => {
 	const navigate = useNavigate();
 
 	return (
-		<Card className="mb-6 h-full">
+		<Card className="h-full p-0 border-0 gap-0 relative flex flex-col">
 			<img
 				src={post.feature_image ?? PLACEHOLDER_IMAGE}
 				alt={post.feature_image ? post.title : ""}
-				className="w-full h-48 object-cover rounded-t-lg"
+				className="w-full h-100 object-cover rounded-t-lg"
 			/>
-			<CardContent className="p-6">
+			<CardContent className="p-6 border-b border-gray-200 flex-1">
 				<CardTitle className="text-xl mb-2">{post.title}</CardTitle>
 				{post.subtitle && (
 					<h4 className="text-lg text-gray-600 mb-3">
@@ -44,15 +45,15 @@ export const PostCard = ({ post }: { post: InFocusPost }) => {
 				)}
 				<Button
 					onClick={() => navigate(`/in-focus/${post.id}`)}
-					variant="outline"
-					className="min-h-[44px] touch-manipulation mb-4"
+					variant="link"
+					className="touch-manipulation p-0 underline"
 				>
 					Read
 				</Button>
-				<p className="text-sm text-gray-500">
-					{formatDisplayDate(post.published_date)}
-				</p>
 			</CardContent>
+			<CardFooter className="text-sm text-gray-500 bg-[#F9F9F9]">
+				{formatDisplayDate(post.published_date)}
+			</CardFooter>
 		</Card>
 	);
 };

@@ -23,7 +23,6 @@
 		"noUncheckedSideEffectImports": true,
 
 		// For IDE
-		"baseUrl": ".",
 		"paths": {
 			"@/*": ["./src/*"]
 		}
