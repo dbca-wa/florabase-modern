@@ -1,4 +1,5 @@
 import { makeObservable, observable } from "mobx";
+import { apiClient } from "@/shared/services/api";
 import { UIStore } from "./ui.store";
 import { AuthStore } from "./auth.store";
 
@@ -25,6 +26,11 @@ export class RootStore implements RootStoreType {
 	constructor() {
 		this.uiStore = new UIStore();
 		this.authStore = new AuthStore();
+
+		// Route API 401s through the auth store (clear user + redirect to sign-in).
+		apiClient.setUnauthorizedHandler(() => {
+			this.authStore.handleUnauthorised();
+		});
 
 		makeObservable(this, {
 			isInitialised: observable,
@@ -165,8 +171,6 @@ export class RootStore implements RootStoreType {
 		}
 
 		return {
-			toggleAuth: () => this.authStore.toggleAuthentication(),
-			loginAsAdmin: () => this.authStore.loginAsAdmin(),
 			logout: () => this.authStore.logout(),
 			getHealthStatus: () => this.getHealthStatus(),
 			stores: {
@@ -219,9 +223,11 @@ export class RootStore implements RootStoreType {
 
 export const rootStore = new RootStore();
 
-// In development, expose helpers to window for easy testing
+// In development, expose helpers on window for easy manual testing.
 if (process.env.NODE_ENV === "development") {
-	(window as any).florabaseDevHelpers = rootStore.getDevHelpers();
+	(
+		window as unknown as { florabaseDevHelpers?: unknown }
+	).florabaseDevHelpers = rootStore.getDevHelpers();
 	console.log(
 		"[RootStore] Development helpers available at window.florabaseDevHelpers"
 	);

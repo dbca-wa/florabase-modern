@@ -29,6 +29,15 @@ if (!Element.prototype.scrollIntoView) {
 	Element.prototype.scrollIntoView = () => {};
 }
 
+// jsdom lacks ResizeObserver, which the UI store observes on construction.
+if (typeof globalThis.ResizeObserver === "undefined") {
+	globalThis.ResizeObserver = class {
+		observe() {}
+		unobserve() {}
+		disconnect() {}
+	} as unknown as typeof ResizeObserver;
+}
+
 // Run every test against the shared mock API handlers.
 beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 

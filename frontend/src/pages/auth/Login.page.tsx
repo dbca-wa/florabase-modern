@@ -1,208 +1,131 @@
 import { useState } from "react";
+import { useNavigate, useSearchParams, Link } from "react-router";
+import { observer } from "mobx-react-lite";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useAuthStore } from "@/app/providers/store.provider";
+import { loginSchema, type LoginValues } from "@/features/auth";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 
-const LoginPage = () => {
-	const [formData, setFormData] = useState({
-		username: "",
-		password: "",
-	});
-	const [isLoading, setIsLoading] = useState(false);
+const LoginPage = observer(() => {
+	const authStore = useAuthStore();
+	const navigate = useNavigate();
+	const [searchParams] = useSearchParams();
+	const returnTo = searchParams.get("returnTo") || "/";
 	const [error, setError] = useState<string | null>(null);
 
-	// Get redirect URL from query params
-	const urlParams = new URLSearchParams(window.location.search);
-	const redirectUrl = urlParams.get("returnTo") || "/";
+	const {
+		register,
+		handleSubmit,
+		formState: { errors, isSubmitting },
+	} = useForm<LoginValues>({
+		resolver: zodResolver(loginSchema),
+		defaultValues: { username: "", password: "" },
+	});
 
-	const handleInputChange = (field: keyof typeof formData, value: string) => {
-		setFormData((prev) => ({
-			...prev,
-			[field]: value,
-		}));
-		// Clear error when user starts typing
-		if (error) setError(null);
-	};
-
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-
-		if (!formData.username || !formData.password) {
-			setError("Please enter both username and password.");
-			return;
-		}
-
-		setIsLoading(true);
+	const onSubmit = async (values: LoginValues) => {
 		setError(null);
-
-		try {
-			// Simulate API call - in real app this would be actual authentication
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-
-			// Mock authentication logic
-			if (
-				formData.username === "admin@florabase.com" &&
-				formData.password === "password"
-			) {
-				// Successful login - redirect
-				window.location.href = redirectUrl;
-			} else {
-				setError("Invalid username or password. Please try again.");
-			}
-		} catch (err) {
-			setError("An error occurred during sign in. Please try again.");
-		} finally {
-			setIsLoading(false);
+		const result = await authStore.login(values);
+		if (result.success) {
+			navigate(returnTo, { replace: true });
+		} else {
+			setError(result.error || "Invalid username or password.");
 		}
 	};
 
 	return (
-		<div className="container mt-5">
-			<main className="col">
-				{/* Error Messages */}
+		<div className="container mx-auto px-4 py-10">
+			<main className="max-w-md mx-auto">
 				{error && (
-					<Alert className="mb-4 max-w-md mx-auto">
-						<AlertDescription className="text-red-600">
+					<Alert className="mb-4">
+						<AlertDescription className="text-red-600" role="alert">
 							{error}
 						</AlertDescription>
 					</Alert>
 				)}
 
-				{/* Login Form */}
-				<form onSubmit={handleSubmit} className="row">
-					{redirectUrl !== "/" && (
-						<input
-							type="hidden"
-							name="redirect"
-							value={redirectUrl}
-						/>
-					)}
+				<form onSubmit={handleSubmit(onSubmit)} noValidate>
+					<Card>
+						<CardContent className="p-6">
+							<h1 className="text-2xl font-bold mb-6">Sign In</h1>
 
-					<div className="col-12 col-md-6 mx-auto">
-						<Card className="bg-light">
-							<CardContent className="p-4">
-								<fieldset className="mb-3">
-									<legend className="h3 mb-4">Sign In</legend>
-
-									{/* Username Field */}
-									<div className="mb-3">
-										<label
-											htmlFor="username"
-											className="form-label"
-										>
-											Username or Email
-										</label>
-										<Input
-											id="username"
-											type="email"
-											className="min-h-[44px]"
-											placeholder="Enter your email address"
-											value={formData.username}
-											onChange={(e) =>
-												handleInputChange(
-													"username",
-													e.target.value
-												)
-											}
-											required
-											autoComplete="username"
-										/>
-									</div>
-
-									{/* Password Field */}
-									<div className="mb-4">
-										<label
-											htmlFor="password"
-											className="form-label"
-										>
-											Password
-										</label>
-										<Input
-											id="password"
-											type="password"
-											className="min-h-[44px]"
-											placeholder="Enter your password"
-											value={formData.password}
-											onChange={(e) =>
-												handleInputChange(
-													"password",
-													e.target.value
-												)
-											}
-											required
-											autoComplete="current-password"
-										/>
-									</div>
-
-									{/* Submit Button */}
-									<Button
-										type="submit"
-										size="lg"
-										className="w-100 min-h-[44px] touch-manipulation mb-3"
-										disabled={isLoading}
-									>
-										{isLoading
-											? "Signing In..."
-											: "Sign In"}
-									</Button>
-								</fieldset>
-
-								{/* Forgot Password Link */}
-								<p className="card-text text-center">
-									<a
-										href="/auth/forgot-password"
-										className="text-danger text-decoration-none hover:underline min-h-[44px] inline-block py-2"
-									>
-										Forgotten your password?
-									</a>
-								</p>
-
-								{/* Sign Up Link */}
-								<div className="text-center mt-3 pt-3 border-top">
-									<p className="mb-2 text-muted">
-										Don't have an account?
+							<div className="mb-4">
+								<label htmlFor="username" className="block mb-1 font-medium">
+									Username or Email
+								</label>
+								<Input
+									id="username"
+									type="text"
+									autoComplete="username"
+									aria-invalid={!!errors.username}
+									aria-describedby={
+										errors.username ? "username-error" : undefined
+									}
+									{...register("username")}
+								/>
+								{errors.username && (
+									<p id="username-error" role="alert" className="text-red-600 text-sm mt-1">
+										{errors.username.message}
 									</p>
-									<a
-										href="/auth/sign-up"
-										className="btn btn-outline-primary min-h-[44px] touch-manipulation"
-									>
-										Create Account
-									</a>
-								</div>
-							</CardContent>
-						</Card>
-					</div>
-				</form>
+								)}
+							</div>
 
-				{/* Demo Credentials (Development Only) */}
-				{process.env.NODE_ENV === "development" && (
-					<div className="col-12 col-md-6 mx-auto mt-4">
-						<Card className="border-warning">
-							<CardContent className="p-3">
-								<h6 className="text-warning mb-2">
-									<i className="fa-solid fa-code me-2"></i>
-									Development Mode
-								</h6>
-								<p className="small mb-2">
-									Demo credentials for testing:
+							<div className="mb-6">
+								<label htmlFor="password" className="block mb-1 font-medium">
+									Password
+								</label>
+								<Input
+									id="password"
+									type="password"
+									autoComplete="current-password"
+									aria-invalid={!!errors.password}
+									aria-describedby={
+										errors.password ? "password-error" : undefined
+									}
+									{...register("password")}
+								/>
+								{errors.password && (
+									<p id="password-error" role="alert" className="text-red-600 text-sm mt-1">
+										{errors.password.message}
+									</p>
+								)}
+							</div>
+
+							<Button
+								type="submit"
+								size="lg"
+								className="w-full min-h-[44px]"
+								disabled={isSubmitting}
+							>
+								{isSubmitting ? "Signing in..." : "Sign In"}
+							</Button>
+
+							<p className="text-center mt-4">
+								<Link
+									to="/auth/forgot-password"
+									className="text-blue-600 underline"
+								>
+									Forgotten your password?
+								</Link>
+							</p>
+
+							<div className="text-center mt-4 pt-4 border-t">
+								<p className="mb-2 text-gray-600">
+									Don't have an account?
 								</p>
-								<div className="small text-muted">
-									<div>
-										<strong>Email:</strong>{" "}
-										admin@florabase.com
-									</div>
-									<div>
-										<strong>Password:</strong> password
-									</div>
-								</div>
-							</CardContent>
-						</Card>
-					</div>
-				)}
+								<Button asChild variant="outline" className="min-h-[44px]">
+									<Link to="/auth/sign-up">Create Account</Link>
+								</Button>
+							</div>
+						</CardContent>
+					</Card>
+				</form>
 			</main>
 		</div>
 	);
-};
+});
 
 export default LoginPage;

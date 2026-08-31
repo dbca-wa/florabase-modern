@@ -58,11 +58,15 @@ export class ApiClientService {
 			return config;
 		});
 
-		// Map errors and route 401s through the unauthorised handler.
+		// Map errors and route 401s through the unauthorised handler, unless the
+		// caller opted out (e.g. the current-user probe, where a 401 just means
+		// "anonymous" and must not trigger a redirect).
 		this.client.interceptors.response.use(
 			(response) => response,
 			async (error: AxiosError) => {
-				if (error.response?.status === 401) {
+				const skipRedirect =
+					error.config?.headers?.["X-Skip-Auth-Redirect"];
+				if (error.response?.status === 401 && !skipRedirect) {
 					logger.info("Received 401 response, clearing session");
 					await this.handleUnauthorized();
 				}

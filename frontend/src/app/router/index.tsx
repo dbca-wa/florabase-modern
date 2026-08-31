@@ -11,6 +11,7 @@ import ErrorPage from "@/shared/components/layout/ErrorPage";
 
 // Public Pages
 import DashboardPage from "@/pages/Dashboard.page";
+import Error403Page from "@/pages/Error403.page";
 
 import HelpPage from "@/pages/help/Help.page";
 import HelpConservationCodesPage from "@/pages/help/HelpConservationCodes.page";
@@ -86,6 +87,7 @@ export const router = createBrowserRouter([
 				element: <MainLayout />, // Layout for public pages (different header/footer)
 				children: [
 					{ index: true, element: <DashboardPage /> }, // Landing/home page
+					{ path: "403", element: <Error403Page /> },
 
 					// Help Pages
 					{

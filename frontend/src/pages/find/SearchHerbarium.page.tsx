@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { observer } from "mobx-react-lite";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { cn } from "@/shared/utils";
+import { cn, resolveCoordinates } from "@/shared/utils";
+import { useAuthStore } from "@/app/providers/store.provider";
 import { Button } from "@/shared/components/ui/button";
 import {
 	Card,
@@ -64,24 +66,26 @@ const TextField = ({
 	</div>
 );
 
-const CoordinateCell = ({ specimen }: { specimen: Specimen }) => {
-	if (specimen.sensitivity === "restricted") {
-		return (
-			<span className="text-amber-700 text-sm">
-				<i className="fa-solid fa-location-dot-slash mr-1"></i>
-				Coordinates restricted
-			</span>
-		);
+const CoordinateCell = observer(({ specimen }: { specimen: Specimen }) => {
+	const authStore = useAuthStore();
+	const coords = resolveCoordinates(specimen, authStore.canViewFullSpecimen);
+
+	if (!coords.visible) {
+		return <span className="text-gray-400 text-sm">Not recorded</span>;
 	}
-	if (specimen.latitude !== null && specimen.longitude !== null) {
-		return (
-			<span className="text-gray-700 text-sm">
-				{specimen.latitude.toFixed(4)}, {specimen.longitude.toFixed(4)}
-			</span>
-		);
-	}
-	return <span className="text-gray-400 text-sm">Not recorded</span>;
-};
+
+	return (
+		<span
+			className={coords.restricted ? "text-amber-700 text-sm" : "text-gray-700 text-sm"}
+		>
+			{coords.latitude?.toFixed(coords.restricted ? 1 : 4)},{" "}
+			{coords.longitude?.toFixed(coords.restricted ? 1 : 4)}
+			{coords.restricted && (
+				<span className="ml-1">(approximate — restricted taxon)</span>
+			)}
+		</span>
+	);
+});
 
 const SpecimenCard = ({ specimen }: { specimen: Specimen }) => (
 	<Card>

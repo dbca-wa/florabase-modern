@@ -4,3 +4,15 @@ export {
 	scientificNameText,
 	type NameSegment,
 } from "./name-format.utils";
+export {
+	hasRole,
+	hasAnyRole,
+	isAdmin,
+	isManager,
+	isPotmEditor,
+	canViewFullSpecimen,
+} from "./roles.utils";
+export {
+	resolveCoordinates,
+	type DisplayCoordinates,
+} from "./specimen.utils";

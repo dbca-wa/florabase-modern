@@ -5,6 +5,7 @@ import { LoaderFunctionArgs, redirect } from "react-router";
 const PUBLIC_ROUTES = [
 	// Standalone
 	"/", // Dashboard.page
+	"/403", // Error403.page (forbidden)
 	"/help", // Help.page
 
 	// Extra help pages
@@ -189,9 +190,11 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 			return redirect(`/auth/login?returnTo=${returnTo}`);
 		}
 
-		if (!authStore.isAdmin) {
-			console.log("[RootAuthGuard] User not admin, redirecting to home");
-			return redirect("/");
+		if (!authStore.isManager) {
+			console.log(
+				"[RootAuthGuard] User lacks admin/manager role, showing forbidden"
+			);
+			return redirect("/403");
 		}
 
 		console.log("[RootAuthGuard] Admin access granted");
