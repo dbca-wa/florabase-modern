@@ -1,0 +1,34 @@
+name: Sync Staging with Main
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-staging:
+    name: Sync Staging Branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync staging with main
+        run: |
+          git fetch origin main
+          git checkout -B staging origin/main
+          git push origin staging --force
+
+      - name: Notify sync complete
+        run: |
+          echo "Staging branch synced with main"
+          echo "Staging is now at commit: $(git rev-parse HEAD)"

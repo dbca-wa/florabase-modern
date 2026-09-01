@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: florabase-deployment
+  labels:
+    app: florabase-prod
+spec:
+  selector:
+    matchLabels:
+      app: florabase-prod
+  template:
+    metadata:
+      labels:
+        app: florabase-prod
+    spec:
+      containers:
+        - name: florabase-frontend
+          imagePullPolicy: Always

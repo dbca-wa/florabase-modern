@@ -43,3 +43,41 @@ See the individual README files in `frontend/` and `backend/` directories for se
 ## Reference
 
 The original PHP application is gitignored, get a copy if you are cloning as well as any required data and config to run
+
+## Deployment
+
+The frontend is containerised and deployed to Kubernetes, following the same
+approach as the other DBCA apps.
+
+### Container image
+
+```bash
+# Build the frontend image
+docker build -t ghcr.io/dbca-wa/florabase-frontend:local ./frontend
+```
+
+The image is a multi-stage bun build that serves the built SPA from a small Bun
+static server (`frontend/server.js`) on port 3000.
+
+### CI/CD
+
+- `test.yml` runs the frontend tests with coverage on pull requests.
+- `deploy-staging.yml` builds and publishes `florabase-frontend:test` on pushes to
+  `staging`.
+- `deploy-prod.yml` builds and publishes the versioned/`latest` image on release,
+  then bumps the prod kustomize image tag.
+
+### Kubernetes (kustomize)
+
+```bash
+# Render an environment
+kubectl kustomize kustomize/overlays/test
+kubectl kustomize kustomize/overlays/prod
+```
+
+Each overlay needs a real `.env` (copy from `.env.example`). Real `.env` files are
+gitignored and provided out-of-band; never commit secrets.
+
+> The backend is not part of the current deployment. The deployment, service,
+> ingress, and network policy include marked insertion points for the backend
+> container and its routes, to be added once the backend exists.

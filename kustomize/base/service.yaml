@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: florabase-clusterip
+spec:
+  type: ClusterIP
+  ports:
+    - name: frontend
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+    # The backend port (8000) is added here once the florabase backend exists.

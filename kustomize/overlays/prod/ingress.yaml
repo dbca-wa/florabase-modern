@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: florabase-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: florabase.dbca.wa.gov.au
+      http:
+        paths:
+          # Backend path routes (/admin, /api, /files, /static) to the backend
+          # service on port 8000 are added here once the backend exists.
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: florabase-clusterip-prod
+                port:
+                  number: 3000

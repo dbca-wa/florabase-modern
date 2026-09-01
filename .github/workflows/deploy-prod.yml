@@ -1,0 +1,197 @@
+name: Deploy Production
+
+on:
+  release:
+    types: [published]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_PREFIX: dbca-wa/florabase
+
+permissions:
+  contents: write
+  packages: write
+  pull-requests: read
+
+jobs:
+  # ====================== DETECT CHANGES ======================
+  detect-changes:
+    name: Detect Changes
+    runs-on: ubuntu-latest
+    outputs:
+      frontend: ${{ steps.flags.outputs.frontend }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set build flags for release
+        id: flags
+        run: echo "frontend=true" >> $GITHUB_OUTPUT
+
+  # ====================== TESTS ======================
+  run-tests:
+    name: Run Tests
+    needs: detect-changes
+    uses: ./.github/workflows/test.yml
+
+  # ====================== BUILD FRONTEND ======================
+  build-frontend-prod:
+    name: Build Frontend (${{ matrix.arch }})
+    needs: [run-tests, detect-changes]
+    if: needs.detect-changes.outputs.frontend == 'true'
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log into registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract version
+        id: sha
+        run: |
+          SHORT_SHA=${GITHUB_SHA::7}
+          VERSION=$(git describe --tags --always 2>/dev/null || echo "${SHORT_SHA}")
+          echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
+          echo "Build version: ${VERSION}"
+
+      - name: Build and push Frontend image (per-arch)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          platforms: linux/${{ matrix.arch }}
+          push: true
+          provenance: false
+          sbom: false
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend:${{ steps.sha.outputs.VERSION }}-${{ matrix.arch }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend:latest-${{ matrix.arch }}
+          build-args: |
+            VITE_VERSION=${{ steps.sha.outputs.VERSION }}
+            VITE_SENTRY_DSN=${{ secrets.SENTRY_DSN }}
+          cache-from: type=gha,scope=frontend-prod-${{ matrix.arch }}
+          cache-to: type=gha,mode=min,scope=frontend-prod-${{ matrix.arch }}
+          labels: |
+            org.opencontainers.image.title=Florabase Frontend
+            org.opencontainers.image.version=${{ steps.sha.outputs.VERSION }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+  # ====================== MERGE FRONTEND MANIFEST ======================
+  merge-frontend-prod:
+    name: Merge Frontend Manifest
+    runs-on: ubuntu-latest
+    needs: [build-frontend-prod, detect-changes]
+    if: success()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log into registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract version
+        id: sha
+        run: |
+          VERSION=$(git describe --tags --always 2>/dev/null || echo "${GITHUB_SHA::7}")
+          echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Create and push multi-arch manifests
+        run: |
+          IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_PREFIX }}-frontend
+          VERSION=${{ steps.sha.outputs.VERSION }}
+
+          docker buildx imagetools create \
+            -t ${IMAGE}:${VERSION} \
+            -t ${IMAGE}:latest \
+            ${IMAGE}:${VERSION}-amd64 \
+            ${IMAGE}:${VERSION}-arm64
+
+  # ====================== UPDATE KUSTOMIZE ======================
+  update-kustomize:
+    name: Update Kustomize Configuration
+    needs: [detect-changes, merge-frontend-prod]
+    runs-on: ubuntu-latest
+    if: success()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Extract version
+        id: sha
+        run: |
+          VERSION=$(git describe --tags --always 2>/dev/null || echo "${GITHUB_SHA::7}")
+          echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Update kustomize image tag
+        run: |
+          VERSION=${{ steps.sha.outputs.VERSION }}
+          if [ -f "kustomize/overlays/prod/kustomization.yaml" ]; then
+            sed -i "s|newTag: .*|newTag: ${VERSION}|g" kustomize/overlays/prod/kustomization.yaml
+            git diff kustomize/overlays/prod/kustomization.yaml
+          else
+            echo "Warning: kustomize/overlays/prod/kustomization.yaml not found"
+          fi
+
+      - name: Commit and push kustomize update
+        run: |
+          VERSION=${{ steps.sha.outputs.VERSION }}
+          if git diff --quiet kustomize/; then
+            echo "No kustomize changes to commit"
+          else
+            git add kustomize/overlays/prod/kustomization.yaml
+            git commit -m "chore: update kustomize to ${VERSION} [skip ci]"
+            git push
+          fi
+
+  # ====================== CLEANUP OLD PACKAGES ======================
+  cleanup:
+    name: Cleanup Old Package Versions
+    runs-on: ubuntu-latest
+    needs: [merge-frontend-prod]
+    if: always()
+    steps:
+      - name: Delete untagged frontend image versions
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: florabase-frontend
+          package-type: container
+          min-versions-to-keep: 10
+          delete-only-untagged-versions: true
+        continue-on-error: true
