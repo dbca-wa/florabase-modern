@@ -3,6 +3,18 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "accessibility": {
+    "enabled": true,
+    "severity": "warning",
+    "rules": [
+      "semantic-html",
+      "aria-attributes",
+      "keyboard-navigation",
+      "form-labels",
+      "alt-text",
+      "heading-hierarchy"
+    ]
+  },
   "scripts": {
     "dev": "bun run vite --host=127.0.0.1 --port=3000",
     "build": "bun run tsc && bun run vite build",
