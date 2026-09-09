@@ -24,5 +24,23 @@ export default tseslint.config(
 				{ allowConstantExport: true },
 			],
 		},
+	},
+	{
+		// shadcn/ui components are generated and colocate their variant helpers
+		// with the component export, which the fast-refresh rule flags. This is
+		// the intended shadcn pattern, so the rule is not meaningful here.
+		files: ["src/shared/components/ui/**/*.{ts,tsx}"],
+		rules: {
+			"react-refresh/only-export-components": "off",
+		},
+	},
+	{
+		// Context providers intentionally colocate the Provider component with
+		// its consumer hooks (useStore, useUIStore, etc.). Splitting them out
+		// would fragment the context module for no real fast-refresh benefit.
+		files: ["src/app/providers/**/*.{ts,tsx}"],
+		rules: {
+			"react-refresh/only-export-components": "off",
+		},
 	}
 );

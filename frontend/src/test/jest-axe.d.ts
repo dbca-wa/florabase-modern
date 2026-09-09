@@ -1,38 +1,15 @@
-// Ambient types for jest-axe, which ships without its own declarations.
-// Covers the small surface used in tests and teaches vitest's expect about the
-// accessibility matcher.
-declare module "jest-axe" {
-	import type { AxeResults, RunOptions, Spec } from "axe-core";
-
-	export interface JestAxeConfigureOptions extends RunOptions {
-		globalOptions?: Spec;
-	}
-
-	export type JestAxe = (
-		html: Element | string,
-		options?: RunOptions
-	) => Promise<AxeResults>;
-
-	export const axe: JestAxe;
-	export function configureAxe(options?: JestAxeConfigureOptions): JestAxe;
-
-	export interface AssertionsResult {
-		message(): string;
-		pass: boolean;
-	}
-
-	export const toHaveNoViolations: {
-		toHaveNoViolations(results?: Partial<AxeResults>): AssertionsResult;
-	};
-}
-
-interface CustomAxeMatchers<R = unknown> {
-	toHaveNoViolations(): R;
-}
+// This top-level import keeps the file a module so the `declare module "vitest"`
+// block below augments the vitest module rather than redefining it (which would
+// wipe describe/it/expect). @types/jest-axe supplies the jest-axe declarations;
+// here we only teach vitest's expect about the accessibility matcher.
+import "vitest";
+import type { AxeResults } from "axe-core";
 
 declare module "vitest" {
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-	interface Assertion<T = unknown> extends CustomAxeMatchers<T> {}
-	// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-	interface AsymmetricMatchersContaining extends CustomAxeMatchers {}
+	interface Assertion<T = unknown> {
+		toHaveNoViolations(results?: Partial<AxeResults>): T;
+	}
+	interface AsymmetricMatchersContaining {
+		toHaveNoViolations(results?: Partial<AxeResults>): void;
+	}
 }
