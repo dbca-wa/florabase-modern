@@ -4,8 +4,6 @@ import { Button } from "../ui";
 import { Input } from "../ui/input";
 import { cn } from "@/shared/utils";
 import { FaExclamation, FaSearch } from "react-icons/fa";
-import { GrHelp } from "react-icons/gr";
-import { HelpCircle, HelpCircleIcon } from "lucide-react";
 import { MdHelpCenter } from "react-icons/md";
 
 const ServiceNotice = () => {

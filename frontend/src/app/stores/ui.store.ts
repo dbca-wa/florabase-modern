@@ -21,7 +21,6 @@ interface UIStoreState {
 }
 
 export class UIStore extends BaseStore<UIStoreState> {
-	private readonly MOBILE_BREAKPOINT = 768; // Standard mobile breakpoint
 	private readonly MOBILE_MAX_WIDTH = 767; // Anything 767px and below is mobile
 	private resizeObserver?: ResizeObserver;
 

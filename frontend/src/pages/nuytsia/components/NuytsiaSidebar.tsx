@@ -1,4 +1,5 @@
 import { Card } from "@/shared/components/ui/card";
+import type { ReactNode } from "react";
 
 // Identifiers for the currently active sidebar link, used to highlight it.
 export type NuytsiaSidebarPage =
@@ -18,7 +19,7 @@ interface NuytsiaSidebarProps {
 const FALLBACK_COVER =
 	"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OdXl0c2lhIENvdmVyPC90ZXh0Pjwvc3ZnPg==";
 
-const NAV_ITEMS: { href: string; page: NuytsiaSidebarPage; label: JSX.Element }[] =
+const NAV_ITEMS: { href: string; page: NuytsiaSidebarPage; label: ReactNode }[] =
 	[
 		{
 			href: "/nuytsia",

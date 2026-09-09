@@ -94,7 +94,19 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 	);
 };
 
-const resourceCategories = [
+interface ResourceItem {
+	name: string;
+	description: string;
+	url?: string;
+	internal?: string;
+}
+
+interface ResourceCategory {
+	title: string;
+	items: ResourceItem[];
+}
+
+const resourceCategories: ResourceCategory[] = [
 	{
 		title: "Downloads",
 		items: [

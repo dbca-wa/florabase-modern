@@ -3,7 +3,6 @@ import { createBrowserRouter } from "react-router";
 import { rootAuthGuard, adminGuard } from "@/app/router/guards/auth.guards";
 
 // Layouts
-import AuthLayout from "@/shared/components/layout/AuthLayout";
 import MainLayout from "@/shared/components/layout/MainLayout";
 
 // Error
@@ -242,7 +241,7 @@ export const router = createBrowserRouter([
 			},
 
 			// Auth routes - only show in development (or adjust for production)
-			...(process.env.NODE_ENV === "development"
+			...(import.meta.env.DEV
 				? [
 						{
 							path: "auth",

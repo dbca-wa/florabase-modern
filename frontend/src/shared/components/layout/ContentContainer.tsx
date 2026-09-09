@@ -1,11 +1,7 @@
-import { useUIStore } from "@/app/providers/store.provider";
-import { cn } from "@/shared/utils";
 import { observer } from "mobx-react-lite";
 import type { ReactNode } from "react";
 
 const ContentContainer = observer(({ children }: { children: ReactNode }) => {
-	const uiStore = useUIStore();
-
 	return (
 		<main
 			className={

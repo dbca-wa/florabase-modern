@@ -64,7 +64,7 @@ export abstract class BaseStore<T extends StoreState = StoreState> {
 	// async action wrapper with retry logic
 	protected async executeAsync<TResult>(
 		operation: () => Promise<TResult>,
-		operationName: string,
+		_operationName: string,
 		options: {
 			retryAttempts?: number;
 			retryDelay?: number;

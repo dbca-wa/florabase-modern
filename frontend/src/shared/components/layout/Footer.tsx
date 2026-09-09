@@ -5,7 +5,6 @@ import { useNavigate } from "react-router";
 import { Button } from "../ui";
 
 const Links = observer(() => {
-	const isMobile = useUIStore().isMobile;
 	const navigate = useNavigate();
 
 	return (
@@ -81,7 +80,6 @@ const OtherInfo = () => {
 };
 
 const Citing = observer(() => {
-	const isMobile = useUIStore().isMobile;
 	const navigate = useNavigate();
 	return (
 		<div className="w-full text-balance">
@@ -139,9 +137,6 @@ const Logos = observer(() => {
 });
 
 const Footer = observer(() => {
-	const isMobile = useUIStore().isMobile;
-	const navigate = useNavigate();
-
 	return (
 		<footer
 			className={cn(

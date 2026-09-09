@@ -18,11 +18,6 @@ export class RootStore implements RootStoreType {
 
 	private initialisationPromise: Promise<void> | null = null;
 
-	private navigate?: (
-		path: string,
-		options?: Record<string, unknown>
-	) => void;
-
 	constructor() {
 		this.uiStore = new UIStore();
 		this.authStore = new AuthStore();
@@ -115,7 +110,6 @@ export class RootStore implements RootStoreType {
 	setNavigate(
 		navigate: (path: string, options?: Record<string, unknown>) => void
 	): void {
-		this.navigate = navigate;
 		this.authStore.setNavigate(navigate);
 	}
 
@@ -144,7 +138,7 @@ export class RootStore implements RootStoreType {
 	// Development helpers
 	// Add these methods to window in development for easy testing
 	getDevHelpers() {
-		if (process.env.NODE_ENV !== "development") {
+		if (!import.meta.env.DEV) {
 			return {};
 		}
 
@@ -199,7 +193,7 @@ export class RootStore implements RootStoreType {
 export const rootStore = new RootStore();
 
 // In development, expose helpers on window for easy manual testing.
-if (process.env.NODE_ENV === "development") {
+if (import.meta.env.DEV) {
 	(
 		window as unknown as { florabaseDevHelpers?: unknown }
 	).florabaseDevHelpers = rootStore.getDevHelpers();

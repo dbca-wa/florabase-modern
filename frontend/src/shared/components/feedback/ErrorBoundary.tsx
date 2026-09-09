@@ -10,6 +10,18 @@ import {
 import { AlertTriangle, Home, RefreshCw } from "lucide-react";
 import React from "react";
 
+// Minimal shape of the global Sentry client used for error reporting. The full
+// SDK is not a dependency here; this covers only the method we call.
+interface SentryLike {
+	captureException(
+		error: Error,
+		context?: {
+			tags?: Record<string, string | undefined>;
+			extra?: Record<string, unknown>;
+		}
+	): void;
+}
+
 interface ErrorBoundaryState {
 	hasError: boolean;
 	error?: Error;
@@ -32,8 +44,6 @@ export class ErrorBoundary extends React.Component<
 	ErrorBoundaryProps,
 	ErrorBoundaryState
 > {
-	private resetTimeoutId: number | null = null;
-
 	constructor(props: ErrorBoundaryProps) {
 		super(props);
 		this.state = { hasError: false };
@@ -71,8 +81,12 @@ export class ErrorBoundary extends React.Component<
 
 	private sendToErrorTracking(error: Error, errorInfo: React.ErrorInfo) {
 		// Send to Sentry, LogRocket, etc.
-		if (typeof window !== "undefined" && (window as any).Sentry) {
-			(window as any).Sentry.captureException(error, {
+		const sentry =
+			typeof window !== "undefined"
+				? (window as unknown as { Sentry?: SentryLike }).Sentry
+				: undefined;
+		if (sentry) {
+			sentry.captureException(error, {
 				tags: {
 					component: "ErrorBoundary",
 					errorId: this.state.errorId,

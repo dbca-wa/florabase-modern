@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router";
 import { cn } from "@/shared/utils";
 import { Button } from "@/shared/components/ui/button";
@@ -215,8 +215,6 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 };
 
 const GlossaryTerm = ({ term }: { term: (typeof glossaryTerms)[0] }) => {
-	const navigate = useNavigate();
-
 	return (
 		<div className="border-b border-gray-200 pb-4 mb-4 last:border-b-0">
 			<dt className="font-semibold text-gray-900 mb-2" id={term.id}>
@@ -260,27 +258,18 @@ const GlossaryTerm = ({ term }: { term: (typeof glossaryTerms)[0] }) => {
 const HelpGlossaryPage = () => {
 	const [currentLetter, setCurrentLetter] = useState("A");
 	const [searchTerm, setSearchTerm] = useState("");
-	const [filteredTerms, setFilteredTerms] = useState(glossaryTerms);
 
-	// Filter terms based on search and selected letter
-	useEffect(() => {
-		let filtered = glossaryTerms;
-
+	// Terms shown are derived from the search box and the selected letter.
+	const filteredTerms = useMemo(() => {
 		if (searchTerm) {
-			filtered = filtered.filter(
+			const query = searchTerm.toLowerCase();
+			return glossaryTerms.filter(
 				(term) =>
-					term.term
-						.toLowerCase()
-						.includes(searchTerm.toLowerCase()) ||
-					term.definition
-						.toLowerCase()
-						.includes(searchTerm.toLowerCase())
+					term.term.toLowerCase().includes(query) ||
+					term.definition.toLowerCase().includes(query)
 			);
-		} else {
-			filtered = filtered.filter((term) => term.letter === currentLetter);
 		}
-
-		setFilteredTerms(filtered);
+		return glossaryTerms.filter((term) => term.letter === currentLetter);
 	}, [searchTerm, currentLetter]);
 
 	const scrollToTop = () => {

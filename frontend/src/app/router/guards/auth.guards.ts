@@ -139,7 +139,7 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 
 	// Auth routes (development only) - redirect signed-in users away.
 	if (isAuthRoute(pathname)) {
-		if (process.env.NODE_ENV === "development") {
+		if (import.meta.env.DEV) {
 			return authStore.isAuthenticated ? redirect("/") : null;
 		}
 		return redirect("/");
@@ -171,9 +171,9 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 };
 
 // Simplified admin guard - now that admin logic is in rootAuthGuard
-const adminGuard = async ({ request }: LoaderFunctionArgs) => {
+const adminGuard = async (args: LoaderFunctionArgs) => {
 	// Just use the root auth guard since it handles admin routes now
-	return await rootAuthGuard({ request });
+	return await rootAuthGuard(args);
 };
 
 // Optional: Create specific guards for different route types
