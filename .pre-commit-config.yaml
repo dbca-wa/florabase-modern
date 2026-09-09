@@ -39,9 +39,24 @@ repos:
   # A backend-checks hook is added here once the backend exists, mirroring the
   # other DBCA apps.
 
+  # Pre-push enforcement (BLOCKING). Commit freely with warnings; push must be clean.
+  # A backend-push-checks hook is added here once the backend exists.
+  - repo: local
+    hooks:
+      - id: frontend-push-checks
+        name: Frontend pre-push checks (blocking)
+        entry: ./.pre-push-frontend-wrapper.sh
+        language: script
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
+        verbose: true
+
 # Global settings
 fail_fast: false
 minimum_pre_commit_version: '3.0.0'
+# Install both commit-time and push-time hooks when running `pre-commit install`.
+default_install_hook_types: [pre-commit, pre-push]
 
 # Exclude patterns
 exclude: |
