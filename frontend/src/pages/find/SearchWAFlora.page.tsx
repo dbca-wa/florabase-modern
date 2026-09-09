@@ -111,11 +111,11 @@ const SearchWAFloraPage = () => {
 			<main id="main-content" className="space-y-8">
 				<div>
 					<p className="text-lg font-light leading-relaxed">
-						Search the Flora of Western Australia using extra name
-						and descriptive fields not available through Search
-						Names. The database contains over 50,000 records of name
-						and descriptive information on the state's flora,
-						including many lichens, bryophytes, algae and fungi.
+						Search the Flora of Western Australia using extra name and
+						descriptive fields not available through Search Names. The database
+						contains over 50,000 records of name and descriptive information on
+						the state's flora, including many lichens, bryophytes, algae and
+						fungi.
 					</p>
 				</div>
 
@@ -124,10 +124,7 @@ const SearchWAFloraPage = () => {
 						<CardTitle>Advanced Search</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<form
-							onSubmit={handleSubmit(onSubmit)}
-							className="space-y-8"
-						>
+						<form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
 							<FormFieldset legend="Name">
 								<div
 									className={cn(
@@ -196,9 +193,7 @@ const SearchWAFloraPage = () => {
 										label="Conservation Code"
 										id="conservation_code"
 										placeholder="e.g. T, P1, P2"
-										registration={register(
-											"conservation_code"
-										)}
+										registration={register("conservation_code")}
 									/>
 									<CheckboxField
 										label="Current Names Only"
@@ -211,10 +206,7 @@ const SearchWAFloraPage = () => {
 							<Separator />
 
 							<div
-								className={cn(
-									"flex flex-col gap-3",
-									"sm:flex-row sm:gap-4"
-								)}
+								className={cn("flex flex-col gap-3", "sm:flex-row sm:gap-4")}
 							>
 								<Button
 									type="submit"
@@ -246,8 +238,7 @@ const SearchWAFloraPage = () => {
 							>
 								browse the taxonomic hierarchy
 							</Button>{" "}
-							for information on plant families, genera and
-							species.
+							for information on plant families, genera and species.
 						</p>
 					</CardContent>
 				</Card>

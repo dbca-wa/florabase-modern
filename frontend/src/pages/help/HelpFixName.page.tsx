@@ -157,13 +157,10 @@ const HelpFixNamePage = () => {
 							<div className="space-y-6">
 								<div className="prose max-w-none">
 									<p>
-										Corrections to name information can be
-										made using the{" "}
+										Corrections to name information can be made using the{" "}
 										<Button
 											variant="link"
-											onClick={() =>
-												navigate("/help/searchicons")
-											}
+											onClick={() => navigate("/help/searchicons")}
 											className="p-0 h-auto text-blue-600 underline touch-manipulation"
 										>
 											Correction icon
@@ -171,9 +168,7 @@ const HelpFixNamePage = () => {
 										available after performing a{" "}
 										<Button
 											variant="link"
-											onClick={() =>
-												navigate("/search/advanced")
-											}
+											onClick={() => navigate("/search/advanced")}
 											className="p-0 h-auto text-blue-600 underline touch-manipulation"
 										>
 											search
@@ -200,9 +195,8 @@ const HelpFixNamePage = () => {
 					<div className="lg:col-span-3">
 						<div className="space-y-6">
 							<p className="lead text-lg font-light">
-								To help the Western Australian Herbarium as best
-								you can, please fill out as many fields as
-								possible.
+								To help the Western Australian Herbarium as best you can, please
+								fill out as many fields as possible.
 							</p>
 
 							<form
@@ -221,19 +215,14 @@ const HelpFixNamePage = () => {
 												htmlFor="realName"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Your Name{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Your Name <span className="text-red-500">*</span>
 											</label>
 											<Input
 												id="realName"
 												type="text"
 												aria-invalid={!!errors.realName}
 												aria-describedby={
-													errors.realName
-														? "realName-error"
-														: undefined
+													errors.realName ? "realName-error" : undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your full name"
@@ -255,19 +244,14 @@ const HelpFixNamePage = () => {
 												htmlFor="email"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Email Address{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Email Address <span className="text-red-500">*</span>
 											</label>
 											<Input
 												id="email"
 												type="email"
 												aria-invalid={!!errors.email}
 												aria-describedby={
-													errors.email
-														? "email-error"
-														: undefined
+													errors.email ? "email-error" : undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your email address"
@@ -289,10 +273,7 @@ const HelpFixNamePage = () => {
 												htmlFor="action"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Action Required{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Action Required <span className="text-red-500">*</span>
 											</label>
 											<Controller
 												name="action"
@@ -300,19 +281,13 @@ const HelpFixNamePage = () => {
 												render={({ field }) => (
 													<Select
 														value={field.value}
-														onValueChange={
-															field.onChange
-														}
+														onValueChange={field.onChange}
 													>
 														<SelectTrigger
 															id="action"
-															aria-invalid={
-																!!errors.action
-															}
+															aria-invalid={!!errors.action}
 															aria-describedby={
-																errors.action
-																	? "action-error"
-																	: undefined
+																errors.action ? "action-error" : undefined
 															}
 															className="min-h-[44px] touch-manipulation"
 														>
@@ -320,25 +295,19 @@ const HelpFixNamePage = () => {
 														</SelectTrigger>
 														<SelectContent>
 															<SelectItem value="update">
-																Update existing
-																information
+																Update existing information
 															</SelectItem>
 															<SelectItem value="correct">
-																Correct incorrect
-																information
+																Correct incorrect information
 															</SelectItem>
 															<SelectItem value="add">
-																Add missing
-																information
+																Add missing information
 															</SelectItem>
 															<SelectItem value="remove">
-																Remove incorrect
-																information
+																Remove incorrect information
 															</SelectItem>
 															<SelectItem value="other">
-																Other (please
-																specify in
-																reason)
+																Other (please specify in reason)
 															</SelectItem>
 														</SelectContent>
 													</Select>
@@ -361,18 +330,14 @@ const HelpFixNamePage = () => {
 												className="block text-sm font-medium text-gray-700"
 											>
 												Reason for Correction{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												<span className="text-red-500">*</span>
 											</label>
 											<textarea
 												id="reason"
 												rows={4}
 												aria-invalid={!!errors.reason}
 												aria-describedby={
-													errors.reason
-														? "reason-error"
-														: undefined
+													errors.reason ? "reason-error" : undefined
 												}
 												className={cn(
 													"w-full min-h-[88px] touch-manipulation px-3 py-2 border border-gray-300 rounded-md",
@@ -430,9 +395,7 @@ const HelpFixNamePage = () => {
 												render={({ field }) => (
 													<Select
 														value={field.value}
-														onValueChange={
-															field.onChange
-														}
+														onValueChange={field.onChange}
 													>
 														<SelectTrigger
 															id="naturalised"
@@ -441,18 +404,14 @@ const HelpFixNamePage = () => {
 															<SelectValue placeholder="Select naturalised status" />
 														</SelectTrigger>
 														<SelectContent>
-															<SelectItem value="native">
-																Native
-															</SelectItem>
+															<SelectItem value="native">Native</SelectItem>
 															<SelectItem value="naturalised">
 																Naturalised
 															</SelectItem>
 															<SelectItem value="cultivated">
 																Cultivated
 															</SelectItem>
-															<SelectItem value="unknown">
-																Unknown
-															</SelectItem>
+															<SelectItem value="unknown">Unknown</SelectItem>
 														</SelectContent>
 													</Select>
 												)}
@@ -504,9 +463,7 @@ const HelpFixNamePage = () => {
 												render={({ field }) => (
 													<Select
 														value={field.value}
-														onValueChange={
-															field.onChange
-														}
+														onValueChange={field.onChange}
 													>
 														<SelectTrigger
 															id="infraspecificRank"
@@ -516,15 +473,12 @@ const HelpFixNamePage = () => {
 														</SelectTrigger>
 														<SelectContent>
 															<SelectItem value="subsp.">
-																subsp.
-																(subspecies)
+																subsp. (subspecies)
 															</SelectItem>
 															<SelectItem value="var.">
 																var. (variety)
 															</SelectItem>
-															<SelectItem value="f.">
-																f. (form)
-															</SelectItem>
+															<SelectItem value="f.">f. (form)</SelectItem>
 															<SelectItem value="cv.">
 																cv. (cultivar)
 															</SelectItem>
@@ -582,9 +536,7 @@ const HelpFixNamePage = () => {
 													"resize-vertical"
 												)}
 												placeholder="Provide any additional information that may be helpful"
-												{...register(
-													"additionalInformation"
-												)}
+												{...register("additionalInformation")}
 											/>
 										</div>
 									</div>
@@ -596,9 +548,7 @@ const HelpFixNamePage = () => {
 										disabled={submitFixName.isPending}
 										className="btn btn-primary btn-lg min-h-[44px] touch-manipulation px-8 py-3"
 									>
-										{submitFixName.isPending
-											? "Submitting..."
-											: "Submit"}
+										{submitFixName.isPending ? "Submitting..." : "Submit"}
 									</Button>
 								</fieldset>
 							</form>

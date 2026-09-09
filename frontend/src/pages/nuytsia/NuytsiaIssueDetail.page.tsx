@@ -24,9 +24,7 @@ const NuytsiaIssueDetailPage = () => {
 						</div>
 					</div>
 					<div className="col col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar
-							journalCoverImage={journalCoverImage}
-						/>
+						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
 					</div>
 				</div>
 			</div>
@@ -47,9 +45,7 @@ const NuytsiaIssueDetailPage = () => {
 						</div>
 					</div>
 					<div className="col col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar
-							journalCoverImage={journalCoverImage}
-						/>
+						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
 					</div>
 				</div>
 			</div>
@@ -65,18 +61,12 @@ const NuytsiaIssueDetailPage = () => {
 					<nav aria-label="Breadcrumb" className="mb-4">
 						<ol className="breadcrumb">
 							<li className="breadcrumb-item">
-								<Link
-									to="/nuytsia"
-									className="text-blue-600 underline"
-								>
+								<Link to="/nuytsia" className="text-blue-600 underline">
 									<em>Nuytsia</em>
 								</Link>
 							</li>
 							<li className="breadcrumb-item">
-								<Link
-									to="/nuytsia/issues"
-									className="text-blue-600 underline"
-								>
+								<Link to="/nuytsia/issues" className="text-blue-600 underline">
 									All Issues
 								</Link>
 							</li>
@@ -90,8 +80,7 @@ const NuytsiaIssueDetailPage = () => {
 					<h2 className="display-6 mb-1">Number {issue.number}</h2>
 					{issue.published_date && (
 						<h3 className="h5 text-secondary mt-0 mb-4">
-							Issue Date:{" "}
-							{formatPublishedDate(issue.published_date)}
+							Issue Date: {formatPublishedDate(issue.published_date)}
 						</h3>
 					)}
 
@@ -99,10 +88,7 @@ const NuytsiaIssueDetailPage = () => {
 					<div className="space-y-6">
 						{articles.length > 0 ? (
 							articles.map((article) => (
-								<ArticleSummary
-									key={article.id}
-									article={article}
-								/>
+								<ArticleSummary key={article.id} article={article} />
 							))
 						) : (
 							<p>This issue has no articles listed.</p>

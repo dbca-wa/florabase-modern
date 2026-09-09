@@ -45,7 +45,10 @@ const AdminSearchUsersPage = () => {
 								className="flex flex-col sm:flex-row gap-3 sm:items-end"
 							>
 								<div className="flex-grow">
-									<label htmlFor="user-search" className="block mb-1 font-medium">
+									<label
+										htmlFor="user-search"
+										className="block mb-1 font-medium"
+									>
 										Search by name, email, or role
 									</label>
 									<Input
@@ -95,9 +98,7 @@ const AdminSearchUsersPage = () => {
 													size="sm"
 													className="min-h-[44px] shrink-0"
 												>
-													<Link to={`/admin/users/${user.id}`}>
-														View
-													</Link>
+													<Link to={`/admin/users/${user.id}`}>View</Link>
 												</Button>
 											</CardContent>
 										</Card>
@@ -114,8 +115,8 @@ const AdminSearchUsersPage = () => {
 
 					{submitted === "" && (
 						<p className="text-gray-500 py-6">
-							Enter search terms above to find users. You can search by
-							name, email address, or role.
+							Enter search terms above to find users. You can search by name,
+							email address, or role.
 						</p>
 					)}
 				</main>

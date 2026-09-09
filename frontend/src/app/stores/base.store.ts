@@ -71,11 +71,7 @@ export abstract class BaseStore<T extends StoreState = StoreState> {
 			silent?: boolean;
 		} = {}
 	): Promise<{ success: boolean; data?: TResult; error?: string }> {
-		const {
-			retryAttempts = 0,
-			retryDelay = 1000,
-			silent = false,
-		} = options;
+		const { retryAttempts = 0, retryDelay = 1000, silent = false } = options;
 
 		this.clearError();
 		if (!silent) this.setLoading(true);
@@ -89,13 +85,10 @@ export abstract class BaseStore<T extends StoreState = StoreState> {
 
 				return { success: true, data };
 			} catch (error) {
-				lastError =
-					error instanceof Error ? error : new Error("Unknown error");
+				lastError = error instanceof Error ? error : new Error("Unknown error");
 
 				if (attempt < retryAttempts) {
-					await new Promise((resolve) =>
-						setTimeout(resolve, retryDelay)
-					);
+					await new Promise((resolve) => setTimeout(resolve, retryDelay));
 				}
 			}
 		}

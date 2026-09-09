@@ -46,8 +46,7 @@ class StorageService {
 	}
 
 	private decrypt(encryptedValue: string): string {
-		if (!STORAGE_CONFIG.SECURITY.ENCRYPT_SENSITIVE_DATA)
-			return encryptedValue;
+		if (!STORAGE_CONFIG.SECURITY.ENCRYPT_SENSITIVE_DATA) return encryptedValue;
 
 		try {
 			const key = STORAGE_CONFIG.SECURITY.ENCRYPTION_KEY;
@@ -131,11 +130,7 @@ class StorageService {
 	}
 
 	// Session Storage
-	setSessionItem<T>(
-		key: string,
-		value: T,
-		options: StorageOptions = {}
-	): void {
+	setSessionItem<T>(key: string, value: T, options: StorageOptions = {}): void {
 		try {
 			const storageKey = this.getStorageKey(
 				key,

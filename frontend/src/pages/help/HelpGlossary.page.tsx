@@ -158,9 +158,7 @@ const AlphabetNavigation = ({
 					{alphabet.map((letter) => (
 						<Button
 							key={letter}
-							variant={
-								currentLetter === letter ? "default" : "outline"
-							}
+							variant={currentLetter === letter ? "default" : "outline"}
 							onClick={() => onLetterSelect(letter)}
 							disabled={!availableLetters.includes(letter)}
 							className="min-h-[44px] min-w-[44px] touch-manipulation text-sm p-2"
@@ -192,14 +190,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -223,9 +218,7 @@ const GlossaryTerm = ({ term }: { term: (typeof glossaryTerms)[0] }) => {
 			<dd className="text-gray-700 leading-relaxed">
 				{term.definition}
 				{term.note && (
-					<span className="italic text-gray-600 ml-2">
-						{term.note}
-					</span>
+					<span className="italic text-gray-600 ml-2">{term.note}</span>
 				)}
 				{term.crossRefs && term.crossRefs.length > 0 && (
 					<span className="ml-2">
@@ -235,8 +228,7 @@ const GlossaryTerm = ({ term }: { term: (typeof glossaryTerms)[0] }) => {
 								<Button
 									variant="link"
 									onClick={() => {
-										const element =
-											document.getElementById(ref);
+										const element = document.getElementById(ref);
 										element?.scrollIntoView({
 											behavior: "smooth",
 										});
@@ -286,30 +278,24 @@ const HelpGlossaryPage = () => {
 							{/* Introduction */}
 							<div>
 								<p className="text-lg font-light leading-relaxed mb-6">
-									Sourced from the following Western
-									Australian Herbarium publications: Flora of
-									the Perth Region, Parts I and II (1987),
-									Flora of the Kimberley (1992) and The
-									Western Australian Flora - A Descriptive
-									Catalogue (2000).
+									Sourced from the following Western Australian Herbarium
+									publications: Flora of the Perth Region, Parts I and II
+									(1987), Flora of the Kimberley (1992) and The Western
+									Australian Flora - A Descriptive Catalogue (2000).
 								</p>
 							</div>
 
 							{/* Search */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-lg">
-										Search Glossary
-									</CardTitle>
+									<CardTitle className="text-lg">Search Glossary</CardTitle>
 								</CardHeader>
 								<CardContent>
 									<Input
 										type="search"
 										placeholder="Search terms and definitions..."
 										value={searchTerm}
-										onChange={(e) =>
-											setSearchTerm(e.target.value)
-										}
+										onChange={(e) => setSearchTerm(e.target.value)}
 										className="min-h-[44px] touch-manipulation"
 									/>
 								</CardContent>
@@ -342,10 +328,7 @@ const HelpGlossaryPage = () => {
 									{filteredTerms.length > 0 ? (
 										<dl className="space-y-4">
 											{filteredTerms.map((term) => (
-												<GlossaryTerm
-													key={term.id}
-													term={term}
-												/>
+												<GlossaryTerm key={term.id} term={term} />
 											))}
 										</dl>
 									) : (
@@ -358,9 +341,7 @@ const HelpGlossaryPage = () => {
 											{searchTerm && (
 												<Button
 													variant="outline"
-													onClick={() =>
-														setSearchTerm("")
-													}
+													onClick={() => setSearchTerm("")}
 													className="min-h-[44px] touch-manipulation"
 												>
 													Clear Search

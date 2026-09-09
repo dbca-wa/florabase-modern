@@ -39,7 +39,7 @@ const LeftMenuItems = () => {
 						className={cn(
 							"min-h-[44px] touch-manipulation",
 							"items-center justify-center",
-							uiStore.isMobile && "w-full justify-center",
+							uiStore.isMobile && "w-full justify-center"
 						)}
 					>
 						<span>Find</span>
@@ -92,7 +92,7 @@ const LeftMenuItems = () => {
 						variant={"ghostHeaderLink"}
 						className={cn(
 							"min-h-[44px] touch-manipulation",
-							uiStore.isMobile && "w-full justify-center",
+							uiStore.isMobile && "w-full justify-center"
 						)}
 					>
 						<span className="italic">Nuytsia</span>
@@ -157,7 +157,7 @@ const LeftMenuItems = () => {
 						variant={"ghostHeaderLink"}
 						className={cn(
 							"min-h-[44px] touch-manipulation",
-							uiStore.isMobile && "w-full justify-center",
+							uiStore.isMobile && "w-full justify-center"
 						)}
 					>
 						<span>Our Flora</span>
@@ -197,7 +197,7 @@ const LeftMenuItems = () => {
 				onClick={() => handleNavigate("/help")}
 				className={cn(
 					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center",
+					uiStore.isMobile && "w-full justify-center"
 				)}
 			>
 				<span>Help</span>
@@ -226,7 +226,7 @@ const RightMenuItems = () => {
 				onClick={() => handleNavigate("/auth/sign-up")}
 				className={cn(
 					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center",
+					uiStore.isMobile && "w-full justify-center"
 				)}
 			>
 				<span>Sign Up</span>
@@ -236,7 +236,7 @@ const RightMenuItems = () => {
 				onClick={() => handleNavigate("/auth/login")}
 				className={cn(
 					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center",
+					uiStore.isMobile && "w-full justify-center"
 				)}
 			>
 				<FaSignInAlt />
@@ -255,15 +255,10 @@ const Nav = observer(() => {
 			className={cn(
 				uiStore.isMobile ? "min-h-14" : "h-14",
 				"flex flex-col fb-brand bg-brand text-white",
-				"mobile-padding md:tablet-padding lg:desktop-padding",
+				"mobile-padding md:tablet-padding lg:desktop-padding"
 			)}
 		>
-			<nav
-				className={cn(
-					"w-full flex justify-between items-center",
-					"h-14",
-				)}
-			>
+			<nav className={cn("w-full flex justify-between items-center", "h-14")}>
 				{/* Left */}
 				<div className="flex items-center">
 					<span
@@ -324,7 +319,7 @@ const Nav = observer(() => {
 					"overflow-hidden transition-all duration-300 ease-in-out",
 					uiStore.isHamburgerMenuOpen
 						? "max-h-96 opacity-100"
-						: "max-h-0 opacity-0",
+						: "max-h-0 opacity-0"
 				)}
 				aria-hidden={!uiStore.isHamburgerMenuOpen}
 			>

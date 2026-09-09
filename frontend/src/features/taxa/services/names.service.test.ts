@@ -12,9 +12,9 @@ describe("namesService", () => {
 	it("filters search by family", async () => {
 		const page = await namesService.search({ family: "Proteaceae" });
 		expect(page.count).toBeGreaterThan(0);
-		expect(
-			page.results.every((name) => name.family === "Proteaceae")
-		).toBe(true);
+		expect(page.results.every((name) => name.family === "Proteaceae")).toBe(
+			true
+		);
 	});
 
 	it("matches a free-text term", async () => {

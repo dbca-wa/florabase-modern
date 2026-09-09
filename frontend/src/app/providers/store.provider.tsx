@@ -12,9 +12,7 @@ interface StoreProviderProps {
 // Provider component
 export const StoreProvider = ({ children }: StoreProviderProps) => {
 	return (
-		<StoreContext.Provider value={rootStore}>
-			{children}
-		</StoreContext.Provider>
+		<StoreContext.Provider value={rootStore}>{children}</StoreContext.Provider>
 	);
 };
 

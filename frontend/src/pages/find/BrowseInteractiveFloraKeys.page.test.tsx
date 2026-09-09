@@ -24,9 +24,7 @@ describe("BrowseInteractiveFloraKeysPage", () => {
 	it("renders available keys from the mock API", async () => {
 		renderPage();
 		expect(
-			await screen.findByText(
-				"Key to the genera of Western Australia"
-			)
+			await screen.findByText("Key to the genera of Western Australia")
 		).toBeInTheDocument();
 	});
 

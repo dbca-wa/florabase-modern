@@ -72,14 +72,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -263,10 +260,9 @@ const HelpSearchIconsPage = () => {
 							{/* Introduction */}
 							<div>
 								<p className="text-lg font-light leading-relaxed">
-									Throughout FloraBase we provide icons that
-									are used to indicate a link to more
-									information, or simply provide some visual
-									information.
+									Throughout FloraBase we provide icons that are used to
+									indicate a link to more information, or simply provide some
+									visual information.
 								</p>
 							</div>
 
@@ -290,9 +286,7 @@ const HelpSearchIconsPage = () => {
 													)}
 												>
 													<div className="flex items-center gap-3 sm:min-w-[200px]">
-														<span className="text-2xl">
-															{item.icon}
-														</span>
+														<span className="text-2xl">{item.icon}</span>
 														<span className="font-semibold text-gray-900">
 															{item.name}
 														</span>
@@ -301,29 +295,15 @@ const HelpSearchIconsPage = () => {
 														<p className="text-gray-700 leading-relaxed">
 															{item.hasLink ? (
 																<span>
-																	{
-																		item.description.split(
-																			item.linkText
-																		)[0]
-																	}
+																	{item.description.split(item.linkText)[0]}
 																	<Button
 																		variant="link"
-																		onClick={() =>
-																			navigate(
-																				item.linkPath
-																			)
-																		}
+																		onClick={() => navigate(item.linkPath)}
 																		className="p-0 h-auto text-blue-600 underline touch-manipulation"
 																	>
-																		{
-																			item.linkText
-																		}
+																		{item.linkText}
 																	</Button>
-																	{
-																		item.description.split(
-																			item.linkText
-																		)[1]
-																	}
+																	{item.description.split(item.linkText)[1]}
 																</span>
 															) : (
 																item.description

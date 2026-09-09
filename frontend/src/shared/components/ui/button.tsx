@@ -17,13 +17,13 @@ const buttonVariants = cva(
 					"border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
 				secondary:
 					"bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-				ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+				ghost:
+					"hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
 				ghostHeaderLink: "text-white/60 text-md hover:text-white",
 				link: "text-primary underline-offset-4 hover:underline",
 				blogLink:
 					"underline text-primary underline-offset-4 hover:underline !p-0 !m-0",
-				footerButton:
-					"underline text-white/90 hover:text-white !p-0 !m-0",
+				footerButton: "underline text-white/90 hover:text-white !p-0 !m-0",
 				inTextLink:
 					"hover:underline !p-0 !m-0 !rounded-none whitespace-normal inline items-baseline justify-start gap-0 text-inherit font-inherit leading-inherit",
 				dashButton:
@@ -40,7 +40,7 @@ const buttonVariants = cva(
 			variant: "default",
 			size: "default",
 		},
-	},
+	}
 );
 
 function Button({

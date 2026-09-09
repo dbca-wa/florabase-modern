@@ -130,11 +130,10 @@ const HelpMailPage = () => {
 						<div className="space-y-6">
 							<div className="prose max-w-none">
 								<p>
-									Use this form to send general inquiries,
-									feedback, or comments about FloraBase. For
-									specific corrections to plant names or data,
-									please use the correction tools available on
-									search result pages.
+									Use this form to send general inquiries, feedback, or comments
+									about FloraBase. For specific corrections to plant names or
+									data, please use the correction tools available on search
+									result pages.
 								</p>
 							</div>
 
@@ -154,19 +153,14 @@ const HelpMailPage = () => {
 												htmlFor="realName"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Your Name{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Your Name <span className="text-red-500">*</span>
 											</label>
 											<Input
 												id="realName"
 												type="text"
 												aria-invalid={!!errors.realName}
 												aria-describedby={
-													errors.realName
-														? "realName-error"
-														: undefined
+													errors.realName ? "realName-error" : undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your full name"
@@ -188,19 +182,14 @@ const HelpMailPage = () => {
 												htmlFor="email"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Email Address{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Email Address <span className="text-red-500">*</span>
 											</label>
 											<Input
 												id="email"
 												type="email"
 												aria-invalid={!!errors.email}
 												aria-describedby={
-													errors.email
-														? "email-error"
-														: undefined
+													errors.email ? "email-error" : undefined
 												}
 												className="min-h-[44px] touch-manipulation"
 												placeholder="Enter your email address"
@@ -222,19 +211,14 @@ const HelpMailPage = () => {
 												htmlFor="message"
 												className="block text-sm font-medium text-gray-700"
 											>
-												Message{" "}
-												<span className="text-red-500">
-													*
-												</span>
+												Message <span className="text-red-500">*</span>
 											</label>
 											<textarea
 												id="message"
 												rows={8}
 												aria-invalid={!!errors.message}
 												aria-describedby={
-													errors.message
-														? "message-error"
-														: undefined
+													errors.message ? "message-error" : undefined
 												}
 												className={cn(
 													"w-full min-h-[176px] touch-manipulation px-3 py-2 border border-gray-300 rounded-md",
@@ -264,9 +248,7 @@ const HelpMailPage = () => {
 											disabled={submitContact.isPending}
 											className="btn btn-primary min-h-[44px] touch-manipulation px-8 py-3"
 										>
-											{submitContact.isPending
-												? "Submitting..."
-												: "Submit"}
+											{submitContact.isPending ? "Submitting..." : "Submit"}
 										</Button>
 									</div>
 								</fieldset>

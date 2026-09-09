@@ -76,11 +76,7 @@ const BrowseProfile = () => {
 			{/* Main content row */}
 			<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 				{/* Left column - Metadata */}
-				<div
-					className={
-						description?.body ? "lg:col-span-1" : "lg:col-span-2"
-					}
-				>
+				<div className={description?.body ? "lg:col-span-1" : "lg:col-span-2"}>
 					<dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
 						{/* Conservation Code - only for species or lower */}
 						{isSpeciesOrLower && (
@@ -99,9 +95,7 @@ const BrowseProfile = () => {
 										}
 									>
 										{name.conservation_code
-											? CONSERVATION_CODE_LABELS[
-													name.conservation_code
-											  ]
+											? CONSERVATION_CODE_LABELS[name.conservation_code]
 											: "Not assigned"}
 									</Link>
 								</dd>
@@ -193,29 +187,19 @@ const BrowseProfile = () => {
 						<dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
 							{description.habit && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Habit
-									</dt>
-									<dd className="text-gray-700 mb-1">
-										{description.habit}
-									</dd>
+									<dt className="font-medium text-gray-900">Habit</dt>
+									<dd className="text-gray-700 mb-1">{description.habit}</dd>
 								</>
 							)}
 							{description.height && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Height
-									</dt>
-									<dd className="text-gray-700 mb-1">
-										{description.height}
-									</dd>
+									<dt className="font-medium text-gray-900">Height</dt>
+									<dd className="text-gray-700 mb-1">{description.height}</dd>
 								</>
 							)}
 							{description.flower_colour && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Flower Colour
-									</dt>
+									<dt className="font-medium text-gray-900">Flower Colour</dt>
 									<dd className="text-gray-700 mb-1">
 										{description.flower_colour}
 									</dd>
@@ -223,9 +207,7 @@ const BrowseProfile = () => {
 							)}
 							{description.phenology && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Phenology
-									</dt>
+									<dt className="font-medium text-gray-900">Phenology</dt>
 									<dd className="text-gray-700 mb-1">
 										{description.phenology}
 									</dd>
@@ -233,19 +215,13 @@ const BrowseProfile = () => {
 							)}
 							{description.habitat && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Habitat
-									</dt>
-									<dd className="text-gray-700 mb-1">
-										{description.habitat}
-									</dd>
+									<dt className="font-medium text-gray-900">Habitat</dt>
+									<dd className="text-gray-700 mb-1">{description.habitat}</dd>
 								</>
 							)}
 							{description.soil_type && (
 								<>
-									<dt className="font-medium text-gray-900">
-										Soil Type
-									</dt>
+									<dt className="font-medium text-gray-900">Soil Type</dt>
 									<dd className="text-gray-700 mb-1">
 										{description.soil_type}
 									</dd>
@@ -263,13 +239,9 @@ const BrowseProfile = () => {
 						Distribution
 					</h2>
 					<dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-3 bg-gray-50 p-6 rounded-lg">
-						<dt className="font-medium text-gray-900">
-							IBRA Regions
-						</dt>
+						<dt className="font-medium text-gray-900">IBRA Regions</dt>
 						<dd className="text-gray-700 sm:col-span-1 lg:col-span-2 mb-1">
-							{distribution
-								.map((area) => area.area_name)
-								.join(", ")}
+							{distribution.map((area) => area.area_name).join(", ")}
 						</dd>
 					</dl>
 				</div>
@@ -278,9 +250,7 @@ const BrowseProfile = () => {
 			{/* Keys */}
 			{name.has_key && (
 				<div className="mb-8">
-					<h2 className="text-2xl font-semibold text-gray-900 mb-4">
-						Keys
-					</h2>
+					<h2 className="text-2xl font-semibold text-gray-900 mb-4">Keys</h2>
 					<div className="bg-gray-50 p-6 rounded-lg">
 						<Link
 							to={`/keys/${name.id}`}

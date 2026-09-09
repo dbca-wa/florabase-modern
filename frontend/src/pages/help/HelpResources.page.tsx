@@ -72,14 +72,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -177,9 +174,8 @@ const HelpResourcesPage = () => {
 							{/* Introduction */}
 							<div>
 								<p className="text-lg font-light leading-relaxed">
-									Additional resources, downloads, and links
-									related to Western Australian flora and
-									botanical research.
+									Additional resources, downloads, and links related to Western
+									Australian flora and botanical research.
 								</p>
 							</div>
 
@@ -187,61 +183,43 @@ const HelpResourcesPage = () => {
 							{resourceCategories.map((category, index) => (
 								<Card key={index}>
 									<CardHeader>
-										<CardTitle className="text-xl">
-											{category.title}
-										</CardTitle>
+										<CardTitle className="text-xl">{category.title}</CardTitle>
 									</CardHeader>
 									<CardContent>
 										<div className="space-y-4">
-											{category.items.map(
-												(item, itemIndex) => (
-													<div
-														key={itemIndex}
-														className="border-b border-gray-200 pb-4 last:border-b-0"
-													>
-														<div className="flex flex-col space-y-2">
-															<div className="flex items-start justify-between">
-																<h4 className="font-semibold text-gray-900">
-																	{item.name}
-																</h4>
-																{(item.url ||
-																	item.internal) && (
-																	<Button
-																		variant="outline"
-																		size="sm"
-																		onClick={() => {
-																			if (
-																				item.url
-																			) {
-																				window.open(
-																					item.url,
-																					"_blank"
-																				);
-																			} else if (
-																				item.internal
-																			) {
-																				navigate(
-																					item.internal
-																				);
-																			}
-																		}}
-																		className="min-h-[44px] touch-manipulation"
-																	>
-																		{item.url
-																			? "Visit"
-																			: "View"}
-																	</Button>
-																)}
-															</div>
-															<p className="text-gray-600 text-sm">
-																{
-																	item.description
-																}
-															</p>
+											{category.items.map((item, itemIndex) => (
+												<div
+													key={itemIndex}
+													className="border-b border-gray-200 pb-4 last:border-b-0"
+												>
+													<div className="flex flex-col space-y-2">
+														<div className="flex items-start justify-between">
+															<h4 className="font-semibold text-gray-900">
+																{item.name}
+															</h4>
+															{(item.url || item.internal) && (
+																<Button
+																	variant="outline"
+																	size="sm"
+																	onClick={() => {
+																		if (item.url) {
+																			window.open(item.url, "_blank");
+																		} else if (item.internal) {
+																			navigate(item.internal);
+																		}
+																	}}
+																	className="min-h-[44px] touch-manipulation"
+																>
+																	{item.url ? "Visit" : "View"}
+																</Button>
+															)}
 														</div>
+														<p className="text-gray-600 text-sm">
+															{item.description}
+														</p>
 													</div>
-												)
-											)}
+												</div>
+											))}
 										</div>
 									</CardContent>
 								</Card>

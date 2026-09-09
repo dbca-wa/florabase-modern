@@ -48,11 +48,7 @@ const NuytsiaIssuesPage = () => {
 	const { data: home } = useNuytsiaHome();
 
 	const volumeGroups = useMemo(
-		() =>
-			groupIssuesByVolume(
-				issuePage?.results ?? [],
-				home?.volumes ?? []
-			),
+		() => groupIssuesByVolume(issuePage?.results ?? [], home?.volumes ?? []),
 		[issuePage, home]
 	);
 
@@ -72,105 +68,69 @@ const NuytsiaIssuesPage = () => {
 
 					{isLoadingIssues && <p>Loading issues…</p>}
 
-					{isIssuesError && (
-						<p>Issues could not be loaded right now.</p>
+					{isIssuesError && <p>Issues could not be loaded right now.</p>}
+
+					{!isLoadingIssues && !isIssuesError && volumeGroups.length === 0 && (
+						<p>There were no records found for your search.</p>
 					)}
 
-					{!isLoadingIssues &&
-						!isIssuesError &&
-						volumeGroups.length === 0 && (
-							<p>There were no records found for your search.</p>
-						)}
-
-					{!isLoadingIssues &&
-						!isIssuesError &&
-						volumeGroups.length > 0 && (
-							<div
-								className="accordion"
-								id="nuytsia-issues-accordion"
-							>
-								{volumeGroups.map((group) => {
-									const isExpanded =
-										expandedVolume === group.volumeId;
-									const volumeNumber =
-										group.volume?.number ??
-										group.volumeId;
-									return (
-										<div
-											key={group.volumeId}
-											className="accordion-item"
-										>
-											<h2 className="accordion-header">
-												<button
-													className={`accordion-button ${
-														!isExpanded
-															? "collapsed"
-															: ""
-													} min-h-[44px] touch-manipulation`}
-													type="button"
-													onClick={() =>
-														toggleVolume(
-															group.volumeId
-														)
-													}
-													aria-expanded={isExpanded}
-													aria-controls={`accordion-${group.volumeId}`}
-												>
-													Volume {volumeNumber}
-													{group.volume?.year && (
-														<span className="ms-2 text-muted">
-															({group.volume.year}
-															)
-														</span>
-													)}
-												</button>
-											</h2>
-											<div
-												id={`accordion-${group.volumeId}`}
-												className={`accordion-collapse collapse ${
-													isExpanded ? "show" : ""
-												}`}
+					{!isLoadingIssues && !isIssuesError && volumeGroups.length > 0 && (
+						<div className="accordion" id="nuytsia-issues-accordion">
+							{volumeGroups.map((group) => {
+								const isExpanded = expandedVolume === group.volumeId;
+								const volumeNumber = group.volume?.number ?? group.volumeId;
+								return (
+									<div key={group.volumeId} className="accordion-item">
+										<h2 className="accordion-header">
+											<button
+												className={`accordion-button ${
+													!isExpanded ? "collapsed" : ""
+												} min-h-[44px] touch-manipulation`}
+												type="button"
+												onClick={() => toggleVolume(group.volumeId)}
+												aria-expanded={isExpanded}
+												aria-controls={`accordion-${group.volumeId}`}
 											>
-												<div className="accordion-body">
-													<ul className="list-group list-group-flush mb-3">
-														{group.issues.map(
-															(issue) => (
-																<li
-																	key={
-																		issue.id
-																	}
-																	className="list-group-item"
-																>
-																	<Link
-																		to={`/nuytsia/issues/${issue.id}`}
-																		className="text-reset text-decoration-hover d-block min-h-[44px] py-2"
-																	>
-																		<strong>
-																			Number{" "}
-																			{
-																				issue.number
-																			}
-																		</strong>
-																		{issue.published_date && (
-																			<>
-																				<br />
-																				{formatPublishedDate(
-																					issue.published_date
-																				)}
-																			</>
-																		)}
-																	</Link>
-																</li>
-															)
-														)}
-													</ul>
-												</div>
+												Volume {volumeNumber}
+												{group.volume?.year && (
+													<span className="ms-2 text-muted">
+														({group.volume.year})
+													</span>
+												)}
+											</button>
+										</h2>
+										<div
+											id={`accordion-${group.volumeId}`}
+											className={`accordion-collapse collapse ${
+												isExpanded ? "show" : ""
+											}`}
+										>
+											<div className="accordion-body">
+												<ul className="list-group list-group-flush mb-3">
+													{group.issues.map((issue) => (
+														<li key={issue.id} className="list-group-item">
+															<Link
+																to={`/nuytsia/issues/${issue.id}`}
+																className="text-reset text-decoration-hover d-block min-h-[44px] py-2"
+															>
+																<strong>Number {issue.number}</strong>
+																{issue.published_date && (
+																	<>
+																		<br />
+																		{formatPublishedDate(issue.published_date)}
+																	</>
+																)}
+															</Link>
+														</li>
+													))}
+												</ul>
 											</div>
 										</div>
-									);
-								})}
-							</div>
-						)}
+									</div>
+								);
+							})}
+						</div>
+					)}
 				</main>
 
 				{/* Sidebar */}

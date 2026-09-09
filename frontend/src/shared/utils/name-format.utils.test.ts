@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-	formatScientificName,
-	scientificNameText,
-} from "./name-format.utils";
+import { formatScientificName, scientificNameText } from "./name-format.utils";
 import type { Name } from "@/shared/types";
 
 const makeName = (overrides: Partial<Name>): Name => ({

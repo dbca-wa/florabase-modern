@@ -11,14 +11,17 @@ let activeUser: AccountUser | null = standardUser;
 
 export const setMockUser = (username: string | null): void => {
 	activeUser = username
-		? mockUsers.find((u) => u.username === username) ?? null
+		? (mockUsers.find((u) => u.username === username) ?? null)
 		: null;
 };
 
 export const authHandlers = [
 	http.get(url(ENDPOINTS.AUTH.ME), () => {
 		if (!activeUser) {
-			return HttpResponse.json({ detail: "Not authenticated" }, { status: 401 });
+			return HttpResponse.json(
+				{ detail: "Not authenticated" },
+				{ status: 401 }
+			);
 		}
 		return HttpResponse.json(activeUser);
 	}),
@@ -49,7 +52,10 @@ export const authHandlers = [
 				{ status: 400 }
 			);
 		}
-		return HttpResponse.json({ detail: "Confirmation email sent" }, { status: 201 });
+		return HttpResponse.json(
+			{ detail: "Confirmation email sent" },
+			{ status: 201 }
+		);
 	}),
 
 	http.post(url(ENDPOINTS.AUTH.FORGOT_PASSWORD), () =>

@@ -76,14 +76,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -118,9 +115,7 @@ const searchTips = [
 		title: "Browse by Family",
 		description:
 			"Browse the taxonomic hierarchy starting with plant families, then genera, then species.",
-		examples: [
-			"Browse Families → Proteaceae → Banksia → Banksia menziesii",
-		],
+		examples: ["Browse Families → Proteaceae → Banksia → Banksia menziesii"],
 	},
 	{
 		title: "Interactive Keys",
@@ -143,9 +138,8 @@ const HelpSearchesPage = () => {
 							{/* Introduction */}
 							<div>
 								<p className="text-lg font-light leading-relaxed">
-									Learn how to effectively search FloraBase to
-									find information about Western Australian
-									plants.
+									Learn how to effectively search FloraBase to find information
+									about Western Australian plants.
 								</p>
 							</div>
 
@@ -154,34 +148,19 @@ const HelpSearchesPage = () => {
 								{searchTips.map((tip, index) => (
 									<Card key={index}>
 										<CardHeader>
-											<CardTitle className="text-xl">
-												{tip.title}
-											</CardTitle>
+											<CardTitle className="text-xl">{tip.title}</CardTitle>
 										</CardHeader>
 										<CardContent>
-											<p className="text-gray-700 mb-4">
-												{tip.description}
-											</p>
+											<p className="text-gray-700 mb-4">{tip.description}</p>
 											{tip.examples && (
 												<div>
 													<h4 className="font-semibold text-gray-900 mb-2">
 														Examples:
 													</h4>
 													<ul className="list-disc list-inside space-y-1 text-sm text-gray-600">
-														{tip.examples.map(
-															(
-																example,
-																exampleIndex
-															) => (
-																<li
-																	key={
-																		exampleIndex
-																	}
-																>
-																	{example}
-																</li>
-															)
-														)}
+														{tip.examples.map((example, exampleIndex) => (
+															<li key={exampleIndex}>{example}</li>
+														))}
 													</ul>
 												</div>
 											)}
@@ -193,9 +172,7 @@ const HelpSearchesPage = () => {
 							{/* Quick Links */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										Quick Access
-									</CardTitle>
+									<CardTitle className="text-xl">Quick Access</CardTitle>
 								</CardHeader>
 								<CardContent>
 									<div
@@ -205,18 +182,14 @@ const HelpSearchesPage = () => {
 										)}
 									>
 										<Button
-											onClick={() =>
-												navigate("/search/advanced")
-											}
+											onClick={() => navigate("/search/advanced")}
 											className="min-h-[44px] touch-manipulation"
 										>
 											Advanced Search
 										</Button>
 										<Button
 											variant="outline"
-											onClick={() =>
-												navigate("/browse/family")
-											}
+											onClick={() => navigate("/browse/family")}
 											className="min-h-[44px] touch-manipulation"
 										>
 											Browse Families
@@ -230,9 +203,7 @@ const HelpSearchesPage = () => {
 										</Button>
 										<Button
 											variant="outline"
-											onClick={() =>
-												navigate("/help/searchicons")
-											}
+											onClick={() => navigate("/help/searchicons")}
 											className="min-h-[44px] touch-manipulation"
 										>
 											Search Icons Guide

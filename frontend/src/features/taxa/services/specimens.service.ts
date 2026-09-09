@@ -1,9 +1,5 @@
 import { apiClient, ENDPOINTS } from "@/shared/services/api";
-import type {
-	Specimen,
-	SpecimenSearchParams,
-	Paginated,
-} from "@/shared/types";
+import type { Specimen, SpecimenSearchParams, Paginated } from "@/shared/types";
 
 // Data access for herbarium specimen records.
 

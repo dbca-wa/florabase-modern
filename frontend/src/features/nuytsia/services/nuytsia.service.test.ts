@@ -45,9 +45,9 @@ describe("nuytsiaService", () => {
 	});
 
 	it("rejects with a 404 for an unknown article", async () => {
-		await expect(
-			nuytsiaService.getArticle(999999)
-		).rejects.toMatchObject({ status: 404 });
+		await expect(nuytsiaService.getArticle(999999)).rejects.toMatchObject({
+			status: 404,
+		});
 	});
 
 	it("returns the contributing authors", async () => {

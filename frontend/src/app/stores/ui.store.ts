@@ -127,9 +127,7 @@ export class UIStore extends BaseStore<UIStoreState> {
 	private initFromStorage() {
 		try {
 			// Use the new storage config keys
-			const storedTheme = storage.getItem<Theme>(
-				STORAGE_CONFIG.KEYS.THEME
-			);
+			const storedTheme = storage.getItem<Theme>(STORAGE_CONFIG.KEYS.THEME);
 			if (storedTheme) {
 				runInAction(() => {
 					this.state.theme = storedTheme;
@@ -174,9 +172,8 @@ export class UIStore extends BaseStore<UIStoreState> {
 		root.classList.remove("light", "dark");
 
 		if (this.state.theme === "system") {
-			const systemTheme = window.matchMedia(
-				"(prefers-color-scheme: dark)"
-			).matches
+			const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+				.matches
 				? "dark"
 				: "light";
 			root.classList.add(systemTheme);

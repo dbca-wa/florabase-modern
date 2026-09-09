@@ -9,7 +9,8 @@ const STALE_TIME = 10 * 60 * 1000;
 export const inFocusKeys = {
 	all: ["in-focus"] as const,
 	lists: () => [...inFocusKeys.all, "list"] as const,
-	list: (params?: ListParams) => [...inFocusKeys.lists(), params ?? {}] as const,
+	list: (params?: ListParams) =>
+		[...inFocusKeys.lists(), params ?? {}] as const,
 	details: () => [...inFocusKeys.all, "detail"] as const,
 	detail: (id: string | number) => [...inFocusKeys.details(), id] as const,
 };

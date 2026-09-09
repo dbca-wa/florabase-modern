@@ -46,16 +46,9 @@ const NameCard = ({ name }: { name: Name }) => {
 						</Badge>
 					)}
 
-					<div
-						className={cn(
-							"flex flex-col gap-2",
-							"sm:flex-row"
-						)}
-					>
+					<div className={cn("flex flex-col gap-2", "sm:flex-row")}>
 						<Button
-							onClick={() =>
-								navigate(`/browse/profile/${name.id}`)
-							}
+							onClick={() => navigate(`/browse/profile/${name.id}`)}
 							className="min-h-[44px] touch-manipulation flex-1"
 						>
 							View Profile
@@ -63,9 +56,7 @@ const NameCard = ({ name }: { name: Name }) => {
 						{name.has_photo && (
 							<Button
 								variant="outline"
-								onClick={() =>
-									navigate(`/browse/image/${name.id}`)
-								}
+								onClick={() => navigate(`/browse/image/${name.id}`)}
 								className="min-h-[44px] touch-manipulation flex-1"
 							>
 								Photos
@@ -148,9 +139,7 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 						<div className="flex flex-wrap gap-4 text-sm">
 							<div className="flex items-center space-x-2">
 								<span className="font-medium">Names:</span>
-								<Badge variant="outline">
-									{data?.count ?? 0}
-								</Badge>
+								<Badge variant="outline">{data?.count ?? 0}</Badge>
 							</div>
 						</div>
 					</CardContent>
@@ -162,9 +151,7 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 							<div className="flex items-center justify-between">
 								<h2 className="text-xl font-semibold">
 									Names{" "}
-									{searchTerm
-										? `matching "${searchTerm}"`
-										: `in ${family}`}
+									{searchTerm ? `matching "${searchTerm}"` : `in ${family}`}
 								</h2>
 								<span className="text-sm text-gray-500">
 									{filtered.length} result
@@ -190,16 +177,10 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 							{data &&
 								(filtered.length > 0 ? (
 									<div
-										className={cn(
-											"grid grid-cols-1 gap-4",
-											"md:grid-cols-2"
-										)}
+										className={cn("grid grid-cols-1 gap-4", "md:grid-cols-2")}
 									>
 										{filtered.map((name) => (
-											<NameCard
-												key={name.id}
-												name={name}
-											/>
+											<NameCard key={name.id} name={name} />
 										))}
 									</div>
 								) : (
@@ -213,9 +194,7 @@ const BrowseWAFloraAlphabeticalResultPage = () => {
 											{searchTerm && (
 												<Button
 													variant="outline"
-													onClick={() =>
-														setSearchTerm("")
-													}
+													onClick={() => setSearchTerm("")}
 													className="min-h-[44px] touch-manipulation"
 												>
 													Clear Filter

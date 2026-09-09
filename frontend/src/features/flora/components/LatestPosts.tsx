@@ -14,9 +14,7 @@ export const LatestPosts = () => {
 				<Separator />
 			</div>
 
-			{isLoading && (
-				<p className="text-muted-foreground">Loading posts…</p>
-			)}
+			{isLoading && <p className="text-muted-foreground">Loading posts…</p>}
 
 			{isError && (
 				<p className="text-muted-foreground">

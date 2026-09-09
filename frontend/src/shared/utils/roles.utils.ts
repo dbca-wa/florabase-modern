@@ -6,10 +6,8 @@ import type { AccountUser, Role } from "@/shared/types";
 export const hasRole = (user: AccountUser | null, role: Role): boolean =>
 	!!user && user.roles.includes(role);
 
-export const hasAnyRole = (
-	user: AccountUser | null,
-	roles: Role[]
-): boolean => !!user && roles.some((role) => user.roles.includes(role));
+export const hasAnyRole = (user: AccountUser | null, roles: Role[]): boolean =>
+	!!user && roles.some((role) => user.roles.includes(role));
 
 export const isAdmin = (user: AccountUser | null): boolean =>
 	hasRole(user, "admin");

@@ -36,12 +36,11 @@ const FloraProjectsPage = () => {
 			<main id="main-content" className="space-y-8">
 				<div>
 					<p className="text-lg font-light leading-relaxed">
-						The Western Australian Herbarium, a part of the
-						Department of Biodiversity, Conservation and Attractions'
-						Biodiversity and Conservation Science, leads or
-						collaborates in a range of projects, with the community,
-						state or federal government agencies. Many of them adopt
-						FloraBase as their 'portal' to the biodiversity
+						The Western Australian Herbarium, a part of the Department of
+						Biodiversity, Conservation and Attractions' Biodiversity and
+						Conservation Science, leads or collaborates in a range of projects,
+						with the community, state or federal government agencies. Many of
+						them adopt FloraBase as their 'portal' to the biodiversity
 						information they collect and analyse.
 					</p>
 				</div>
@@ -63,9 +62,7 @@ const FloraProjectsPage = () => {
 				)}
 
 				{!isLoading && !isError && (projects?.length ?? 0) > 0 && (
-					<div
-						className={cn("grid grid-cols-1 gap-6", "lg:grid-cols-2")}
-					>
+					<div className={cn("grid grid-cols-1 gap-6", "lg:grid-cols-2")}>
 						{projects?.map((project) => (
 							<ProjectCard key={project.slug} project={project} />
 						))}

@@ -51,9 +51,8 @@ const SignUpPage = () => {
 						<AlertDescription>
 							<h2 className="font-semibold mb-2">Registration received</h2>
 							<p className="mb-3">
-								We have sent a confirmation email to{" "}
-								<strong>{done}</strong>. Follow the link in the email to
-								activate your account.
+								We have sent a confirmation email to <strong>{done}</strong>.
+								Follow the link in the email to activate your account.
 							</p>
 						</AlertDescription>
 					</Alert>
@@ -86,7 +85,11 @@ const SignUpPage = () => {
 				{...register(id)}
 			/>
 			{errors[id] && (
-				<p id={`${id}-error`} role="alert" className="text-red-600 text-sm mt-1">
+				<p
+					id={`${id}-error`}
+					role="alert"
+					className="text-red-600 text-sm mt-1"
+				>
 					{errors[id]?.message}
 				</p>
 			)}
@@ -127,9 +130,7 @@ const SignUpPage = () => {
 							</Button>
 
 							<div className="text-center mt-4 pt-4 border-t">
-								<p className="mb-2 text-gray-600">
-									Already have an account?
-								</p>
+								<p className="mb-2 text-gray-600">Already have an account?</p>
 								<Button asChild variant="outline" className="min-h-[44px]">
 									<Link to="/auth/login">Sign In</Link>
 								</Button>

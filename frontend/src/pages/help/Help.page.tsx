@@ -72,14 +72,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -107,29 +104,25 @@ export const HelpPage = () => {
 							{/* Introduction */}
 							<div className="prose max-w-none">
 								<p className="text-lg font-light leading-relaxed">
-									FloraBase is a dynamic and interactive
-									resource that provides information about
-									Western Australia's extraordinary botanical
+									FloraBase is a dynamic and interactive resource that provides
+									information about Western Australia's extraordinary botanical
 									diversity.
 								</p>
 
 								<p>
-									You can find the current name and accepted
-									classification, known distribution and
-									conservation status of native and introduced
-									plants, mosses, lichens, algae, fungi and
-									protists. There are also photographs,
-									descriptions and identification tools for a
-									growing number of species.
+									You can find the current name and accepted classification,
+									known distribution and conservation status of native and
+									introduced plants, mosses, lichens, algae, fungi and protists.
+									There are also photographs, descriptions and identification
+									tools for a growing number of species.
 								</p>
 
 								<p>
-									FloraBase draws on the census of plant names
-									managed by staff at the Western Australian
-									Herbarium and data associated with more than
-									750,000 herbarium specimens collected from
-									across the State and beyond. These data can
-									be accessed by registered users or via the{" "}
+									FloraBase draws on the census of plant names managed by staff
+									at the Western Australian Herbarium and data associated with
+									more than 750,000 herbarium specimens collected from across
+									the State and beyond. These data can be accessed by registered
+									users or via the{" "}
 									<a
 										href="https://avh.ala.org.au"
 										target="_blank"
@@ -142,9 +135,8 @@ export const HelpPage = () => {
 								</p>
 
 								<p>
-									New species continue to be discovered
-									through taxonomic research and flora
-									surveys, many of which are named and
+									New species continue to be discovered through taxonomic
+									research and flora surveys, many of which are named and
 									described in the Herbarium's journal{" "}
 									<em>
 										<Button
@@ -155,41 +147,33 @@ export const HelpPage = () => {
 											Nuytsia
 										</Button>
 									</em>
-									. FloraBase is continually updated in
-									accordance with the latest research and as
-									herbarium specimens are reclassified or
-									newly added to the collection at the Western
-									Australian Herbarium.
+									. FloraBase is continually updated in accordance with the
+									latest research and as herbarium specimens are reclassified or
+									newly added to the collection at the Western Australian
+									Herbarium.
 								</p>
 
 								<p>
-									FloraBase was first published online on 10
-									October 1998 and has been updated steadily
-									since that time: Version{" "}
-									<strong>4.0 (2024)</strong>; Version 3.0
-									(2015); Version 2.9 (2014); Version 2.8
-									(2013); Version 2.7 (2012); Version 2.6
-									(2011); Version 2.5 (2010); Version 2
-									(2005); Version 1 (1998).
+									FloraBase was first published online on 10 October 1998 and
+									has been updated steadily since that time: Version{" "}
+									<strong>4.0 (2024)</strong>; Version 3.0 (2015); Version 2.9
+									(2014); Version 2.8 (2013); Version 2.7 (2012); Version 2.6
+									(2011); Version 2.5 (2010); Version 2 (2005); Version 1
+									(1998).
 								</p>
 							</div>
 
 							{/* Contact Section */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										Contact Us
-									</CardTitle>
+									<CardTitle className="text-xl">Contact Us</CardTitle>
 								</CardHeader>
 								<CardContent>
 									<p>
-										If you have any comments about this
-										site,{" "}
+										If you have any comments about this site,{" "}
 										<Button
 											variant="link"
-											onClick={() =>
-												navigate("/help/contact")
-											}
+											onClick={() => navigate("/help/contact")}
 											className="p-0 h-auto text-blue-600 underline touch-manipulation"
 										>
 											please send us your feedback
@@ -202,30 +186,22 @@ export const HelpPage = () => {
 							{/* Copyright Section */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										Copyright
-									</CardTitle>
+									<CardTitle className="text-xl">Copyright</CardTitle>
 								</CardHeader>
 								<CardContent>
 									<p>
-										Publication or other use of information
-										from FloraBase is unauthorised unless
-										that use conforms to the policy set out
+										Publication or other use of information from FloraBase is
+										unauthorised unless that use conforms to the policy set out
 										in our{" "}
 										<Button
 											variant="link"
-											onClick={() =>
-												navigate(
-													"/help/copyright#copyright"
-												)
-											}
+											onClick={() => navigate("/help/copyright#copyright")}
 											className="p-0 h-auto text-blue-600 underline font-semibold touch-manipulation"
 										>
 											full copyright statement
 										</Button>
-										. Appropriate acknowledgement of the
-										Western Australian Herbarium must always
-										be given.
+										. Appropriate acknowledgement of the Western Australian
+										Herbarium must always be given.
 									</p>
 								</CardContent>
 							</Card>

@@ -16,24 +16,21 @@ const NuytsiaAuthorsPage = () => {
 					{/* Content */}
 					<div className="space-y-4">
 						<p>
-							<em>Nuytsia</em> is a peer-reviewed journal that
-							publishes original papers and short communications
-							on the systematics, taxonomy and nomenclature of
-							Australian (particularly Western Australian) plants,
-							algae and fungi. Descriptions of taxa, revisions,
-							identification guides, nomenclatural and taxonomic
-							issues, systematic analyses and classifications,
-							censuses, and information on invasive species are
-							all considered. Special issues with collected papers
-							on a selected topic within the scope of the journal
-							are occasionally published. Book reviews are not
-							accepted.
+							<em>Nuytsia</em> is a peer-reviewed journal that publishes
+							original papers and short communications on the systematics,
+							taxonomy and nomenclature of Australian (particularly Western
+							Australian) plants, algae and fungi. Descriptions of taxa,
+							revisions, identification guides, nomenclatural and taxonomic
+							issues, systematic analyses and classifications, censuses, and
+							information on invasive species are all considered. Special issues
+							with collected papers on a selected topic within the scope of the
+							journal are occasionally published. Book reviews are not accepted.
 						</p>
 
 						<p>
-							<em>Nuytsia</em> is an <strong>open access</strong>{" "}
-							journal in which papers are made freely available.
-							There are <strong>no page charges</strong>.
+							<em>Nuytsia</em> is an <strong>open access</strong> journal in
+							which papers are made freely available. There are{" "}
+							<strong>no page charges</strong>.
 						</p>
 
 						<p>
@@ -86,41 +83,34 @@ const NuytsiaAuthorsPage = () => {
 							>
 								Ethical Authorship Guidelines
 							</a>{" "}
-							for further information. Note that short
-							communications are usually concise (one to six pages
-							in length) and as such are particularly useful for
-							publishing one or two new taxa, typifications,
-							updates or corrections to Flora treatments or
-							revisions, and new records of native or weed species
-							for Western Australia.
+							for further information. Note that short communications are
+							usually concise (one to six pages in length) and as such are
+							particularly useful for publishing one or two new taxa,
+							typifications, updates or corrections to Flora treatments or
+							revisions, and new records of native or weed species for Western
+							Australia.
 						</p>
 
 						<p>
 							<strong>
-								Figures must be provided in a format suitable
-								for emailing out to review
+								Figures must be provided in a format suitable for emailing out
+								to review
 							</strong>{" "}
-							(i.e. at a suitable resolution and either embedded
-							at the end of the Word file, or provided as a single
-							PDF file).
+							(i.e. at a suitable resolution and either embedded at the end of
+							the Word file, or provided as a single PDF file).
 						</p>
 
 						<p>
-							Authors are also required to offer the names of two
-							potential reviewers and provide their email
-							addresses. In the spirit of reciprocity, submitting
-							authors will be approached to review papers for{" "}
-							<em>Nuytsia</em>.
+							Authors are also required to offer the names of two potential
+							reviewers and provide their email addresses. In the spirit of
+							reciprocity, submitting authors will be approached to review
+							papers for <em>Nuytsia</em>.
 						</p>
 
 						<p>
-							Submitted papers should not be under consideration
-							for publication elsewhere. All papers are subject to
-							peer review and the{" "}
-							<a
-								href="/nuytsia/contact"
-								className="text-blue-600 underline"
-							>
+							Submitted papers should not be under consideration for publication
+							elsewhere. All papers are subject to peer review and the{" "}
+							<a href="/nuytsia/contact" className="text-blue-600 underline">
 								Editorial Committee
 							</a>{" "}
 							reserves the right to reject papers.
@@ -151,9 +141,7 @@ const NuytsiaAuthorsPage = () => {
 										href="/nuytsia/documents/short-communication-template.docx"
 										className="list-group-item list-group-item-action d-flex justify-content-between align-items-center min-h-[44px]"
 									>
-										<span>
-											Short Communication Template
-										</span>
+										<span>Short Communication Template</span>
 										<i className="fa-solid fa-download"></i>
 									</a>
 								</div>
@@ -171,9 +159,7 @@ const NuytsiaAuthorsPage = () => {
 										href="/nuytsia/documents/ethical-authorship-guidelines.docx"
 										className="list-group-item list-group-item-action d-flex justify-content-between align-items-center min-h-[44px]"
 									>
-										<span>
-											Ethical Authorship Guidelines
-										</span>
+										<span>Ethical Authorship Guidelines</span>
 										<i className="fa-solid fa-download"></i>
 									</a>
 									<a
@@ -196,38 +182,30 @@ const NuytsiaAuthorsPage = () => {
 
 						{isError && (
 							<p>
-								The list of contributing authors could not be
-								loaded right now.
+								The list of contributing authors could not be loaded right now.
 							</p>
 						)}
 
-						{!isLoading &&
-							!isError &&
-							(authors?.length ?? 0) === 0 && (
-								<p>No contributing authors are listed yet.</p>
-							)}
+						{!isLoading && !isError && (authors?.length ?? 0) === 0 && (
+							<p>No contributing authors are listed yet.</p>
+						)}
 
-						{!isLoading &&
-							!isError &&
-							authors &&
-							authors.length > 0 && (
-								<ul className="list-group">
-									{authors.map((author) => (
-										<li
-											key={author.id}
-											className="list-group-item d-flex justify-content-between align-items-center min-h-[44px]"
-										>
-											<span>{author.name}</span>
-											<span className="text-muted small">
-												{author.article_count}{" "}
-												{author.article_count === 1
-													? "article"
-													: "articles"}
-											</span>
-										</li>
-									))}
-								</ul>
-							)}
+						{!isLoading && !isError && authors && authors.length > 0 && (
+							<ul className="list-group">
+								{authors.map((author) => (
+									<li
+										key={author.id}
+										className="list-group-item d-flex justify-content-between align-items-center min-h-[44px]"
+									>
+										<span>{author.name}</span>
+										<span className="text-muted small">
+											{author.article_count}{" "}
+											{author.article_count === 1 ? "article" : "articles"}
+										</span>
+									</li>
+								))}
+							</ul>
+						)}
 					</section>
 				</main>
 

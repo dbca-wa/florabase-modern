@@ -26,9 +26,7 @@ const KeyCard = ({ keyData }: { keyData: KeyListItem }) => {
 						</Badge>
 					</div>
 				)}
-				<CardTitle className="text-lg leading-tight">
-					{keyData.title}
-				</CardTitle>
+				<CardTitle className="text-lg leading-tight">{keyData.title}</CardTitle>
 			</CardHeader>
 			<CardContent>
 				{keyData.description && (
@@ -62,18 +60,16 @@ const BrowseInteractiveFloraKeysPage = () => {
 			<main id="main-content" className="space-y-8">
 				<div>
 					<p className="text-lg font-light leading-relaxed">
-						Interactive identification keys help you identify Western
-						Australian plants by guiding you through a series of
-						questions about plant characteristics. Choose a key below
-						to begin the identification process.
+						Interactive identification keys help you identify Western Australian
+						plants by guiding you through a series of questions about plant
+						characteristics. Choose a key below to begin the identification
+						process.
 					</p>
 				</div>
 
 				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
 					<div className="lg:col-span-3">
-						{isLoading && (
-							<p className="text-gray-500 py-8">Loading keys...</p>
-						)}
+						{isLoading && <p className="text-gray-500 py-8">Loading keys...</p>}
 						{isError && (
 							<p className="text-red-600 py-8">
 								Unable to load keys. Please try again later.
@@ -82,19 +78,12 @@ const BrowseInteractiveFloraKeysPage = () => {
 						{!isLoading && !isError && filteredKeys.length === 0 && (
 							<Card>
 								<CardContent className="text-center py-12">
-									<p className="text-gray-500 text-lg">
-										No keys found.
-									</p>
+									<p className="text-gray-500 text-lg">No keys found.</p>
 								</CardContent>
 							</Card>
 						)}
 						{filteredKeys.length > 0 && (
-							<div
-								className={cn(
-									"grid grid-cols-1 gap-6",
-									"md:grid-cols-2"
-								)}
-							>
+							<div className={cn("grid grid-cols-1 gap-6", "md:grid-cols-2")}>
 								{filteredKeys.map((key) => (
 									<KeyCard key={key.id} keyData={key} />
 								))}
@@ -105,9 +94,7 @@ const BrowseInteractiveFloraKeysPage = () => {
 					<div className="lg:col-span-1">
 						<Card>
 							<CardHeader>
-								<CardTitle className="text-lg">
-									Filter Keys
-								</CardTitle>
+								<CardTitle className="text-lg">Filter Keys</CardTitle>
 							</CardHeader>
 							<CardContent>
 								<label
@@ -136,41 +123,21 @@ const BrowseInteractiveFloraKeysPage = () => {
 					<CardContent>
 						<div className={cn("grid grid-cols-1 gap-4", "md:grid-cols-2")}>
 							<div>
-								<h4 className="font-semibold mb-2">
-									Getting Started
-								</h4>
+								<h4 className="font-semibold mb-2">Getting Started</h4>
 								<ul className="text-sm text-gray-700 space-y-1">
-									<li>
-										• Choose a key that matches your plant
-										type
-									</li>
-									<li>
-										• Have your plant specimen ready for
-										examination
-									</li>
+									<li>• Choose a key that matches your plant type</li>
+									<li>• Have your plant specimen ready for examination</li>
 									<li>• Follow the step-by-step questions</li>
-									<li>
-										• Select the option that best describes
-										your plant
-									</li>
+									<li>• Select the option that best describes your plant</li>
 								</ul>
 							</div>
 							<div>
-								<h4 className="font-semibold mb-2">
-									Tips for Success
-								</h4>
+								<h4 className="font-semibold mb-2">Tips for Success</h4>
 								<ul className="text-sm text-gray-700 space-y-1">
 									<li>• Use a hand lens for small features</li>
-									<li>
-										• Examine multiple parts of the plant
-									</li>
-									<li>
-										• Take notes as you progress through the
-										key
-									</li>
-									<li>
-										• Don't hesitate to start over if needed
-									</li>
+									<li>• Examine multiple parts of the plant</li>
+									<li>• Take notes as you progress through the key</li>
+									<li>• Don't hesitate to start over if needed</li>
 								</ul>
 							</div>
 						</div>

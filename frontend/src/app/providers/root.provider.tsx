@@ -79,9 +79,7 @@ const AppContent = ({ children }: RootProviderProps) => {
 				<HelmetProvider>
 					<QueryProvider>
 						<TooltipProvider>
-							<LoadingOrchestrator>
-								{children}
-							</LoadingOrchestrator>
+							<LoadingOrchestrator>{children}</LoadingOrchestrator>
 							<Toaster />
 						</TooltipProvider>
 					</QueryProvider>

@@ -49,9 +49,7 @@ const NuytsiaContactPage = () => {
 
 					{/* Enquiries and Submissions */}
 					<section className="mb-5">
-						<h2 className="h3 mb-3">
-							Enquiries and electronic submissions
-						</h2>
+						<h2 className="h3 mb-3">Enquiries and electronic submissions</h2>
 
 						<p className="mb-3">
 							Contributions and enquiries should be addressed to:
@@ -86,9 +84,7 @@ const NuytsiaContactPage = () => {
 										<CardContent className="p-4">
 											<h5 className="card-title mb-2">
 												<a
-													href={`/staff/${
-														member.id
-													}/${member.name
+													href={`/staff/${member.id}/${member.name
 														.toLowerCase()
 														.replace(" ", "-")}`}
 													className="text-blue-600 underline"
@@ -96,9 +92,7 @@ const NuytsiaContactPage = () => {
 													{member.name}
 												</a>
 											</h5>
-											<p className="card-text text-muted mb-0">
-												{member.role}
-											</p>
+											<p className="card-text text-muted mb-0">{member.role}</p>
 										</CardContent>
 									</Card>
 								</div>
@@ -115,18 +109,14 @@ const NuytsiaContactPage = () => {
 									>
 										<div>
 											<a
-												href={`/staff/${
-													member.id
-												}/${member.name
+												href={`/staff/${member.id}/${member.name
 													.toLowerCase()
 													.replace(" ", "-")}`}
 												className="text-blue-600 underline fw-medium"
 											>
 												{member.name}
 											</a>
-											<div className="text-muted small">
-												{member.role}
-											</div>
+											<div className="text-muted small">{member.role}</div>
 										</div>
 									</li>
 								))}
@@ -146,9 +136,7 @@ const NuytsiaContactPage = () => {
 										<div className="d-flex align-items-center gap-3 min-h-[44px]">
 											<i className="fa-solid fa-envelope fa-lg text-primary"></i>
 											<div>
-												<div className="fw-medium">
-													Email
-												</div>
+												<div className="fw-medium">Email</div>
 												<a
 													href="mailto:nuytsia@dbca.wa.gov.au"
 													className="text-blue-600 underline small"
@@ -162,12 +150,8 @@ const NuytsiaContactPage = () => {
 										<div className="d-flex align-items-center gap-3 min-h-[44px]">
 											<i className="fa-solid fa-phone fa-lg text-primary"></i>
 											<div>
-												<div className="fw-medium">
-													Phone
-												</div>
-												<div className="small text-muted">
-													+61 8 9219 8000
-												</div>
+												<div className="fw-medium">Phone</div>
+												<div className="small text-muted">+61 8 9219 8000</div>
 											</div>
 										</div>
 									</div>
@@ -177,9 +161,8 @@ const NuytsiaContactPage = () => {
 
 								<div className="text-center">
 									<p className="mb-3 small text-muted">
-										For manuscript submissions, please use
-										the email address above and include all
-										required documents.
+										For manuscript submissions, please use the email address
+										above and include all required documents.
 									</p>
 									<div className="d-flex flex-wrap justify-content-center gap-2">
 										<a

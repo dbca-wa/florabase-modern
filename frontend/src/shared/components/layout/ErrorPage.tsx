@@ -33,10 +33,7 @@ export default function ErrorPage() {
 					<Button variant="outline" asChild>
 						<Link to="/">Back to dashboard</Link>
 					</Button>
-					<Button
-						variant="outline"
-						onClick={() => window.location.reload()}
-					>
+					<Button variant="outline" onClick={() => window.location.reload()}>
 						Try again
 					</Button>
 				</div>

@@ -21,9 +21,7 @@ const NuytsiaArticleDetailPage = () => {
 						</div>
 					</div>
 					<div className="col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar
-							journalCoverImage={journalCoverImage}
-						/>
+						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
 					</div>
 				</div>
 			</div>
@@ -44,9 +42,7 @@ const NuytsiaArticleDetailPage = () => {
 						</div>
 					</div>
 					<div className="col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar
-							journalCoverImage={journalCoverImage}
-						/>
+						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
 					</div>
 				</div>
 			</div>
@@ -65,10 +61,7 @@ const NuytsiaArticleDetailPage = () => {
 					<nav aria-label="Breadcrumb" className="mb-4">
 						<ol className="breadcrumb">
 							<li className="breadcrumb-item">
-								<Link
-									to="/nuytsia"
-									className="text-blue-600 underline"
-								>
+								<Link to="/nuytsia" className="text-blue-600 underline">
 									<em>Nuytsia</em>
 								</Link>
 							</li>
@@ -89,17 +82,12 @@ const NuytsiaArticleDetailPage = () => {
 					{authors && <p className="text-secondary">{authors}</p>}
 
 					{/* Abstract */}
-					{article.abstract && (
-						<p className="lead">{article.abstract}</p>
-					)}
+					{article.abstract && <p className="lead">{article.abstract}</p>}
 
 					{/* Action Buttons */}
 					<div className="btn-group mb-3 flex flex-wrap gap-2 sm:gap-0">
 						{article.pdf_url ? (
-							<Button
-								asChild
-								className="min-h-[44px] touch-manipulation"
-							>
+							<Button asChild className="min-h-[44px] touch-manipulation">
 								<a
 									href={article.pdf_url}
 									target="_blank"

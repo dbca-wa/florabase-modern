@@ -72,14 +72,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -104,23 +101,20 @@ const HelpDocsPage = () => {
 						<div className="space-y-6">
 							<div className="prose max-w-none">
 								<p className="text-lg font-light leading-relaxed">
-									Publication guidelines and tutorials for
-									contributing to FloraBase and related
-									botanical publications.
+									Publication guidelines and tutorials for contributing to
+									FloraBase and related botanical publications.
 								</p>
 
 								<p>
-									This section provides information for
-									researchers, taxonomists, and other
-									contributors who wish to publish botanical
-									information through the Western Australian
+									This section provides information for researchers,
+									taxonomists, and other contributors who wish to publish
+									botanical information through the Western Australian
 									Herbarium.
 								</p>
 
 								<p>
-									For detailed guidelines and submission
-									procedures, please contact the Western
-									Australian Herbarium directly.
+									For detailed guidelines and submission procedures, please
+									contact the Western Australian Herbarium directly.
 								</p>
 							</div>
 						</div>

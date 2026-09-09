@@ -20,9 +20,8 @@ const Error404: React.FC = () => {
 					</div>
 
 					<p className="text-lg font-light text-gray-700 leading-relaxed mb-8">
-						You have followed an outdated or incorrect link. The
-						menu above should provide you with the pages available
-						in {applicationName}.
+						You have followed an outdated or incorrect link. The menu above
+						should provide you with the pages available in {applicationName}.
 					</p>
 				</div>
 
@@ -66,20 +65,17 @@ const Error404: React.FC = () => {
 					<div className="bg-white border border-gray-200 rounded-lg p-6">
 						<h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
 							<i className="fa-solid fa-external-link-alt text-blue-600 mr-3"></i>
-							You followed a link on another website to{" "}
-							{applicationName}
+							You followed a link on another website to {applicationName}
 						</h2>
 						<p className="text-gray-700 leading-relaxed mb-4">
-							The other website has a link that is wrong, please
-							let that site know they need to fix their link to{" "}
-							{applicationName}.
+							The other website has a link that is wrong, please let that site
+							know they need to fix their link to {applicationName}.
 						</p>
 						<div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
 							<p className="text-blue-800 text-sm">
-								<strong>Tip:</strong> If you came from a search
-								engine, the page may have been moved or removed.
-								Try using our search function to find what
-								you're looking for.
+								<strong>Tip:</strong> If you came from a search engine, the page
+								may have been moved or removed. Try using our search function to
+								find what you're looking for.
 							</p>
 						</div>
 					</div>
@@ -102,10 +98,9 @@ const Error404: React.FC = () => {
 						</p>
 						<div className="bg-red-50 border border-red-200 rounded-lg p-4">
 							<p className="text-red-800 text-sm">
-								<strong>Help us improve:</strong> When reporting
-								this error, please include the URL you were
-								trying to visit and the page you came from. This
-								helps us fix broken links quickly.
+								<strong>Help us improve:</strong> When reporting this error,
+								please include the URL you were trying to visit and the page you
+								came from. This helps us fix broken links quickly.
 							</p>
 						</div>
 					</div>
@@ -205,9 +200,8 @@ const Error404: React.FC = () => {
 							Still need help?
 						</h3>
 						<p className="text-gray-700 mb-4">
-							If you can't find what you're looking for, our help
-							system has detailed information about using
-							FloraBase.
+							If you can't find what you're looking for, our help system has
+							detailed information about using FloraBase.
 						</p>
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
 							<Button

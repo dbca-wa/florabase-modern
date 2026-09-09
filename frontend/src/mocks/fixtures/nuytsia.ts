@@ -19,7 +19,8 @@ export const nuytsiaArticles: NuytsiaArticle[] = [
 	{
 		id: 1,
 		issue_id: 2,
-		title: "A revision of the genus Verticordia in south-west Western Australia",
+		title:
+			"A revision of the genus Verticordia in south-west Western Australia",
 		authors: ["A. Botanist", "B. Taxonomist"],
 		page_start: 1,
 		page_end: 28,

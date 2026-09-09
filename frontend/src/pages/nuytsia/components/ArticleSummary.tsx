@@ -25,9 +25,7 @@ export const ArticleSummary = ({ article }: ArticleSummaryProps) => {
 
 			{authors && <p className="mb-2 p-0">{authors}</p>}
 
-			{pageRange && (
-				<p className="text-muted small mb-2">Pages {pageRange}</p>
-			)}
+			{pageRange && <p className="text-muted small mb-2">Pages {pageRange}</p>}
 
 			<div
 				className="btn-group mb-0 flex flex-wrap gap-1 sm:gap-0"

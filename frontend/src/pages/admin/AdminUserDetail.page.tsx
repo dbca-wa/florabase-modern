@@ -34,7 +34,9 @@ const AdminUserDetailPage = () => {
 						</Button>
 					</div>
 
-					{isLoading && <p className="text-gray-500 py-6">Loading account...</p>}
+					{isLoading && (
+						<p className="text-gray-500 py-6">Loading account...</p>
+					)}
 					{isError && (
 						<p className="text-red-600 py-6">
 							This account could not be found.
@@ -77,9 +79,7 @@ const AdminUserDetailPage = () => {
 										<Row
 											label="Subscription"
 											value={
-												user.subscription.is_active
-													? "Active"
-													: "Inactive"
+												user.subscription.is_active ? "Active" : "Inactive"
 											}
 										/>
 										{user.subscription.expires_at && (

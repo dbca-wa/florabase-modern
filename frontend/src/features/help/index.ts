@@ -16,8 +16,4 @@ export {
 	type ContactOutput,
 } from "./schemas/feedback.schema";
 
-export type {
-	FixNamePayload,
-	ContactPayload,
-	FeedbackResponse,
-} from "./types";
+export type { FixNamePayload, ContactPayload, FeedbackResponse } from "./types";

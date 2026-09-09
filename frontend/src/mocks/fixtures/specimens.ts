@@ -1,8 +1,4 @@
-import type {
-	Specimen,
-	Description,
-	Distribution,
-} from "@/shared/types";
+import type { Specimen, Description, Distribution } from "@/shared/types";
 
 export const specimens: Specimen[] = [
 	{

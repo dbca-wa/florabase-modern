@@ -5,7 +5,10 @@ const toQuery = (params?: ListParams) => ({ params });
 
 export const adminService = {
 	listUsers: (params?: ListParams): Promise<Paginated<AccountUser>> =>
-		apiClient.get<Paginated<AccountUser>>(ENDPOINTS.ADMIN.USERS, toQuery(params)),
+		apiClient.get<Paginated<AccountUser>>(
+			ENDPOINTS.ADMIN.USERS,
+			toQuery(params)
+		),
 
 	getUser: (id: number | string): Promise<AccountUser> =>
 		apiClient.get<AccountUser>(ENDPOINTS.ADMIN.USER_DETAIL(id)),

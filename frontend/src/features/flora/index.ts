@@ -6,7 +6,11 @@ export {
 	useFloraStatistics,
 	floraStatisticsKeys,
 } from "./hooks/useFloraStatistics";
-export { useInFocusPosts, useInFocusPost, inFocusKeys } from "./hooks/useInFocus";
+export {
+	useInFocusPosts,
+	useInFocusPost,
+	inFocusKeys,
+} from "./hooks/useInFocus";
 export { useProjects, useProject, projectKeys } from "./hooks/useProjects";
 
 export { PostCard } from "./components/PostCard";

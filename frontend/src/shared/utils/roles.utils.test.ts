@@ -9,7 +9,10 @@ import {
 } from "./roles.utils";
 import type { AccountUser, Role } from "@/shared/types";
 
-const make = (roles: Role[], sub?: AccountUser["subscription"]): AccountUser => ({
+const make = (
+	roles: Role[],
+	sub?: AccountUser["subscription"]
+): AccountUser => ({
 	id: 1,
 	username: "u",
 	email: "u@example.com",

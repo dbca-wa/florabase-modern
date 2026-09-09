@@ -73,14 +73,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -109,9 +106,8 @@ const HelpConservationCodesPage = () => {
 							<Alert>
 								<AlertDescription>
 									<p>
-										A summary and definition of the
-										Conservation Codes applied to plants in
-										Western Australia may be found on our{" "}
+										A summary and definition of the Conservation Codes applied
+										to plants in Western Australia may be found on our{" "}
 										<a
 											href="https://www.dbca.wa.gov.au/management/threatened-species-and-communities/nominations-listing"
 											target="_blank"
@@ -128,20 +124,16 @@ const HelpConservationCodesPage = () => {
 							{/* Main Content */}
 							<div className="prose max-w-none">
 								<p className="text-lg font-light leading-relaxed">
-									Under the Biodiversity Conservation Act
-									2016, the Minister for Environment may list
-									species of flora as threatened flora in the
-									categories of critically endangered,
-									endangered or vulnerable if they are
-									considered to be in danger of extinction or
-									otherwise following the ministerial
-									guidelines.
+									Under the Biodiversity Conservation Act 2016, the Minister for
+									Environment may list species of flora as threatened flora in
+									the categories of critically endangered, endangered or
+									vulnerable if they are considered to be in danger of
+									extinction or otherwise following the ministerial guidelines.
 								</p>
 
 								<p>
-									It is possible to search the Flora of
-									Western Australia by conservation code
-									paired with other search terms to generate a
+									It is possible to search the Flora of Western Australia by
+									conservation code paired with other search terms to generate a
 									custom listing. Examples include:
 								</p>
 
@@ -149,15 +141,11 @@ const HelpConservationCodesPage = () => {
 									<li>
 										<Button
 											variant="link"
-											onClick={() =>
-												navigate(
-													"/search/advanced?conscode=T"
-												)
-											}
+											onClick={() => navigate("/search/advanced?conscode=T")}
 											className="p-0 h-auto text-blue-600 underline touch-manipulation text-left"
 										>
-											List all the taxon names with a
-											conservation code of Threatened
+											List all the taxon names with a conservation code of
+											Threatened
 										</Button>
 										.
 									</li>
@@ -171,10 +159,9 @@ const HelpConservationCodesPage = () => {
 											}
 											className="p-0 h-auto text-blue-600 underline touch-manipulation text-left"
 										>
-											List all the taxon names with a
-											conservation code of Threatened that
-											are known to occur in the Swan
-											Coastal Plain IBRA region
+											List all the taxon names with a conservation code of
+											Threatened that are known to occur in the Swan Coastal
+											Plain IBRA region
 										</Button>
 										.
 									</li>

@@ -43,8 +43,8 @@ const ForgotPasswordPage = () => {
 							<h2 className="font-semibold mb-2">Reset email sent</h2>
 							<p className="mb-3">
 								We have sent password reset instructions to{" "}
-								<strong>{sentTo}</strong>. Check your email (including
-								spam) and follow the instructions.
+								<strong>{sentTo}</strong>. Check your email (including spam) and
+								follow the instructions.
 							</p>
 						</AlertDescription>
 					</Alert>
@@ -66,8 +66,8 @@ const ForgotPasswordPage = () => {
 						<CardContent className="p-6">
 							<h1 className="text-2xl font-bold mb-4">Reset Password</h1>
 							<p className="text-gray-600 mb-4">
-								Enter your email address and we'll send instructions to
-								reset your password.
+								Enter your email address and we'll send instructions to reset
+								your password.
 							</p>
 
 							<div className="mb-6">
@@ -83,7 +83,11 @@ const ForgotPasswordPage = () => {
 									{...register("email")}
 								/>
 								{errors.email && (
-									<p id="email-error" role="alert" className="text-red-600 text-sm mt-1">
+									<p
+										id="email-error"
+										role="alert"
+										className="text-red-600 text-sm mt-1"
+									>
 										{errors.email.message}
 									</p>
 								)}
@@ -95,9 +99,7 @@ const ForgotPasswordPage = () => {
 								className="w-full min-h-[44px]"
 								disabled={forgotPassword.isPending}
 							>
-								{forgotPassword.isPending
-									? "Sending..."
-									: "Send Reset Email"}
+								{forgotPassword.isPending ? "Sending..." : "Send Reset Email"}
 							</Button>
 
 							<div className="text-center mt-4 pt-4 border-t">

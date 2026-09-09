@@ -19,56 +19,59 @@ interface NuytsiaSidebarProps {
 const FALLBACK_COVER =
 	"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjcwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5OdXl0c2lhIENvdmVyPC90ZXh0Pjwvc3ZnPg==";
 
-const NAV_ITEMS: { href: string; page: NuytsiaSidebarPage; label: ReactNode }[] =
-	[
-		{
-			href: "/nuytsia",
-			page: "nuytsia-index",
-			label: (
-				<>
-					<em>Nuytsia</em> Home
-				</>
-			),
-		},
-		{
-			href: "/nuytsia/current",
-			page: "nuytsia-current",
-			label: <>Current Issue</>,
-		},
-		{
-			href: "/nuytsia/issues",
-			page: "nuytsia-issues",
-			label: <>All Issues</>,
-		},
-		{
-			href: "/nuytsia/search",
-			page: "nuytsia-search",
-			label: (
-				<>
-					<strong>Search</strong> <em>Nuytsia</em>
-				</>
-			),
-		},
-		{
-			href: "/nuytsia/authors",
-			page: "nuytsia-authors",
-			label: <>For Authors</>,
-		},
-		{
-			href: "/nuytsia/resources",
-			page: "nuytsia-resources",
-			label: <>Other Resources</>,
-		},
-		{
-			href: "/nuytsia/contact",
-			page: "nuytsia-contact",
-			label: (
-				<>
-					Contact <em>Nuytsia</em>
-				</>
-			),
-		},
-	];
+const NAV_ITEMS: {
+	href: string;
+	page: NuytsiaSidebarPage;
+	label: ReactNode;
+}[] = [
+	{
+		href: "/nuytsia",
+		page: "nuytsia-index",
+		label: (
+			<>
+				<em>Nuytsia</em> Home
+			</>
+		),
+	},
+	{
+		href: "/nuytsia/current",
+		page: "nuytsia-current",
+		label: <>Current Issue</>,
+	},
+	{
+		href: "/nuytsia/issues",
+		page: "nuytsia-issues",
+		label: <>All Issues</>,
+	},
+	{
+		href: "/nuytsia/search",
+		page: "nuytsia-search",
+		label: (
+			<>
+				<strong>Search</strong> <em>Nuytsia</em>
+			</>
+		),
+	},
+	{
+		href: "/nuytsia/authors",
+		page: "nuytsia-authors",
+		label: <>For Authors</>,
+	},
+	{
+		href: "/nuytsia/resources",
+		page: "nuytsia-resources",
+		label: <>Other Resources</>,
+	},
+	{
+		href: "/nuytsia/contact",
+		page: "nuytsia-contact",
+		label: (
+			<>
+				Contact <em>Nuytsia</em>
+			</>
+		),
+	},
+];
 
 /** Navigation and cover-image sidebar shared by every Nuytsia page. */
 export const NuytsiaSidebar = ({

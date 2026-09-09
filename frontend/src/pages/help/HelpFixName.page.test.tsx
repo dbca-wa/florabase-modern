@@ -20,10 +20,7 @@ const renderPage = () => {
 		<QueryClientProvider client={queryClient}>
 			<MemoryRouter initialEntries={["/help/fix-name/12345"]}>
 				<Routes>
-					<Route
-						path="/help/fix-name/:id"
-						element={<HelpFixNamePage />}
-					/>
+					<Route path="/help/fix-name/:id" element={<HelpFixNamePage />} />
 					<Route path="/help" element={<div>Help home</div>} />
 				</Routes>
 			</MemoryRouter>
@@ -37,15 +34,10 @@ describe("HelpFixNamePage", () => {
 		renderPage();
 
 		await user.type(screen.getByLabelText(/Your Name/), "Jane Botanist");
-		await user.type(
-			screen.getByLabelText(/Email Address/),
-			"jane@example.com"
-		);
+		await user.type(screen.getByLabelText(/Email Address/), "jane@example.com");
 
 		// Radix Select is opened and chosen via keyboard for jsdom stability.
-		await user.click(
-			screen.getByRole("combobox", { name: /Action Required/ })
-		);
+		await user.click(screen.getByRole("combobox", { name: /Action Required/ }));
 		await user.click(
 			await screen.findByRole("option", {
 				name: /Correct incorrect information/,

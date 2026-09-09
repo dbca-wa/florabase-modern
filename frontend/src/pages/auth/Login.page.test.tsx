@@ -36,9 +36,7 @@ describe("LoginPage", () => {
 		await userEvent.type(screen.getByLabelText(/password/i), "secret");
 		await userEvent.click(screen.getByRole("button", { name: /sign in/i }));
 
-		await waitFor(() =>
-			expect(rootStore.authStore.isAuthenticated).toBe(true)
-		);
+		await waitFor(() => expect(rootStore.authStore.isAuthenticated).toBe(true));
 		expect(rootStore.authStore.isAdmin).toBe(true);
 	});
 

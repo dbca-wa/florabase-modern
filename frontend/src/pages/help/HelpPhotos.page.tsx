@@ -76,14 +76,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -108,31 +105,28 @@ const HelpPhotosPage = () => {
 						<div className="space-y-6">
 							<div className="prose max-w-none">
 								<p className="text-lg font-light leading-relaxed">
-									Information about photographs and images
-									available in FloraBase.
+									Information about photographs and images available in
+									FloraBase.
 								</p>
 
 								<p>
-									FloraBase includes photographs of many
-									Western Australian plant species to aid in
-									identification and provide visual reference
-									material. These images show various plant
-									parts including flowers, leaves, fruits, and
-									whole plants.
+									FloraBase includes photographs of many Western Australian
+									plant species to aid in identification and provide visual
+									reference material. These images show various plant parts
+									including flowers, leaves, fruits, and whole plants.
 								</p>
 
 								<p>
-									Photographs are contributed by botanists,
-									researchers, and citizen scientists. Each
-									image is carefully reviewed and linked to
-									verified specimen records to ensure accurate
+									Photographs are contributed by botanists, researchers, and
+									citizen scientists. Each image is carefully reviewed and
+									linked to verified specimen records to ensure accurate
 									identification.
 								</p>
 
 								<p>
-									When viewing search results, look for the
-									camera icon (📷) which indicates that
-									photographs are available for that species.
+									When viewing search results, look for the camera icon (📷)
+									which indicates that photographs are available for that
+									species.
 								</p>
 							</div>
 						</div>

@@ -32,21 +32,11 @@ const Error403: React.FC = () => {
 								Why am I seeing this page?
 							</h2>
 							<ul className="text-red-800 space-y-2 text-sm">
+								<li>• You may not have permission to access this resource</li>
+								<li>• You might need to log in to view this content</li>
+								<li>• The page may be restricted to certain user types</li>
 								<li>
-									• You may not have permission to access this
-									resource
-								</li>
-								<li>
-									• You might need to log in to view this
-									content
-								</li>
-								<li>
-									• The page may be restricted to certain user
-									types
-								</li>
-								<li>
-									• The content may have been moved or is no
-									longer available
+									• The content may have been moved or is no longer available
 								</li>
 							</ul>
 						</div>
@@ -94,8 +84,8 @@ const Error403: React.FC = () => {
 						Available Content
 					</h2>
 					<p className="text-gray-700 leading-relaxed mb-6">
-						There are many pages available from our menu, above,
-						please try one of those.
+						There are many pages available from our menu, above, please try one
+						of those.
 					</p>
 
 					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -180,9 +170,9 @@ const Error403: React.FC = () => {
 							</ul>
 							<div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded">
 								<p className="text-blue-800 text-xs">
-									<strong>Need access?</strong> Contact the
-									FloraBase administrators if you believe you
-									should have access to restricted content.
+									<strong>Need access?</strong> Contact the FloraBase
+									administrators if you believe you should have access to
+									restricted content.
 								</p>
 							</div>
 						</div>
@@ -207,10 +197,9 @@ const Error403: React.FC = () => {
 					</p>
 					<div className="bg-purple-50 border border-purple-200 rounded p-4">
 						<p className="text-purple-800 text-sm">
-							<strong>When reporting:</strong> Please include the
-							URL you were trying to access, your account
-							information (if applicable), and what you were
-							trying to do. This helps us resolve access issues
+							<strong>When reporting:</strong> Please include the URL you were
+							trying to access, your account information (if applicable), and
+							what you were trying to do. This helps us resolve access issues
 							quickly.
 						</p>
 					</div>
@@ -223,8 +212,8 @@ const Error403: React.FC = () => {
 							Account Options
 						</h3>
 						<p className="text-gray-700 mb-6">
-							If you have an account or need to create one, use
-							the options below.
+							If you have an account or need to create one, use the options
+							below.
 						</p>
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
 							<Button

@@ -88,11 +88,7 @@ const AccountPage = () => {
 							<>
 								<Row
 									label="Subscription"
-									value={
-										account.subscription.is_active
-											? "Active"
-											: "Inactive"
-									}
+									value={account.subscription.is_active ? "Active" : "Inactive"}
 								/>
 								{account.subscription.expires_at && (
 									<Row

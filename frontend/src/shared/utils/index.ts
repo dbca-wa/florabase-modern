@@ -12,7 +12,4 @@ export {
 	isPotmEditor,
 	canViewFullSpecimen,
 } from "./roles.utils";
-export {
-	resolveCoordinates,
-	type DisplayCoordinates,
-} from "./specimen.utils";
+export { resolveCoordinates, type DisplayCoordinates } from "./specimen.utils";

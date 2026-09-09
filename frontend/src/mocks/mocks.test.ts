@@ -20,8 +20,8 @@ describe("mock API", () => {
 	});
 
 	it("maps a 404 to an ApiError", async () => {
-		await expect(apiClient.get(ENDPOINTS.NAMES.DETAIL(9999))).rejects.toMatchObject(
-			{ status: 404 }
-		);
+		await expect(
+			apiClient.get(ENDPOINTS.NAMES.DETAIL(9999))
+		).rejects.toMatchObject({ status: 404 });
 	});
 });

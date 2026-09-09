@@ -71,17 +71,13 @@ const SummaryTable = ({ stats }: { stats: FloraStatistics }) => (
 			<TableHeader>
 				<TableRow>
 					<TableHead className="font-semibold">Statistic</TableHead>
-					<TableHead className="text-right font-semibold">
-						Count
-					</TableHead>
+					<TableHead className="text-right font-semibold">Count</TableHead>
 				</TableRow>
 			</TableHeader>
 			<TableBody>
 				{summaryRows.map((row) => (
 					<TableRow key={row.key}>
-						<TableCell className="font-medium">
-							{row.label}
-						</TableCell>
+						<TableCell className="font-medium">{row.label}</TableCell>
 						<TableCell className="text-right">
 							{formatNumber(stats[row.key])}
 						</TableCell>
@@ -107,12 +103,8 @@ const DefinitionsList = () => (
 						key={row.key}
 						className="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-4"
 					>
-						<dt className="font-semibold sm:col-span-1">
-							{row.label}
-						</dt>
-						<dd className="text-gray-700 sm:col-span-3">
-							{row.definition}
-						</dd>
+						<dt className="font-semibold sm:col-span-1">{row.label}</dt>
+						<dd className="text-gray-700 sm:col-span-3">{row.definition}</dd>
 					</div>
 				))}
 			</dl>
@@ -128,10 +120,9 @@ const FloraStatisticsPage = () => {
 			<main id="main-content" className="space-y-8">
 				<div>
 					<p className="text-lg font-light leading-relaxed">
-						Statistics for the Western Australian flora at or below
-						the rank of species for all groups traditionally managed
-						by herbaria, including vascular plants, algae, fungi,
-						lichens, mosses and slime moulds.
+						Statistics for the Western Australian flora at or below the rank of
+						species for all groups traditionally managed by herbaria, including
+						vascular plants, algae, fungi, lichens, mosses and slime moulds.
 					</p>
 				</div>
 
@@ -166,11 +157,10 @@ const FloraStatisticsPage = () => {
 					</CardHeader>
 					<CardContent>
 						<p className="text-gray-700">
-							These statistics are updated regularly as new species
-							are discovered and taxonomic revisions are made. The
-							data reflects the current state of knowledge about
-							Western Australia's flora as maintained by the
-							Western Australian Herbarium.
+							These statistics are updated regularly as new species are
+							discovered and taxonomic revisions are made. The data reflects the
+							current state of knowledge about Western Australia's flora as
+							maintained by the Western Australian Herbarium.
 						</p>
 					</CardContent>
 				</Card>

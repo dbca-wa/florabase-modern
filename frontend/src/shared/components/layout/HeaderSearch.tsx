@@ -13,7 +13,7 @@ const ServiceNotice = () => {
 				"bg-[#F3E4D1]",
 				"text-[#4D3008]",
 				"mobile-padding md:tablet-padding lg:desktop-padding",
-				"py-8",
+				"py-8"
 			)}
 		>
 			<div className="flex gap-3 items-center">
@@ -23,23 +23,21 @@ const ServiceNotice = () => {
 				<h2 className="font-bold text-xl">Service Notice</h2>
 			</div>
 			<p className="mt-3 leading-7">
-				The Western Australian Herbarium’s collections management
-				system, WAHerb, and DBCA’s flora taxonomic names application,
-				WACensus, have been set to read-only mode since 1 October 2025.
-				Recent taxonomic changes are not currently being reflected in
-				Florabase, herbarium collections, or the census. The Herbarium
-				team, working with the Biodiversity Information Office, now have
-				the Nomos-hosted WACensus in production, and we will begin to
-				update the flora and fungi for WA within the system soon. The
-				Specify project team continues to test and streamline the new
-				collections management system, and we expect this to be online
-				in October. Please reach out to us if you have any questions or
-				concerns.
+				The Western Australian Herbarium’s collections management system,
+				WAHerb, and DBCA’s flora taxonomic names application, WACensus, have
+				been set to read-only mode since 1 October 2025. Recent taxonomic
+				changes are not currently being reflected in Florabase, herbarium
+				collections, or the census. The Herbarium team, working with the
+				Biodiversity Information Office, now have the Nomos-hosted WACensus in
+				production, and we will begin to update the flora and fungi for WA
+				within the system soon. The Specify project team continues to test and
+				streamline the new collections management system, and we expect this to
+				be online in October. Please reach out to us if you have any questions
+				or concerns.
 			</p>
 			<p className="mt-4 text-sm font-light">
-				The notice period started at 9:25 am on Friday, 12 December 2025
-				+08:00 and will end at 12:00 pm on Thursday, 1 October 2026
-				+08:00.
+				The notice period started at 9:25 am on Friday, 12 December 2025 +08:00
+				and will end at 12:00 pm on Thursday, 1 October 2026 +08:00.
 			</p>
 		</div>
 	);
@@ -73,9 +71,7 @@ const HeaderSearch = () => {
 		e.preventDefault();
 		if (searchQuery.trim()) {
 			// Navigate to advanced search with query parameter
-			navigate(
-				`/search/advanced?q=${encodeURIComponent(searchQuery.trim())}`,
-			);
+			navigate(`/search/advanced?q=${encodeURIComponent(searchQuery.trim())}`);
 			setSearchQuery("");
 			setIsExpanded(false);
 		}
@@ -121,18 +117,13 @@ const HeaderSearch = () => {
 								<span>Search FloraBase...</span>
 							</Button>
 						) : (
-							<form
-								onSubmit={handleSearch}
-								className="flex gap-2"
-							>
+							<form onSubmit={handleSearch} className="flex gap-2">
 								<Input
 									id="header-search-input"
 									type="search"
 									placeholder="Search FloraBase..."
 									value={searchQuery}
-									onChange={(e) =>
-										setSearchQuery(e.target.value)
-									}
+									onChange={(e) => setSearchQuery(e.target.value)}
 									className="flex-1 min-h-[44px] touch-manipulation"
 									autoComplete="off"
 								/>
@@ -168,11 +159,7 @@ const HeaderSearch = () => {
 								className="flex-1 h-11 bg-white"
 								autoComplete="off"
 							/>
-							<Button
-								type="submit"
-								className="size-11"
-								aria-label="Search"
-							>
+							<Button type="submit" className="size-11" aria-label="Search">
 								{/* <FaSearch /> */}
 								Go
 							</Button>

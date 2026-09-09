@@ -255,7 +255,7 @@ export const router = createBrowserRouter([
 								},
 							],
 						},
-				  ]
+					]
 				: []),
 
 			// Protected routes (require authentication)

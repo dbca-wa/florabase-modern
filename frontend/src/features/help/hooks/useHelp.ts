@@ -19,8 +19,7 @@ export const useSubmitFixName = () =>
 		mutationFn: helpService.submitFixName,
 		onSuccess: (response) => {
 			toast.success(
-				response.detail ||
-					"Thanks, your suggested correction has been sent."
+				response.detail || "Thanks, your suggested correction has been sent."
 			);
 		},
 		onError: (error) => {
@@ -38,9 +37,7 @@ export const useSubmitContact = () =>
 	useMutation({
 		mutationFn: helpService.submitContact,
 		onSuccess: (response) => {
-			toast.success(
-				response.detail || "Thanks, your message has been sent."
-			);
+			toast.success(response.detail || "Thanks, your message has been sent.");
 		},
 		onError: (error) => {
 			toast.error(

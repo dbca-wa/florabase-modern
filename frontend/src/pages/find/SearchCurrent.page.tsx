@@ -28,8 +28,7 @@ const glossaryTerms = [
 	},
 	{
 		term: "Current",
-		definition:
-			"The name is accepted for use in the Western Australian Flora.",
+		definition: "The name is accepted for use in the Western Australian Flora.",
 	},
 	{
 		term: "Excluded name",
@@ -87,8 +86,7 @@ const SearchCurrent = () => {
 			{isError && (
 				<Alert className="mb-6 border-red-300 bg-red-50">
 					<AlertDescription className="text-red-800">
-						{error.message ||
-							"Something went wrong loading this name."}
+						{error.message || "Something went wrong loading this name."}
 					</AlertDescription>
 				</Alert>
 			)}
@@ -106,10 +104,7 @@ const SearchCurrent = () => {
 					</h2>
 					<p className="text-lg font-light text-gray-700 mb-4">
 						This name is{" "}
-						<strong>
-							{name.is_current ? "current" : "not current"}
-						</strong>
-						.
+						<strong>{name.is_current ? "current" : "not current"}</strong>.
 					</p>
 				</div>
 			)}
@@ -149,12 +144,8 @@ const SearchCurrent = () => {
 												asChild
 											>
 												<Link
-													to={
-														entry.browse_backward_link
-													}
-													title={
-														entry.browse_backward_title
-													}
+													to={entry.browse_backward_link}
+													title={entry.browse_backward_title}
 												>
 													<i className="fa-solid fa-chevron-left"></i>
 												</Link>
@@ -164,17 +155,13 @@ const SearchCurrent = () => {
 										)}
 									</td>
 									<td className="p-4">
-										<p className="text-gray-800 mb-2">
-											{entry.message}
-										</p>
+										<p className="text-gray-800 mb-2">{entry.message}</p>
 										{entry.comment && (
 											<p className="text-sm">
 												<span className="inline-block bg-gray-600 text-white px-2 py-1 rounded text-xs font-medium mr-2">
 													Reason
 												</span>
-												<em className="text-gray-700">
-													{entry.comment}
-												</em>
+												<em className="text-gray-700">{entry.comment}</em>
 											</p>
 										)}
 									</td>
@@ -187,12 +174,8 @@ const SearchCurrent = () => {
 												asChild
 											>
 												<Link
-													to={
-														entry.browse_forward_link
-													}
-													title={
-														entry.browse_forward_title
-													}
+													to={entry.browse_forward_link}
+													title={entry.browse_forward_title}
 												>
 													<i className="fa-solid fa-chevron-right"></i>
 												</Link>
@@ -218,9 +201,7 @@ const SearchCurrent = () => {
 							key={item.term}
 							className="border-b border-gray-200 pb-4 last:border-b-0"
 						>
-							<dt className="font-medium text-gray-900 mb-2">
-								{item.term}
-							</dt>
+							<dt className="font-medium text-gray-900 mb-2">{item.term}</dt>
 							<dd className="text-gray-700 leading-relaxed">
 								{item.definition}
 							</dd>
@@ -228,8 +209,7 @@ const SearchCurrent = () => {
 					))}
 				</dl>
 				<p className="mt-6 text-gray-600">
-					See also: A longer explanation of these and other terms in
-					our{" "}
+					See also: A longer explanation of these and other terms in our{" "}
 					<Link
 						to="/help/names"
 						className="text-blue-600 hover:text-blue-800 underline"
@@ -242,10 +222,10 @@ const SearchCurrent = () => {
 
 			<div className="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
 				<p className="text-sm text-yellow-800">
-					<strong>Note:</strong> Conservation codes and threatened
-					status information is current as of the last database
-					update. For the most current information, please refer to
-					the official conservation listings.
+					<strong>Note:</strong> Conservation codes and threatened status
+					information is current as of the last database update. For the most
+					current information, please refer to the official conservation
+					listings.
 				</p>
 			</div>
 		</main>

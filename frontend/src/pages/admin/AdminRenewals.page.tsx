@@ -51,8 +51,7 @@ const AdminRenewalsPage = () => {
 									<CardContent>
 										{user.subscription?.expires_at && (
 											<p className="text-gray-700 mb-4">
-												Account expires on{" "}
-												{user.subscription.expires_at}.
+												Account expires on {user.subscription.expires_at}.
 											</p>
 										)}
 										<Button

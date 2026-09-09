@@ -14,9 +14,9 @@ const AdminDashboardPage = () => {
 				<main className="lg:col-span-3 space-y-8">
 					<div>
 						<p className="text-lg font-light leading-relaxed">
-							Florabase is a dynamic and interactive resource from the
-							Western Australian Herbarium that provides information about
-							the State's extraordinary botanical diversity.
+							Florabase is a dynamic and interactive resource from the Western
+							Australian Herbarium that provides information about the State's
+							extraordinary botanical diversity.
 						</p>
 					</div>
 
@@ -42,17 +42,11 @@ const AdminDashboardPage = () => {
 							{posts.map((post) => (
 								<Card key={post.id} className="h-full">
 									<CardContent className="p-4">
-										<CardTitle className="text-lg mb-1">
-											{post.title}
-										</CardTitle>
+										<CardTitle className="text-lg mb-1">{post.title}</CardTitle>
 										{post.subtitle && (
-											<p className="text-gray-600 mb-2">
-												{post.subtitle}
-											</p>
+											<p className="text-gray-600 mb-2">{post.subtitle}</p>
 										)}
-										<p className="text-sm text-gray-700 mb-3">
-											{post.excerpt}
-										</p>
+										<p className="text-sm text-gray-700 mb-3">{post.excerpt}</p>
 										<Link
 											to={`/in-focus/${post.id}`}
 											className="text-blue-600 underline"

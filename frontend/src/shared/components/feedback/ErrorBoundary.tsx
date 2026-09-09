@@ -54,9 +54,7 @@ export class ErrorBoundary extends React.Component<
 		return {
 			hasError: true,
 			error,
-			errorId: `error_${Date.now()}_${Math.random()
-				.toString(36)
-				.substr(2, 9)}`,
+			errorId: `error_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
 		};
 	}
 
@@ -157,8 +155,7 @@ export class ErrorBoundary extends React.Component<
 
 	render() {
 		if (this.state.hasError) {
-			const { fallback: FallbackComponent, showDetails = false } =
-				this.props;
+			const { fallback: FallbackComponent, showDetails = false } = this.props;
 
 			// Use custom fallback if provided
 			if (FallbackComponent) {
@@ -190,13 +187,7 @@ export class ErrorBoundary extends React.Component<
 
 						<CardContent className="space-y-4">
 							{/* Error severity indicator */}
-							<Alert
-								variant={
-									severity === "high"
-										? "destructive"
-										: "default"
-								}
-							>
+							<Alert variant={severity === "high" ? "destructive" : "default"}>
 								<AlertTriangle className="h-4 w-4" />
 								<AlertDescription>
 									{severity === "high" &&
@@ -213,8 +204,7 @@ export class ErrorBoundary extends React.Component<
 								<details className="text-xs text-muted-foreground">
 									<summary className="cursor-pointer font-medium hover:text-foreground">
 										Error details{" "}
-										{this.state.errorId &&
-											`(ID: ${this.state.errorId})`}
+										{this.state.errorId && `(ID: ${this.state.errorId})`}
 									</summary>
 									<div className="mt-2 space-y-2">
 										<div>
@@ -233,17 +223,11 @@ export class ErrorBoundary extends React.Component<
 											</div>
 										)}
 
-										{this.state.errorInfo
-											?.componentStack && (
+										{this.state.errorInfo?.componentStack && (
 											<div>
-												<strong>
-													Component stack:
-												</strong>
+												<strong>Component stack:</strong>
 												<pre className="mt-1 whitespace-pre-wrap break-all bg-muted p-2 rounded text-xs max-h-32 overflow-y-auto">
-													{
-														this.state.errorInfo
-															.componentStack
-													}
+													{this.state.errorInfo.componentStack}
 												</pre>
 											</div>
 										)}
@@ -286,8 +270,7 @@ export class ErrorBoundary extends React.Component<
 							{/* Support info */}
 							<div className="text-center text-xs text-muted-foreground pt-2 border-t">
 								<p>
-									If this problem persists, please contact
-									support
+									If this problem persists, please contact support
 									{this.state.errorId && (
 										<span className="block mt-1 font-mono">
 											Error ID: {this.state.errorId}

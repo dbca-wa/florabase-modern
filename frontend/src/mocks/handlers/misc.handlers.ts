@@ -11,7 +11,11 @@ export const miscHandlers = [
 	// Keys
 	http.get(url(ENDPOINTS.KEYS.LIST), () =>
 		HttpResponse.json([
-			{ id: 1, title: "Key to the genera of Western Australia", taxon: "wa-genera" },
+			{
+				id: 1,
+				title: "Key to the genera of Western Australia",
+				taxon: "wa-genera",
+			},
 			{ id: 2, title: "Key to Acacia", taxon: "Acacia" },
 		])
 	),
@@ -75,6 +79,12 @@ export const miscHandlers = [
 		HttpResponse.json(paginate([mockUsers[0]], 1, 20))
 	),
 	http.get(url(ENDPOINTS.ADMIN.RENEWALS), () =>
-		HttpResponse.json(paginate(mockUsers.filter((u) => u.subscription), 1, 20))
+		HttpResponse.json(
+			paginate(
+				mockUsers.filter((u) => u.subscription),
+				1,
+				20
+			)
+		)
 	),
 ];

@@ -94,9 +94,7 @@ const AdminUsersPage = () => {
 														size="sm"
 														className="min-h-[44px]"
 													>
-														<Link to={`/admin/users/${user.id}`}>
-															View
-														</Link>
+														<Link to={`/admin/users/${user.id}`}>View</Link>
 													</Button>
 												</td>
 											</tr>

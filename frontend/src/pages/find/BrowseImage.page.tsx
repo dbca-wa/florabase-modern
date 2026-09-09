@@ -20,8 +20,7 @@ const BrowseImage = () => {
 				{isError && (
 					<Alert className="border-red-300 bg-red-50">
 						<AlertDescription className="text-red-800">
-							{error.message ||
-								"Something went wrong loading this name."}
+							{error.message || "Something went wrong loading this name."}
 						</AlertDescription>
 					</Alert>
 				)}
@@ -55,8 +54,8 @@ const BrowseImage = () => {
 									</h2>
 								</div>
 								<p className="text-lg text-gray-600 mb-8">
-									A photograph of <ScientificName name={name} />{" "}
-									is currently unavailable.
+									A photograph of <ScientificName name={name} /> is currently
+									unavailable.
 								</p>
 							</div>
 						)}

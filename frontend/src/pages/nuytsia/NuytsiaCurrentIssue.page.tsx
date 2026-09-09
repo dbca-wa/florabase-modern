@@ -1,7 +1,4 @@
-import {
-	useNuytsiaCurrentIssue,
-	useNuytsiaIssue,
-} from "@/features/nuytsia";
+import { useNuytsiaCurrentIssue, useNuytsiaIssue } from "@/features/nuytsia";
 import { NuytsiaSidebar } from "./components/NuytsiaSidebar";
 import { ArticleSummary } from "./components/ArticleSummary";
 import { formatPublishedDate } from "./nuytsia.format";
@@ -42,9 +39,7 @@ const NuytsiaCurrentIssuePage = () => {
 
 					{isLoading && <p>Loading the current issue…</p>}
 
-					{isError && (
-						<p>The current issue could not be loaded right now.</p>
-					)}
+					{isError && <p>The current issue could not be loaded right now.</p>}
 
 					{!isLoading && !isError && !currentIssue && (
 						<p>There were no records found for your search.</p>
@@ -55,23 +50,15 @@ const NuytsiaCurrentIssuePage = () => {
 							{currentIssue.published_date && (
 								<p className="mb-4">
 									Published on{" "}
-									{formatPublishedDate(
-										currentIssue.published_date
-									)}
-									.
+									{formatPublishedDate(currentIssue.published_date)}.
 								</p>
 							)}
 							{articles.length > 0 ? (
 								articles.map((article) => (
-									<ArticleSummary
-										key={article.id}
-										article={article}
-									/>
+									<ArticleSummary key={article.id} article={article} />
 								))
 							) : (
-								<p>
-									There were no records found for your search.
-								</p>
+								<p>There were no records found for your search.</p>
 							)}
 						</div>
 					)}

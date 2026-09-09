@@ -8,9 +8,7 @@ const FloraInFocusPage = () => {
 	return (
 		<div className="container mx-auto px-4 py-6">
 			<main id="main-content">
-				{isLoading && (
-					<p className="text-muted-foreground">Loading posts…</p>
-				)}
+				{isLoading && <p className="text-muted-foreground">Loading posts…</p>}
 
 				{isError && (
 					<p className="text-muted-foreground">

@@ -1,10 +1,7 @@
 import { useParams, useNavigate } from "react-router";
 import { useInFocusPost } from "@/features/flora";
 import { Button } from "@/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-} from "@/shared/components/ui/card";
+import { Card, CardContent } from "@/shared/components/ui/card";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 
 const formatDisplayDate = (isoDate: string): string => {
@@ -69,9 +66,7 @@ const BlogPostPage = () => {
 						<article className="prose prose-lg max-w-none">
 							<h1>{post.title}</h1>
 							{post.subtitle && (
-								<h2 className="text-gray-600">
-									{post.subtitle}
-								</h2>
+								<h2 className="text-gray-600">{post.subtitle}</h2>
 							)}
 							{post.feature_image && (
 								<img
@@ -80,11 +75,7 @@ const BlogPostPage = () => {
 									className="w-full rounded"
 								/>
 							)}
-							{post.body ? (
-								<p>{post.body}</p>
-							) : (
-								<p>{post.excerpt}</p>
-							)}
+							{post.body ? <p>{post.body}</p> : <p>{post.excerpt}</p>}
 						</article>
 					</CardContent>
 				</Card>

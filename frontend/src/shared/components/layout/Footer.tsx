@@ -10,10 +10,7 @@ const Links = observer(() => {
 	return (
 		<ul className="flex flex-row gap-5 text-md">
 			<li>
-				<a
-					onClick={() => navigate("/help")}
-					className={"footer-link text-sm"}
-				>
+				<a onClick={() => navigate("/help")} className={"footer-link text-sm"}>
 					About
 				</a>
 			</li>
@@ -57,20 +54,16 @@ const OtherInfo = () => {
 					onClick={() =>
 						window.open(
 							"https://www.dbca.wa.gov.au/science/research-tools-and-repositories/western-australian-herbarium",
-							"_blank",
+							"_blank"
 						)
 					}
 				>
 					Western Australian Herbarium
 				</a>
-				, Biodiversity and Conservation Science, Department of
-				Biodiversity, Conservation and Attractions. Publication or other
-				use of content on this site is unauthorised unless that use
-				conforms with the{" "}
-				<a
-					className="footer-link"
-					onClick={() => navigate("/help/copyright")}
-				>
+				, Biodiversity and Conservation Science, Department of Biodiversity,
+				Conservation and Attractions. Publication or other use of content on
+				this site is unauthorised unless that use conforms with the{" "}
+				<a className="footer-link" onClick={() => navigate("/help/copyright")}>
 					copyright statement
 				</a>
 				.
@@ -85,9 +78,8 @@ const Citing = observer(() => {
 		<div className="w-full text-balance">
 			<h5 className="text-sm font-bold mb-3 md:mt-0">Cite FloraBase</h5>
 			<p className="text-sm">
-				Western Australian Herbarium (1998–). FloraBase—the Western
-				Australian Flora. Department of Biodiversity, Conservation and
-				Attractions.{" "}
+				Western Australian Herbarium (1998–). FloraBase—the Western Australian
+				Flora. Department of Biodiversity, Conservation and Attractions.{" "}
 				<Button onClick={() => navigate("/")} variant={"footerButton"}>
 					https://florabase.dbca.wa.gov.au/
 				</Button>
@@ -110,14 +102,14 @@ const Logos = observer(() => {
 	return (
 		<div
 			className={cn(
-				"flex gap-4 mt-6 text-center w-full items-center",
+				"flex gap-4 mt-6 text-center w-full items-center"
 				// "bg-orange-400"
 			)}
 		>
 			<img
 				src="/images/logo-dbca-white.png"
 				className={cn(
-					"max-h-30 w-fit",
+					"max-h-30 w-fit"
 					// "bg-red-500"
 				)}
 				title="FloraBase is a Department of Biodiversity, Conservation and Attractions site"
@@ -127,7 +119,7 @@ const Logos = observer(() => {
 				src="/images/logo-bcs-white.png"
 				className={cn(
 					// "bg-red-500 ",
-					isMobile ? "max-h-30 w-fit" : "max-h-30 w-fit",
+					isMobile ? "max-h-30 w-fit" : "max-h-30 w-fit"
 				)}
 				title="FloraBase is a Department of Biodiversity, Conservation and Attractions Biodiversity and Conservation Science site"
 				alt="DBCA Biodiversity and Conservation Science logo"
@@ -141,11 +133,10 @@ const Footer = observer(() => {
 		<footer
 			className={cn(
 				"text-white py-6 fb-brand",
-				"mobile-padding md:tablet-padding lg:desktop-padding",
+				"mobile-padding md:tablet-padding lg:desktop-padding"
 			)}
 			style={{
-				borderTop:
-					"2px solid color-mix(in srgb, var(--fb-brand) 85%, black)",
+				borderTop: "2px solid color-mix(in srgb, var(--fb-brand) 85%, black)",
 			}}
 		>
 			<div className="mx-auto px-4">

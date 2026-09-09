@@ -59,10 +59,7 @@ export class RootStore implements RootStoreType {
 
 			this.isInitialised = true;
 		} catch (error: unknown) {
-			console.error(
-				"[RootStore] Failed to initialise critical stores",
-				error
-			);
+			console.error("[RootStore] Failed to initialise critical stores", error);
 			throw error;
 		}
 	}
@@ -84,10 +81,7 @@ export class RootStore implements RootStoreType {
 		try {
 			await this.authStore.logout();
 		} catch (error) {
-			console.error(
-				"[RootStore] Error during unauthorised handling",
-				error
-			);
+			console.error("[RootStore] Error during unauthorised handling", error);
 		}
 	}
 
@@ -167,25 +161,16 @@ export class RootStore implements RootStoreType {
 			}
 
 			if (typeof window !== "undefined") {
-				window.removeEventListener(
-					"beforeunload",
-					this.handleBeforeUnload
-				);
+				window.removeEventListener("beforeunload", this.handleBeforeUnload);
 			}
 
 			// Graceful shutdown of stores
-			await Promise.all([
-				this.authStore.dispose?.(),
-				this.uiStore.dispose?.(),
-			]);
+			await Promise.all([this.authStore.dispose?.(), this.uiStore.dispose?.()]);
 
 			this.isInitialised = false;
 			this.initialisationPromise = null;
 		} catch (error) {
-			console.error(
-				"[RootStore] Error during application shutdown",
-				error
-			);
+			console.error("[RootStore] Error during application shutdown", error);
 		}
 	}
 }
@@ -194,7 +179,6 @@ export const rootStore = new RootStore();
 
 // In development, expose helpers on window for easy manual testing.
 if (import.meta.env.DEV) {
-	(
-		window as unknown as { florabaseDevHelpers?: unknown }
-	).florabaseDevHelpers = rootStore.getDevHelpers();
+	(window as unknown as { florabaseDevHelpers?: unknown }).florabaseDevHelpers =
+		rootStore.getDevHelpers();
 }

@@ -20,10 +20,8 @@
 	--fb-secondary-lightest: #e0e0e0;
 
 	/* Font families from compiled CSS */
-	--fb-font-sans:
-		"Open Sans", arial, helvetica, "Liberation Sans", sans-serif;
-	--fb-font-headings:
-		"Cabin", arial, helvetica, "Liberation Sans", sans-serif;
+	--fb-font-sans: "Open Sans", arial, helvetica, "Liberation Sans", sans-serif;
+	--fb-font-headings: "Cabin", arial, helvetica, "Liberation Sans", sans-serif;
 	--fb-font-mono:
 		"Source Code Pro", SFMono-Regular, Menlo, Monaco, Consolas,
 		"Liberation Mono", "Courier New", monospace;

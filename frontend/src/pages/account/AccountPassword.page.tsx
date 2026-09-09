@@ -58,8 +58,8 @@ const AccountPasswordPage = () => {
 						</CardHeader>
 						<CardContent className="space-y-4">
 							<p className="text-muted-foreground">
-								Update your account password. Choose a strong
-								password that you haven't used before.
+								Update your account password. Choose a strong password that you
+								haven't used before.
 							</p>
 
 							<div>

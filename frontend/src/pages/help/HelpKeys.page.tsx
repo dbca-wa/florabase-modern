@@ -76,14 +76,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -111,22 +108,18 @@ const HelpKeysPage = () => {
 							{/* Introduction */}
 							<div className="prose max-w-none">
 								<p>
-									To run some of the Interactive Keys provided
-									in FloraBase, you will need to install some
-									extra software. Interactive Keys give you
-									access to an expert at your finger tips. The
-									tools they have written help you to identify
-									plants, fungi and algae in FloraBase. The{" "}
-									<strong>tutorials</strong>
-									may also be handy to help explain how the
-									software works.
+									To run some of the Interactive Keys provided in FloraBase, you
+									will need to install some extra software. Interactive Keys
+									give you access to an expert at your finger tips. The tools
+									they have written help you to identify plants, fungi and algae
+									in FloraBase. The <strong>tutorials</strong>
+									may also be handy to help explain how the software works.
 								</p>
 
 								<p>
-									After installing the software, visit a page
-									that allows you to download a key and click
-									the link. The software should be started
-									automatically by your browser.
+									After installing the software, visit a page that allows you to
+									download a key and click the link. The software should be
+									started automatically by your browser.
 								</p>
 							</div>
 
@@ -138,8 +131,7 @@ const HelpKeysPage = () => {
 										className="w-full min-h-[60px] text-lg touch-manipulation"
 									>
 										<strong>
-											I've installed the DELTA software,
-											take me to the keys!
+											I've installed the DELTA software, take me to the keys!
 										</strong>
 									</Button>
 								</CardContent>
@@ -148,9 +140,7 @@ const HelpKeysPage = () => {
 							{/* Lucid Section */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										Lucid
-									</CardTitle>
+									<CardTitle className="text-xl">Lucid</CardTitle>
 								</CardHeader>
 								<CardContent className="prose max-w-none">
 									<p>
@@ -163,12 +153,10 @@ const HelpKeysPage = () => {
 										>
 											Identic's Lucid software
 										</a>
-										. As of February 2017, the keys we
-										provide do not require you to install
-										any additional software as they run in
-										your web browser. The only requirement
-										is that you have enabled Javascript in
-										your web browser.
+										. As of February 2017, the keys we provide do not require
+										you to install any additional software as they run in your
+										web browser. The only requirement is that you have enabled
+										Javascript in your web browser.
 									</p>
 								</CardContent>
 							</Card>
@@ -176,49 +164,39 @@ const HelpKeysPage = () => {
 							{/* DELTA System Section */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										DELTA System
-									</CardTitle>
+									<CardTitle className="text-xl">DELTA System</CardTitle>
 								</CardHeader>
 								<CardContent className="prose max-w-none space-y-6">
 									<p>
-										Some of our keys are written using the
-										DELTA System. These keys require that
-										you install the Intkey software, which
-										is available from several places:
+										Some of our keys are written using the DELTA System. These
+										keys require that you install the Intkey software, which is
+										available from several places:
 									</p>
 
 									{/* Open DELTA */}
 									<Card className="border-2">
 										<CardHeader>
 											<CardTitle className="text-lg">
-												Windows, Macintosh, Linux (Open
-												DELTA)
+												Windows, Macintosh, Linux (Open DELTA)
 											</CardTitle>
 										</CardHeader>
 										<CardContent className="space-y-4">
 											<p>
-												Download the version appropriate
-												for your operating system. For
-												Windows users, be sure to choose
-												the installer{" "}
-												<strong>without JRE</strong>.
+												Download the version appropriate for your operating
+												system. For Windows users, be sure to choose the
+												installer <strong>without JRE</strong>.
 											</p>
 											<p>
 												<em>
-													Unless there are reasons to
-													do so, you should choose
-													this software over the older
-													CSIRO DELTA project.
+													Unless there are reasons to do so, you should choose
+													this software over the older CSIRO DELTA project.
 												</em>
 											</p>
 											<p>
-												This software is the Atlas of
-												Living Australia-funded Open
-												DELTA, a rewrite of CSIRO DELTA
-												(see below) enabling it to be
-												used on any operating system
-												that runs Java.
+												This software is the Atlas of Living Australia-funded
+												Open DELTA, a rewrite of CSIRO DELTA (see below)
+												enabling it to be used on any operating system that runs
+												Java.
 											</p>
 											<div
 												className={cn(
@@ -246,8 +224,7 @@ const HelpKeysPage = () => {
 													}
 													className="min-h-[44px] touch-manipulation flex-1"
 												>
-													2. Download the Open DELTA
-													software
+													2. Download the Open DELTA software
 												</Button>
 											</div>
 										</CardContent>
@@ -262,13 +239,10 @@ const HelpKeysPage = () => {
 										</CardHeader>
 										<CardContent className="space-y-4">
 											<p>
-												This software requires Windows
-												(from 95 through to XP) although
-												there are ways to install it on
-												later versions. Instructions on
-												installing this software on
-												later and earlier versions of
-												Windows are available from the
+												This software requires Windows (from 95 through to XP)
+												although there are ways to install it on later versions.
+												Instructions on installing this software on later and
+												earlier versions of Windows are available from the
 												install page.
 											</p>
 											<Button
@@ -280,8 +254,7 @@ const HelpKeysPage = () => {
 												}
 												className="min-h-[44px] touch-manipulation"
 											>
-												Download the CSIRO DELTA
-												software
+												Download the CSIRO DELTA software
 											</Button>
 										</CardContent>
 									</Card>
@@ -291,9 +264,7 @@ const HelpKeysPage = () => {
 							{/* Tutorials Section */}
 							<Card>
 								<CardHeader>
-									<CardTitle className="text-xl">
-										Tutorials
-									</CardTitle>
+									<CardTitle className="text-xl">Tutorials</CardTitle>
 								</CardHeader>
 								<CardContent>
 									<ul className="space-y-3">
@@ -314,9 +285,8 @@ const HelpKeysPage = () => {
 												rel="noopener noreferrer"
 												className="text-blue-600 hover:text-blue-800 underline"
 											>
-												Western Australian Genera and
-												Families of Flowering Plants
-												(WAGenera) Key User Guide
+												Western Australian Genera and Families of Flowering
+												Plants (WAGenera) Key User Guide
 											</a>
 										</li>
 									</ul>

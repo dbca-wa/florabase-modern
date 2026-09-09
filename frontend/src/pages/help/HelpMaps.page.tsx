@@ -71,14 +71,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -103,23 +100,21 @@ const HelpMapsPage = () => {
 						<div className="space-y-6">
 							<div className="prose max-w-none">
 								<p className="text-lg font-light leading-relaxed">
-									Information about the distribution maps and
-									mapping features available in FloraBase.
+									Information about the distribution maps and mapping features
+									available in FloraBase.
 								</p>
 
 								<p>
-									FloraBase provides distribution maps showing
-									where plant species have been recorded
-									across Western Australia. These maps are
-									based on herbarium specimen records and
-									field observations.
+									FloraBase provides distribution maps showing where plant
+									species have been recorded across Western Australia. These
+									maps are based on herbarium specimen records and field
+									observations.
 								</p>
 
 								<p>
-									Maps display occurrence data at various
-									scales and can help users understand the
-									geographic distribution patterns of Western
-									Australian flora.
+									Maps display occurrence data at various scales and can help
+									users understand the geographic distribution patterns of
+									Western Australian flora.
 								</p>
 							</div>
 						</div>

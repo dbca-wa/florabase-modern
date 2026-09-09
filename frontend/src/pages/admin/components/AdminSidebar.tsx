@@ -2,11 +2,7 @@ import { Link } from "react-router";
 import { Card, CardContent } from "@/shared/components/ui/card";
 
 type AdminPage =
-	| "dashboard"
-	| "users"
-	| "pending-registration"
-	| "renewals"
-	| "search-users";
+	"dashboard" | "users" | "pending-registration" | "renewals" | "search-users";
 
 const items: { key: AdminPage; to: string; label: string }[] = [
 	{ key: "dashboard", to: "/admin", label: "Dashboard" },

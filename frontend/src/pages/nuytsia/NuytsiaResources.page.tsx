@@ -28,15 +28,12 @@ const NuytsiaResourcesPage = () => {
 								</CardHeader>
 								<CardContent>
 									<p className="card-text mb-4">
-										A Microsoft Word-compatible custom
-										dictionary which contains all family,
-										generic, species and infraspecies names
-										in current use for Western Australian
-										plants. The dictionary now contains
-										scientific names for those non-vascular
-										plants and fungi now covered in
-										FloraBase databases, as well as synonyms
-										of current names in use.
+										A Microsoft Word-compatible custom dictionary which contains
+										all family, generic, species and infraspecies names in
+										current use for Western Australian plants. The dictionary
+										now contains scientific names for those non-vascular plants
+										and fungi now covered in FloraBase databases, as well as
+										synonyms of current names in use.
 									</p>
 
 									<a
@@ -63,8 +60,8 @@ const NuytsiaResourcesPage = () => {
 									href="https://biodiversity.org.au/nsl/"
 									className="text-blue-600 underline"
 								>
-									National Species List (
-									<abbr className="initialism">NSL</abbr>)
+									National Species List (<abbr className="initialism">NSL</abbr>
+									)
 								</a>{" "}
 								featuring{" "}
 								<a
@@ -113,15 +110,12 @@ const NuytsiaResourcesPage = () => {
 									href="http://www.iapt-taxon.org/nomen/main.php"
 									className="text-blue-600 underline"
 								>
-									International Code of Nomenclature for
-									algae, fungi, and plants
+									International Code of Nomenclature for algae, fungi, and
+									plants
 								</a>
 							</li>
 							<li className="mb-2">
-								<a
-									href="https://ipni.org/"
-									className="text-blue-600 underline"
-								>
+								<a href="https://ipni.org/" className="text-blue-600 underline">
 									International Plant Name Index (
 									<abbr className="initialism">IPNI</abbr>)
 								</a>
@@ -169,9 +163,7 @@ const NuytsiaResourcesPage = () => {
 							<div className="col">
 								<Card className="h-100">
 									<CardHeader>
-										<CardTitle className="h5">
-											Research Tools
-										</CardTitle>
+										<CardTitle className="h5">Research Tools</CardTitle>
 									</CardHeader>
 									<CardContent>
 										<ul className="list-unstyled space-y-2">
@@ -188,8 +180,7 @@ const NuytsiaResourcesPage = () => {
 													href="https://ipni.org/"
 													className="text-blue-600 underline d-block min-h-[44px] py-1"
 												>
-													International Plant Name
-													Index
+													International Plant Name Index
 												</a>
 											</li>
 											<li>
@@ -197,8 +188,7 @@ const NuytsiaResourcesPage = () => {
 													href="https://www.biodiversitylibrary.org/"
 													className="text-blue-600 underline d-block min-h-[44px] py-1"
 												>
-													Biodiversity Heritage
-													Library
+													Biodiversity Heritage Library
 												</a>
 											</li>
 										</ul>
@@ -208,9 +198,7 @@ const NuytsiaResourcesPage = () => {
 							<div className="col">
 								<Card className="h-100">
 									<CardHeader>
-										<CardTitle className="h5">
-											Mapping & Distribution
-										</CardTitle>
+										<CardTitle className="h5">Mapping & Distribution</CardTitle>
 									</CardHeader>
 									<CardContent>
 										<ul className="list-unstyled space-y-2">
@@ -219,8 +207,7 @@ const NuytsiaResourcesPage = () => {
 													href="https://avh.ala.org.au/"
 													className="text-blue-600 underline d-block min-h-[44px] py-1"
 												>
-													Australasian Virtual
-													Herbarium
+													Australasian Virtual Herbarium
 												</a>
 											</li>
 											<li>

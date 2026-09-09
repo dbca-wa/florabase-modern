@@ -76,14 +76,11 @@ const HelpNavigation = ({ className }: { className?: string }) => {
 							className={cn(
 								"w-full justify-start min-h-[44px] touch-manipulation text-left",
 								"px-4 py-3 rounded-none border-0",
-								item.active &&
-									"bg-blue-50 text-blue-700 hover:bg-blue-100"
+								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
 							)}
 						>
 							<div className="flex flex-col items-start">
-								<span className="font-medium">
-									{item.title}
-								</span>
+								<span className="font-medium">{item.title}</span>
 								{item.subtitle && (
 									<span className="text-xs text-gray-500 mt-1">
 										{item.subtitle}
@@ -110,8 +107,8 @@ const HelpContactPage = () => {
 						<div className="space-y-6">
 							<div className="prose max-w-none">
 								<p>
-									If you have a comment to make on any part of
-									FloraBase, or a question to ask, please{" "}
+									If you have a comment to make on any part of FloraBase, or a
+									question to ask, please{" "}
 									<strong>
 										<a
 											href="mailto:florabase@dbca.wa.gov.au"
@@ -124,15 +121,12 @@ const HelpContactPage = () => {
 								</p>
 
 								<p>
-									If you have specific notes to make regarding
-									corrections or additions to names, locations
-									or specimen data you can notify us about
-									problems with this data using the{" "}
+									If you have specific notes to make regarding corrections or
+									additions to names, locations or specimen data you can notify
+									us about problems with this data using the{" "}
 									<Button
 										variant="link"
-										onClick={() =>
-											navigate("/help/searchicons")
-										}
+										onClick={() => navigate("/help/searchicons")}
 										className="p-0 h-auto text-blue-600 underline touch-manipulation"
 									>
 										corrections button
@@ -141,11 +135,9 @@ const HelpContactPage = () => {
 								</p>
 
 								<p>
-									Note that we cannot respond to all email.
-									FloraBase has been designed to enable you to
-									answer an enormous number of questions
-									yourself, and we hope that it fulfils this
-									purpose.
+									Note that we cannot respond to all email. FloraBase has been
+									designed to enable you to answer an enormous number of
+									questions yourself, and we hope that it fulfils this purpose.
 								</p>
 							</div>
 						</div>

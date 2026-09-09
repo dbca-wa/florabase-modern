@@ -31,10 +31,7 @@ interface AuthStoreState {
  * only the resolved user; it does not persist credentials itself.
  */
 export class AuthStore extends BaseStore<AuthStoreState> {
-	private navigate?: (
-		path: string,
-		options?: Record<string, unknown>
-	) => void;
+	private navigate?: (path: string, options?: Record<string, unknown>) => void;
 	private initialisationPromise: Promise<void> | null = null;
 
 	constructor() {

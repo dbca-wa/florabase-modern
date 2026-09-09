@@ -11,13 +11,12 @@ const Preamble = () => {
 			}}
 		>
 			<p className="text-balance text-xl font-light">
-				Florabase is a dynamic and interactive resource brought to you
-				by the{" "}
+				Florabase is a dynamic and interactive resource brought to you by the{" "}
 				<Button
 					onClick={() =>
 						window.open(
 							"https://www.dbca.wa.gov.au/science/research-tools-and-repositories/western-australian-herbarium",
-							"_blank",
+							"_blank"
 						)
 					}
 					variant={"inTextLink"}
@@ -25,14 +24,13 @@ const Preamble = () => {
 				>
 					Western Australian Herbarium
 				</Button>{" "}
-				that provides information about our State's extraordinary
-				botanical diversity.
+				that provides information about our State's extraordinary botanical
+				diversity.
 			</p>
 			<p className="mt-4 text-[16px] font-normal">
-				The Western Australian Herbarium acknowledges the Traditional
-				Owners of the land and waters from where our collections have
-				come, and pays respect to their Elders past, present and
-				emerging.
+				The Western Australian Herbarium acknowledges the Traditional Owners of
+				the land and waters from where our collections have come, and pays
+				respect to their Elders past, present and emerging.
 			</p>
 		</div>
 	);
@@ -48,10 +46,7 @@ const DashButtons = () => {
 			>
 				Search
 			</Button>
-			<Button
-				onClick={() => navigate("/browse/family")}
-				variant={"dashButton"}
-			>
+			<Button onClick={() => navigate("/browse/family")} variant={"dashButton"}>
 				Browse
 			</Button>
 			<Button onClick={() => navigate("/keys")} variant={"dashButton"}>

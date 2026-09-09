@@ -9,7 +9,11 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/shared/components/ui/card";
-import { addEmailSchema, useAddEmail, type AddEmailValues } from "@/features/account";
+import {
+	addEmailSchema,
+	useAddEmail,
+	type AddEmailValues,
+} from "@/features/account";
 
 const AccountEmailPage = () => {
 	const navigate = useNavigate();
@@ -50,9 +54,8 @@ const AccountEmailPage = () => {
 						</CardHeader>
 						<CardContent className="space-y-4">
 							<p className="text-muted-foreground">
-								Add a new email address to your account. You will
-								need to confirm the new address before it can be
-								used.
+								Add a new email address to your account. You will need to
+								confirm the new address before it can be used.
 							</p>
 
 							<div>
@@ -70,7 +73,11 @@ const AccountEmailPage = () => {
 									{...register("password")}
 								/>
 								{errors.password && (
-									<p id="password-error" role="alert" className="text-red-600 text-sm mt-1">
+									<p
+										id="password-error"
+										role="alert"
+										className="text-red-600 text-sm mt-1"
+									>
 										{errors.password.message}
 									</p>
 								)}
@@ -89,7 +96,11 @@ const AccountEmailPage = () => {
 									{...register("email")}
 								/>
 								{errors.email && (
-									<p id="email-error" role="alert" className="text-red-600 text-sm mt-1">
+									<p
+										id="email-error"
+										role="alert"
+										className="text-red-600 text-sm mt-1"
+									>
 										{errors.email.message}
 									</p>
 								)}
@@ -108,9 +119,7 @@ const AccountEmailPage = () => {
 									autoComplete="email"
 									aria-invalid={!!errors.emailConfirmation}
 									aria-describedby={
-										errors.emailConfirmation
-											? "email-confirm-error"
-											: undefined
+										errors.emailConfirmation ? "email-confirm-error" : undefined
 									}
 									{...register("emailConfirmation")}
 								/>

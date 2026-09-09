@@ -164,8 +164,7 @@ const SearchNameResult = () => {
 						<p className="text-gray-600 text-sm sm:text-base mb-3">
 							{data.count > 0 ? (
 								<>
-									Displaying records {firstRow}–{lastRow} of{" "}
-									{data.count}
+									Displaying records {firstRow}–{lastRow} of {data.count}
 								</>
 							) : (
 								<>No matching records found.</>
@@ -187,17 +186,12 @@ const SearchNameResult = () => {
 								<table className="w-full border-collapse bg-white border border-gray-200 rounded-lg overflow-hidden">
 									<tbody>
 										{data.results.map((name) => (
-											<tr
-												key={name.id}
-												className="border-b border-gray-200"
-											>
+											<tr key={name.id} className="border-b border-gray-200">
 												<td className="p-3">
 													<NameEntry name={name} />
 													{name.vernacular_name && (
 														<div className="text-green-700 font-medium text-sm mb-1">
-															{
-																name.vernacular_name
-															}
+															{name.vernacular_name}
 														</div>
 													)}
 													{name.family && (
@@ -207,9 +201,7 @@ const SearchNameResult = () => {
 													)}
 												</td>
 												<td className="p-3">
-													<ActionButtons
-														name={name}
-													/>
+													<ActionButtons name={name} />
 												</td>
 											</tr>
 										))}
@@ -244,10 +236,7 @@ const SearchNameResult = () => {
 					)}
 
 					{totalPages > 1 && (
-						<nav
-							aria-label="Result navigation"
-							className="mb-4"
-						>
+						<nav aria-label="Result navigation" className="mb-4">
 							<ul className="flex flex-wrap justify-center gap-1 sm:gap-2">
 								{page > 1 && (
 									<li>
@@ -272,11 +261,7 @@ const SearchNameResult = () => {
 													? "bg-blue-600 text-white border-blue-600"
 													: "text-blue-600 bg-white border-gray-300 hover:bg-gray-50"
 											}`}
-											aria-current={
-												pageNumber === page
-													? "page"
-													: undefined
-											}
+											aria-current={pageNumber === page ? "page" : undefined}
 										>
 											{pageNumber}
 										</Link>
@@ -321,10 +306,10 @@ const SearchNameResult = () => {
 
 			<div className="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
 				<p className="text-sm text-yellow-800">
-					<strong>Note:</strong> Conservation codes and threatened
-					status information is current as of the last database
-					update. For the most current information, please refer to
-					the official conservation listings.
+					<strong>Note:</strong> Conservation codes and threatened status
+					information is current as of the last database update. For the most
+					current information, please refer to the official conservation
+					listings.
 				</p>
 			</div>
 		</main>

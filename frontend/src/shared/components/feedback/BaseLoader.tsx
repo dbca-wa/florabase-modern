@@ -54,9 +54,7 @@ export const BaseLoader = ({
 				<p className="text-emerald-700 font-medium">
 					{isComplete ? "Ready" : "Loading"}
 				</p>
-				{message && (
-					<p className="text-xs text-gray-500 mt-1">{message}</p>
-				)}
+				{message && <p className="text-xs text-gray-500 mt-1">{message}</p>}
 				<p className="text-xs text-gray-400 mt-1">{rounded}%</p>
 			</div>
 

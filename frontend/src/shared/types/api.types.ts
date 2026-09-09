@@ -234,9 +234,7 @@ export const isDjangoNonFieldErrors = (
 	error: DjangoErrorResponse
 ): error is DjangoNonFieldErrors => {
 	return (
-		typeof error === "object" &&
-		error !== null &&
-		"non_field_errors" in error
+		typeof error === "object" && error !== null && "non_field_errors" in error
 	);
 };
 

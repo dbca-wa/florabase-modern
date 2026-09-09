@@ -24,11 +24,7 @@ const ThemeToggle = observer(() => {
 			className="sidebar-utility-button"
 			onClick={handleThemeToggle}
 		>
-			{isDarkMode ? (
-				<Sun className="size-5" />
-			) : (
-				<Moon className="size-5" />
-			)}
+			{isDarkMode ? <Sun className="size-5" /> : <Moon className="size-5" />}
 		</Button>
 	);
 });

@@ -35,9 +35,7 @@ const FamilyCard = ({ family }: { family: FamilyGroup }) => {
 				<Button
 					className="size-12 bg-blue-500 hover:bg-blue-600 text-white rounded flex justify-center items-center transition-colors"
 					onClick={() =>
-						navigate(
-							`/browse/family/${encodeURIComponent(family.name)}`
-						)
+						navigate(`/browse/family/${encodeURIComponent(family.name)}`)
 					}
 					aria-label={`View names in ${family.name}`}
 				>
@@ -73,10 +71,9 @@ const BrowseWAFlora = () => {
 					Browse the Western Australia Flora
 				</h1>
 				<p className="text-xl font-light text-gray-700 leading-relaxed max-w-3xl">
-					Browse the complete list of WA&apos;s families of plants,
-					fungi, algae and protists. Select a family to view its
-					component names, where the same content and functions become
-					available for each taxon.
+					Browse the complete list of WA&apos;s families of plants, fungi, algae
+					and protists. Select a family to view its component names, where the
+					same content and functions become available for each taxon.
 				</p>
 			</header>
 
@@ -89,17 +86,13 @@ const BrowseWAFlora = () => {
 			{isError && (
 				<Alert className="border-red-300 bg-red-50">
 					<AlertDescription className="text-red-800">
-						{error.message ||
-							"Something went wrong loading the family list."}
+						{error.message || "Something went wrong loading the family list."}
 					</AlertDescription>
 				</Alert>
 			)}
 
 			{data && (
-				<section
-					className="space-y-4"
-					aria-label="Family listings"
-				>
+				<section className="space-y-4" aria-label="Family listings">
 					{families.length > 0 ? (
 						families.map((family) => (
 							<FamilyCard key={family.name} family={family} />

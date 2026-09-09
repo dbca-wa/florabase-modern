@@ -76,7 +76,9 @@ const CoordinateCell = observer(({ specimen }: { specimen: Specimen }) => {
 
 	return (
 		<span
-			className={coords.restricted ? "text-amber-700 text-sm" : "text-gray-700 text-sm"}
+			className={
+				coords.restricted ? "text-amber-700 text-sm" : "text-gray-700 text-sm"
+			}
 		>
 			{coords.latitude?.toFixed(coords.restricted ? 1 : 4)},{" "}
 			{coords.longitude?.toFixed(coords.restricted ? 1 : 4)}
@@ -90,18 +92,14 @@ const CoordinateCell = observer(({ specimen }: { specimen: Specimen }) => {
 const SpecimenCard = ({ specimen }: { specimen: Specimen }) => (
 	<Card>
 		<CardContent className="p-4 space-y-2">
-			<h3 className="text-lg font-semibold text-gray-900">
-				{specimen.name}
-			</h3>
+			<h3 className="text-lg font-semibold text-gray-900">{specimen.name}</h3>
 			<dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm">
 				{specimen.collector && (
 					<>
 						<dt className="font-medium text-gray-700">Collector</dt>
 						<dd className="text-gray-600">
 							{specimen.collector}
-							{specimen.collector_number
-								? ` ${specimen.collector_number}`
-								: ""}
+							{specimen.collector_number ? ` ${specimen.collector_number}` : ""}
 						</dd>
 					</>
 				)}
@@ -114,9 +112,7 @@ const SpecimenCard = ({ specimen }: { specimen: Specimen }) => (
 				{specimen.gathering_date && (
 					<>
 						<dt className="font-medium text-gray-700">Collected</dt>
-						<dd className="text-gray-600">
-							{specimen.gathering_date}
-						</dd>
+						<dd className="text-gray-600">{specimen.gathering_date}</dd>
 					</>
 				)}
 				<dt className="font-medium text-gray-700">Coordinates</dt>
@@ -151,9 +147,7 @@ const SearchResults = ({ params }: { params: SpecimenSearchParams }) => {
 
 	if (data.results.length === 0) {
 		return (
-			<p className="text-gray-600 py-4">
-				No specimens matched your search.
-			</p>
+			<p className="text-gray-600 py-4">No specimens matched your search.</p>
 		);
 	}
 
@@ -171,9 +165,7 @@ const SearchResults = ({ params }: { params: SpecimenSearchParams }) => {
 
 const SearchHerbariumPage = () => {
 	const navigate = useNavigate();
-	const [submitted, setSubmitted] = useState<SpecimenSearchParams | null>(
-		null
-	);
+	const [submitted, setSubmitted] = useState<SpecimenSearchParams | null>(null);
 
 	const { register, handleSubmit, reset } = useForm<SpecimenFormValues>({
 		defaultValues: { search: "", collector: "" },
@@ -182,8 +174,7 @@ const SearchHerbariumPage = () => {
 	const onSubmit = (values: SpecimenFormValues) => {
 		const params: SpecimenSearchParams = {};
 		if (values.search.trim()) params.search = values.search.trim();
-		if (values.collector.trim())
-			params.collector = values.collector.trim();
+		if (values.collector.trim()) params.collector = values.collector.trim();
 		setSubmitted(params);
 	};
 
@@ -192,29 +183,24 @@ const SearchHerbariumPage = () => {
 			<main id="main-content" className="space-y-8">
 				<Alert>
 					<AlertDescription>
-						<h4 className="font-semibold mb-2">
-							Herbarium Specimen Access
-						</h4>
+						<h4 className="font-semibold mb-2">Herbarium Specimen Access</h4>
 						<p className="mb-2">
 							Access to detailed herbarium specimen data requires
-							authentication. This search provides access to
-							specimen records held by the Western Australian
-							Herbarium.
+							authentication. This search provides access to specimen records
+							held by the Western Australian Herbarium.
 						</p>
 						<p className="text-sm text-gray-600">
-							Records marked as restricted hide precise
-							coordinates.
+							Records marked as restricted hide precise coordinates.
 						</p>
 					</AlertDescription>
 				</Alert>
 
 				<div>
 					<p className="text-lg font-light leading-relaxed">
-						Search the Western Australian Herbarium specimen
-						database. This database contains detailed information
-						about preserved plant specimens including collection
-						data, location information, and taxonomic
-						determinations.
+						Search the Western Australian Herbarium specimen database. This
+						database contains detailed information about preserved plant
+						specimens including collection data, location information, and
+						taxonomic determinations.
 					</p>
 				</div>
 
@@ -223,17 +209,9 @@ const SearchHerbariumPage = () => {
 						<CardTitle>Specimen Search</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<form
-							onSubmit={handleSubmit(onSubmit)}
-							className="space-y-8"
-						>
+						<form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
 							<FormFieldset legend="Search">
-								<div
-									className={cn(
-										"grid grid-cols-1 gap-4",
-										"sm:grid-cols-2"
-									)}
-								>
+								<div className={cn("grid grid-cols-1 gap-4", "sm:grid-cols-2")}>
 									<TextField
 										label="Name or Locality"
 										id="search"
@@ -252,10 +230,7 @@ const SearchHerbariumPage = () => {
 							<Separator />
 
 							<div
-								className={cn(
-									"flex flex-col gap-3",
-									"sm:flex-row sm:gap-4"
-								)}
+								className={cn("flex flex-col gap-3", "sm:flex-row sm:gap-4")}
 							>
 								<Button
 									type="submit"
@@ -301,8 +276,7 @@ const SearchHerbariumPage = () => {
 							>
 								browse the taxonomic hierarchy
 							</Button>{" "}
-							for information on plant families, genera and
-							species.
+							for information on plant families, genera and species.
 						</p>
 					</AlertDescription>
 				</Alert>

@@ -67,7 +67,11 @@ const LoginPage = observer(() => {
 									{...register("username")}
 								/>
 								{errors.username && (
-									<p id="username-error" role="alert" className="text-red-600 text-sm mt-1">
+									<p
+										id="username-error"
+										role="alert"
+										className="text-red-600 text-sm mt-1"
+									>
 										{errors.username.message}
 									</p>
 								)}
@@ -88,7 +92,11 @@ const LoginPage = observer(() => {
 									{...register("password")}
 								/>
 								{errors.password && (
-									<p id="password-error" role="alert" className="text-red-600 text-sm mt-1">
+									<p
+										id="password-error"
+										role="alert"
+										className="text-red-600 text-sm mt-1"
+									>
 										{errors.password.message}
 									</p>
 								)}
@@ -113,9 +121,7 @@ const LoginPage = observer(() => {
 							</p>
 
 							<div className="text-center mt-4 pt-4 border-t">
-								<p className="mb-2 text-gray-600">
-									Don't have an account?
-								</p>
+								<p className="mb-2 text-gray-600">Don't have an account?</p>
 								<Button asChild variant="outline" className="min-h-[44px]">
 									<Link to="/auth/sign-up">Create Account</Link>
 								</Button>

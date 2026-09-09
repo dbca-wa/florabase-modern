@@ -22,9 +22,7 @@ const AdminPendingRegistrationPage = () => {
 		<div className="container mx-auto px-4 py-6">
 			<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
 				<main className="lg:col-span-3">
-					<h1 className="text-2xl font-bold mb-4">
-						Pending Registrations
-					</h1>
+					<h1 className="text-2xl font-bold mb-4">Pending Registrations</h1>
 
 					{isLoading && <p className="text-gray-500 py-6">Loading...</p>}
 					{isError && (

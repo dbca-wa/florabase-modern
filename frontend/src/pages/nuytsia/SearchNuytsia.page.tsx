@@ -44,8 +44,8 @@ const SearchNuytsiaPage = () => {
 									href="https://www.biodiversitylibrary.org/bibliography/128759#/summary"
 									className="text-blue-600 underline font-medium"
 								>
-									Biodiversity Heritage Library's (BHL) page
-									for <em>Nuytsia</em>
+									Biodiversity Heritage Library's (BHL) page for{" "}
+									<em>Nuytsia</em>
 								</a>
 								.
 							</AlertDescription>
@@ -84,26 +84,18 @@ const SearchNuytsiaPage = () => {
 						<>
 							{isLoading && <p>Searching…</p>}
 
-							{isError && (
-								<p>
-									The search could not be completed right now.
-								</p>
-							)}
+							{isError && <p>The search could not be completed right now.</p>}
 
 							{!isLoading && !isError && totalResults > 0 && (
 								<>
 									<hr className="my-5" />
 									<p className="text-muted mt-0 mb-3">
-										Displaying {results.length} of{" "}
-										{totalResults} record
+										Displaying {results.length} of {totalResults} record
 										{totalResults === 1 ? "" : "s"}.
 									</p>
 									<div>
 										{results.map((article) => (
-											<ArticleSummary
-												key={article.id}
-												article={article}
-											/>
+											<ArticleSummary key={article.id} article={article} />
 										))}
 									</div>
 								</>
@@ -112,12 +104,10 @@ const SearchNuytsiaPage = () => {
 							{!isLoading && !isError && totalResults === 0 && (
 								<div className="text-center py-5">
 									<p className="text-muted">
-										No articles found matching your search
-										criteria.
+										No articles found matching your search criteria.
 									</p>
 									<p className="text-muted">
-										Try adjusting your search terms or
-										browse all issues.
+										Try adjusting your search terms or browse all issues.
 									</p>
 								</div>
 							)}

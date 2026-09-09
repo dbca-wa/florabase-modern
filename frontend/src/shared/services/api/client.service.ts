@@ -64,8 +64,7 @@ export class ApiClientService {
 		this.client.interceptors.response.use(
 			(response) => response,
 			async (error: AxiosError) => {
-				const skipRedirect =
-					error.config?.headers?.["X-Skip-Auth-Redirect"];
+				const skipRedirect = error.config?.headers?.["X-Skip-Auth-Redirect"];
 				if (error.response?.status === 401 && !skipRedirect) {
 					logger.info("Received 401 response, clearing session");
 					await this.handleUnauthorized();
@@ -100,9 +99,7 @@ export class ApiClientService {
 
 				Object.entries(data).forEach(([field, errors]) => {
 					if (errors) {
-						const errorArray = Array.isArray(errors)
-							? errors
-							: [errors];
+						const errorArray = Array.isArray(errors) ? errors : [errors];
 						fieldErrors![field] = errorArray;
 						fieldMessages.push(`${field}: ${errorArray[0]}`);
 					}

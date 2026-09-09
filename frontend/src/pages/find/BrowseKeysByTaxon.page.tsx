@@ -36,12 +36,8 @@ const BrowseKeysByTaxonPage = () => {
 			<div className="container mx-auto px-4 py-6">
 				<main id="main-content" className="space-y-8">
 					<div className="text-center py-5">
-						<h2 className="text-xl font-semibold">
-							Unable to load keys
-						</h2>
-						<p className="text-gray-600 mb-4">
-							Please try again later.
-						</p>
+						<h2 className="text-xl font-semibold">Unable to load keys</h2>
+						<p className="text-gray-600 mb-4">Please try again later.</p>
 						<Button onClick={() => navigate("/keys")}>
 							Return to Interactive Keys
 						</Button>
@@ -71,9 +67,7 @@ const BrowseKeysByTaxonPage = () => {
 						{keys!.map((key) => (
 							<Card key={key.id} className="mb-3 flex flex-col">
 								<CardHeader>
-									<CardTitle className="text-lg">
-										{key.title}
-									</CardTitle>
+									<CardTitle className="text-lg">{key.title}</CardTitle>
 								</CardHeader>
 								<CardContent className="flex-grow">
 									{key.description && (
@@ -99,18 +93,14 @@ const BrowseKeysByTaxonPage = () => {
 							No interactive keys are currently available
 							{displayName ? ` for ${displayName}` : ""}.
 						</p>
-						<Button onClick={() => navigate("/keys")}>
-							Browse All Keys
-						</Button>
+						<Button onClick={() => navigate("/keys")}>Browse All Keys</Button>
 					</div>
 				)}
 
 				<Alert className="alert-info">
 					<div className="flex items-start gap-3">
 						<div className="flex-1">
-							<h2 className="text-lg font-semibold mb-2">
-								How to Get Started
-							</h2>
+							<h2 className="text-lg font-semibold mb-2">How to Get Started</h2>
 							<AlertDescription>
 								<Button
 									variant="link"

@@ -36,13 +36,9 @@ export const PostCard = ({ post }: { post: InFocusPost }) => {
 			<CardContent className="p-6 border-b border-gray-200 flex-1">
 				<CardTitle className="text-xl mb-2">{post.title}</CardTitle>
 				{post.subtitle && (
-					<h4 className="text-lg text-gray-600 mb-3">
-						{post.subtitle}
-					</h4>
+					<h4 className="text-lg text-gray-600 mb-3">{post.subtitle}</h4>
 				)}
-				{post.excerpt && (
-					<p className="text-gray-700 mb-4">{post.excerpt}</p>
-				)}
+				{post.excerpt && <p className="text-gray-700 mb-4">{post.excerpt}</p>}
 				<Button
 					onClick={() => navigate(`/in-focus/${post.id}`)}
 					variant="link"
