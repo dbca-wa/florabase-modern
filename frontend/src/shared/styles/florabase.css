@@ -1,176 +1,346 @@
-/* FloraBase Colors and Essential Styling - Clean Version */
+/*
+ * Florabase look and feel.
+ *
+ * Reproduces the original site's theme (Bootstrap 5.3 with the Florabase
+ * colours, Open Sans body text and Cabin headings) on Tailwind. Element
+ * defaults live in the base layer so page content renders like the original
+ * without per-element classes; components add utilities on top.
+ */
 
-:root {
-	/* Original FloraBase Colors - EXACT values from compiled CSS */
-	--fb-primary: #3f84e5;
-	--fb-secondary: #666666;
-	--fb-success: #3abb56;
-	--fb-danger: #b20d30;
-	--fb-warning: #c17817;
-	--fb-info: #5d98e9;
-	--fb-light: #f8f9fa;
-	--fb-dark: #000501;
-	--fb-brand: #729e62;
-	--fb-brand-50: rgba(114, 158, 98, 0.5);
-	--fb-brand-25: rgba(114, 158, 98, 0.25);
-	--fb-brand-subtle: #f4f7f2;
-	--fb-highlight: #f3f48e;
-	--fb-secondary-light: #cccccc;
-	--fb-secondary-lighter: #d6d6d6;
-	--fb-secondary-lightest: #e0e0e0;
+@theme {
+	/* Bootstrap breakpoints, so layouts change at the same widths as before. */
+	--breakpoint-sm: 576px;
+	--breakpoint-md: 768px;
+	--breakpoint-lg: 992px;
+	--breakpoint-xl: 1200px;
+	--breakpoint-2xl: 1400px;
 
-	/* Font families from compiled CSS */
-	--fb-font-sans: "Open Sans", arial, helvetica, "Liberation Sans", sans-serif;
-	--fb-font-headings: "Cabin", arial, helvetica, "Liberation Sans", sans-serif;
-	--fb-font-mono:
+	--font-sans: "Open Sans", arial, helvetica, "Liberation Sans", sans-serif;
+	--font-heading: "Cabin", arial, helvetica, "Liberation Sans", sans-serif;
+	--font-mono:
 		"Source Code Pro", SFMono-Regular, Menlo, Monaco, Consolas,
 		"Liberation Mono", "Courier New", monospace;
 
-	/* Border radius from compiled CSS */
-	--fb-border-radius: 0.1rem;
-	--fb-border-radius-sm: 0.05rem;
-	--fb-border-radius-lg: 0.2rem;
+	--color-fb-primary: #3f84e5;
+	--color-fb-primary-hover: #326ab7;
+	--color-fb-secondary: #666666;
+	--color-fb-success: #3abb56;
+	--color-fb-danger: #b20d30;
+	--color-fb-warning: #c17817;
+	--color-fb-info: #5d98e9;
+	--color-fb-light: #f8f9fa;
+	--color-fb-dark: #000501;
+	--color-fb-body: #212529;
+	--color-fb-muted: rgba(33, 37, 41, 0.75);
+	--color-fb-border: #dee2e6;
+	--color-fb-brand: #729e62;
+	--color-fb-brand-light: #87ad79;
+	--color-fb-brand-dark: #506f45;
+	--color-fb-brand-subtle: #f4f7f2;
+	--color-fb-highlight: #f3f48e;
+	--color-fb-secondary-light: #cccccc;
+	--color-fb-secondary-lighter: #d6d6d6;
+	--color-fb-secondary-lightest: #e0e0e0;
+	--color-fb-notice-bg: #f3e4d1;
+	--color-fb-notice-text: #4d3009;
+	--color-fb-notice-border: #e6c9a2;
+	--color-fb-breadcrumb: #eef0f3;
+	--color-fb-page: #fdfdfd;
 
-	/* Override Tailwind CSS variables to match FloraBase */
-	--primary: var(--fb-primary);
-	--primary-foreground: #ffffff;
-	--secondary: var(--fb-secondary);
-	--secondary-foreground: #ffffff;
-	--destructive: var(--fb-danger);
-	--destructive-foreground: #ffffff;
-	--muted: var(--fb-secondary-light);
-	--muted-foreground: var(--fb-secondary);
-	--accent: var(--fb-brand-subtle);
-	--accent-foreground: var(--fb-dark);
-	--popover: #ffffff;
-	--popover-foreground: var(--fb-dark);
-	--card: #ffffff;
-	--card-foreground: var(--fb-dark);
-	--border: var(--fb-secondary-lighter);
-	--input: var(--fb-secondary-lighter);
-	--ring: var(--fb-primary);
-	--background: #fdfdfd;
-	--foreground: var(--fb-dark);
-	--radius: 0.1rem;
+	/* Text sizes keep the inherited 1.5 line height, as Bootstrap does. */
+	--text-xs--line-height: 1.5;
+	--text-sm--line-height: 1.5;
+	--text-base--line-height: 1.5;
+	--text-lg--line-height: 1.5;
+	--text-xl--line-height: 1.5;
+	--text-2xl--line-height: 1.2;
+	--text-3xl--line-height: 1.2;
+	--text-4xl--line-height: 1.2;
+
+	--radius-fb: 0.1rem;
+	--radius-fb-sm: 0.05rem;
+	--radius-fb-lg: 0.2rem;
 }
 
-/* Base styling - colors only */
-.fb-brand {
-	background-color: var(--fb-brand);
-}
-
-.fb-primary {
-	background-color: var(--fb-primary);
-}
-
-.fb-secondary {
-	background-color: var(--fb-secondary);
-}
-
-.fb-success {
-	background-color: var(--fb-success);
-}
-
-.fb-danger {
-	background-color: var(--fb-danger);
-}
-
-.fb-warning {
-	background-color: var(--fb-warning);
-}
-
-.fb-info {
-	background-color: var(--fb-info);
-}
-
-.fb-light {
-	background-color: var(--fb-light);
-}
-
-.fb-dark {
-	background-color: var(--fb-dark);
-}
-
-.fb-brand-subtle {
-	background-color: var(--fb-brand-subtle);
-}
-
-/* ADDITIONAL ADDED STYLES FOR IMPROVING (above has removed positional styles due to impact on layout) */
-
-/* Mobile-stable header positioning */
-.header-fixed {
-	position: fixed !important;
-	top: 0 !important;
-	left: 0;
-	right: 0;
-	z-index: 9999;
-	height: 3.5rem; /* 56px - matches h-14 */
-	/* Prevent mobile browser viewport changes from affecting position */
-	transform: translate3d(0, 0, 0);
-	-webkit-transform: translate3d(0, 0, 0);
-	backface-visibility: hidden;
-	-webkit-backface-visibility: hidden;
-}
-
-html,
-body {
-	/* background-color: var(--fb-brand); */
-}
-
-/* Mobile browser viewport height fix */
 :root {
-	/* Use the stable viewport units when available */
-	--viewport-height: 100vh;
-	--header-height: 56px; /* h-14 */
+	/* shadcn/ui tokens mapped to the Florabase palette. */
+	--radius: 0.1rem;
+	--background: #fdfdfd;
+	--foreground: #000501;
+	--card: #ffffff;
+	--card-foreground: #000501;
+	--popover: #ffffff;
+	--popover-foreground: #212529;
+	--primary: #3f84e5;
+	--primary-foreground: #ffffff;
+	--secondary: #666666;
+	--secondary-foreground: #ffffff;
+	--muted: #f8f9fa;
+	--muted-foreground: rgba(33, 37, 41, 0.75);
+	--accent: #f8f9fa;
+	--accent-foreground: #212529;
+	--destructive: #b20d30;
+	--border: #dee2e6;
+	--input: #dee2e6;
+	--ring: #9fc2f2;
 }
 
-@supports (height: 100svh) {
-	:root {
-		--viewport-height: 100svh; /* Small viewport height - excludes mobile browser UI */
-	}
-}
-
-/* Prevent mobile browser zoom/scroll issues with fixed headers */
-body {
-	/* Prevent horizontal scrolling */
-	overflow-x: hidden;
-	/* Ensure consistent font size on mobile */
-	-webkit-text-size-adjust: 100%;
-	-ms-text-size-adjust: 100%;
-}
-
-/* Enhanced fixed header for mobile stability */
-.mobile-stable-header {
-	position: fixed !important;
-	top: 0 !important;
-	left: 0 !important;
-	right: 0 !important;
-	z-index: 9999 !important;
-
-	/* Prevent mobile browser viewport changes from affecting position */
-	transform: translate3d(0, 0, 0);
-	-webkit-transform: translate3d(0, 0, 0);
-	backface-visibility: hidden;
-	-webkit-backface-visibility: hidden;
-
-	/* Ensure header stays on top during mobile scrolling */
-	will-change: transform;
-	-webkit-will-change: transform;
-}
-
-/* Prevent touch scrolling issues on iOS */
-@media (max-width: 768px) {
-	.mobile-stable-header {
-		/* iOS Safari fix for position fixed */
-		-webkit-backface-visibility: hidden;
-		-webkit-perspective: 1000;
-		-webkit-transform: translate3d(0, 0, 0);
-		-webkit-transform-style: preserve-3d;
+@layer base {
+	html {
+		background-color: var(--color-fb-brand);
+		overflow-y: scroll;
 	}
 
-	/* Prevent content from jumping when address bar shows/hides */
 	body {
-		min-height: var(--viewport-height);
-		position: relative;
+		margin: 0;
+		padding-top: 56px;
+		background-color: var(--color-fb-page);
+		color: var(--color-fb-dark);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.5;
+		-webkit-text-size-adjust: 100%;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin-top: 0;
+		margin-bottom: 1.5rem;
+		font-family: var(--font-heading);
+		font-weight: 500;
+		line-height: 1.2;
+	}
+	h1 {
+		font-size: calc(1.375rem + 1.5vw);
+	}
+	h2 {
+		font-size: calc(1.325rem + 0.9vw);
+		margin-top: 2rem;
+	}
+	h3 {
+		font-size: calc(1.275rem + 0.3vw);
+		color: var(--color-fb-muted);
+		margin-top: 2rem;
+		margin-bottom: 1rem;
+	}
+	h2 + h3 {
+		margin-top: 1rem;
+	}
+	h4 {
+		font-size: calc(1.25833rem + 0.09996vw);
+	}
+	h5 {
+		font-size: 1.25rem;
+	}
+	h6 {
+		font-size: 1rem;
+	}
+	@media (min-width: 1200px) {
+		h1 {
+			font-size: 2.5rem;
+		}
+		h2 {
+			font-size: 2rem;
+		}
+		h3 {
+			font-size: 1.5rem;
+		}
+		h4 {
+			font-size: 1.3333rem;
+		}
+	}
+	main h2:first-child {
+		margin-top: 0;
+	}
+
+	p {
+		margin-top: 0;
+		margin-bottom: 1rem;
+	}
+
+	a {
+		color: var(--color-fb-primary);
+		text-decoration: underline;
+	}
+	a:hover {
+		color: var(--color-fb-primary-hover);
+	}
+
+	ol,
+	ul,
+	dl {
+		margin-top: 0;
+		margin-bottom: 1rem;
+		padding-left: 2rem;
+	}
+	li {
+		padding-bottom: 0.25rem;
+	}
+	li ul {
+		padding-top: 0.25rem;
+	}
+	dt {
+		font-weight: 700;
+	}
+	dd {
+		margin-bottom: 0.5rem;
+		margin-left: 0;
+	}
+
+	small {
+		font-size: 0.875em;
+	}
+	b,
+	strong {
+		font-weight: bolder;
+	}
+	mark {
+		padding: 0.1875em;
+		background-color: var(--color-fb-highlight);
+	}
+	code {
+		font-family: var(--font-mono);
+		font-size: 0.875em;
+		color: var(--color-fb-secondary);
+	}
+
+	hr {
+		margin: 1rem 0;
+		color: inherit;
+		border: 0;
+		border-top: 1px solid;
+		opacity: 0.25;
+	}
+
+	img,
+	svg {
+		vertical-align: middle;
+	}
+
+	table {
+		caption-side: bottom;
+		border-collapse: collapse;
+	}
+	th {
+		text-align: inherit;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font-family: inherit;
+		font-size: inherit;
+		line-height: inherit;
+	}
+
+	label {
+		display: inline-block;
+	}
+
+	*[id] {
+		scroll-margin-top: 72px;
+	}
+}
+
+@utility container-fb {
+	width: 100%;
+	padding-right: 0.75rem;
+	padding-left: 0.75rem;
+	margin-right: auto;
+	margin-left: auto;
+	@media (min-width: 576px) {
+		max-width: 540px;
+	}
+	@media (min-width: 768px) {
+		max-width: 720px;
+	}
+	@media (min-width: 992px) {
+		max-width: 960px;
+	}
+	@media (min-width: 1200px) {
+		max-width: 1140px;
+	}
+	@media (min-width: 1400px) {
+		max-width: 1320px;
+	}
+}
+
+/* Lead paragraph, as on the home page introduction. */
+@utility lead {
+	font-size: 1.25rem;
+	font-weight: 300;
+}
+
+/* The end-of-article marker shown after the main content. */
+@utility end-marker {
+	&::after {
+		content: "\25A0 \25A0 \25A0";
+		display: flex;
+		justify-content: end;
+		padding-left: 1rem;
+		padding-bottom: 1rem;
+		font-size: 1.5rem;
+		color: var(--color-fb-secondary-light);
+	}
+}
+
+/*
+ * Content supplied as HTML, such as blog posts, uses the original site's
+ * class names. These rules give those classes the same appearance inside
+ * an element with the fb-content class.
+ */
+@layer components {
+	.fb-content {
+		& .figure,
+		& .kg-image-card {
+			display: block;
+		}
+		& .figure-img,
+		& .kg-image-card > .kg-image {
+			margin-bottom: 0.5rem;
+			line-height: 1;
+		}
+		& .img-fluid,
+		& .kg-image-card > .kg-image {
+			max-width: 100%;
+			height: auto;
+		}
+		& .kg-image-card > .kg-image {
+			padding: 0.25rem;
+			background-color: #fff;
+			border: 1px solid var(--color-fb-border);
+			border-radius: var(--radius-fb);
+		}
+		& .figure-caption,
+		& figcaption {
+			font-size: 0.875em;
+			color: var(--color-fb-muted);
+		}
+		& .border {
+			border: 1px solid var(--color-fb-border);
+		}
+		& .border-brand {
+			border-color: var(--color-fb-brand);
+		}
+		& .italic {
+			font-style: italic;
+		}
+	}
+}
+
+@media print {
+	html {
+		background-color: transparent;
+	}
+	body {
+		padding-top: 0;
+		background-color: transparent !important;
+		color: black !important;
 	}
 }
