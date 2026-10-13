@@ -1,13 +1,14 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import type { AccountUser, LoginRequest } from "@/shared/types";
-import { mockUsers, standardUser } from "../fixtures/users";
+import { mockUsers } from "../fixtures/users";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 
 // The account the mock currently treats as signed in. Switchable so different
-// role states can be exercised during development; null means anonymous.
-let activeUser: AccountUser | null = standardUser;
+// role states can be exercised during development; null means anonymous,
+// which is how every visit starts.
+let activeUser: AccountUser | null = null;
 
 export const setMockUser = (username: string | null): void => {
 	activeUser = username

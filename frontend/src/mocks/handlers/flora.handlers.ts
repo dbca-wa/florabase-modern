@@ -1,18 +1,28 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
-import { inFocusPosts, floraStatistics } from "../fixtures/flora";
+import { floraStatistics } from "../fixtures/flora";
+import { inFocusPosts, inFocusTags } from "../fixtures/in-focus";
 import { paginate, readPageParams } from "../helpers";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 
 export const floraHandlers = [
+	// Newest first, optionally filtered by `tag`. List items carry no body.
 	http.get(url(ENDPOINTS.IN_FOCUS.LIST), ({ request }) => {
-		const { page, pageSize } = readPageParams(new URL(request.url));
-		return HttpResponse.json(paginate(inFocusPosts, page, pageSize));
+		const requestUrl = new URL(request.url);
+		const { page, pageSize } = readPageParams(requestUrl);
+		const tag = requestUrl.searchParams.get("tag");
+		const posts = inFocusPosts
+			.filter((post) => !tag || post.tags.some((t) => t.slug === tag))
+			.sort((a, b) => b.published_at.localeCompare(a.published_at))
+			.map((post) => ({ ...post, html: null }));
+		return HttpResponse.json(paginate(posts, page, pageSize));
 	}),
 
+	http.get(url(ENDPOINTS.IN_FOCUS.TAGS), () => HttpResponse.json(inFocusTags)),
+
 	http.get(url("/in-focus/:id"), ({ params }) => {
-		const post = inFocusPosts.find((p) => p.id === Number(params.id));
+		const post = inFocusPosts.find((p) => p.id === params.id);
 		if (!post) {
 			return HttpResponse.json({ detail: "Post not found" }, { status: 404 });
 		}

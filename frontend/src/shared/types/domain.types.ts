@@ -131,13 +131,36 @@ export interface NuytsiaAuthor {
 
 /** An "In Focus" (Plant of the Month) feature post. */
 export interface InFocusPost {
-	id: number;
+	/** The blog platform's post identifier. */
+	id: string;
+	/** May contain inline HTML, such as italic scientific names. */
 	title: string;
+	/** May contain inline HTML. */
 	subtitle: string | null;
-	excerpt: string;
-	body: string | null;
+	/** Short summary for cards. May contain inline HTML. */
+	excerpt: string | null;
+	/** The full post body as HTML. Omitted (null) in list responses. */
+	html: string | null;
+	/** Absolute URL of the post's feature image. */
 	feature_image: string | null;
-	published_date: string;
+	/** ISO 8601 date and time the post was published. */
+	published_at: string;
+	/** ISO 8601 date and time of a later material update, if any. */
+	updated_at: string | null;
+	tags: InFocusTagRef[];
+}
+
+/** A tag as attached to a post. */
+export interface InFocusTagRef {
+	slug: string;
+	name: string;
+}
+
+/** A tag with the number of posts that carry it, for the tag list. */
+export interface InFocusTag extends InFocusTagRef {
+	/** The label shown in the tag list, such as "Plant of the Month". */
+	description: string;
+	count: number;
 }
 
 /**
@@ -190,4 +213,17 @@ export interface AccountUser {
 	last_name: string | null;
 	roles: Role[];
 	subscription: Subscription | null;
+}
+
+/**
+ * A notice shown to every visitor while it is in effect, such as planned
+ * downtime. The API returns only notices whose period includes the current time.
+ */
+export interface SiteNotice {
+	title: string;
+	content: string;
+	/** ISO 8601 date and time with offset. */
+	start: string;
+	/** ISO 8601 date and time with offset, or null for no end. */
+	end: string | null;
 }

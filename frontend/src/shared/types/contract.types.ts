@@ -33,6 +33,12 @@ export interface ListParams {
 	ordering?: string;
 }
 
+/** In Focus list parameters. */
+export interface InFocusListParams extends ListParams {
+	/** Only posts carrying this tag slug. */
+	tag?: string;
+}
+
 /** Advanced name-search parameters. */
 export interface NameSearchParams extends ListParams {
 	family?: string;

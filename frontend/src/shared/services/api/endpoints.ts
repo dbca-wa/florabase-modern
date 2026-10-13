@@ -70,6 +70,7 @@ export const ENDPOINTS = {
 	IN_FOCUS: {
 		LIST: "/in-focus",
 		DETAIL: (id: string | number) => `/in-focus/${id}`,
+		TAGS: "/in-focus/tags",
 	},
 
 	// Flora statistics
@@ -89,6 +90,10 @@ export const ENDPOINTS = {
 		CONTACT: "/help/contact",
 	},
 
+	// Site-wide notices shown under the menu bar
+	SITE: {
+		NOTICES: "/site/notices",
+	},
 	// Admin
 	ADMIN: {
 		USERS: "/admin/users",

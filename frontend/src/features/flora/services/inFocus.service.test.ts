@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { inFocusService } from "./inFocus.service";
-import { inFocusPosts } from "@/mocks/fixtures/flora";
+import { inFocusPosts } from "@/mocks/fixtures/in-focus";
 
 // Exercised against the shared MSW handlers wired in test setup.
 describe("inFocusService", () => {
@@ -18,7 +18,7 @@ describe("inFocusService", () => {
 	});
 
 	it("rejects an unknown id with a 404", async () => {
-		await expect(inFocusService.getById(999999)).rejects.toMatchObject({
+		await expect(inFocusService.getById("unknown")).rejects.toMatchObject({
 			status: 404,
 		});
 	});

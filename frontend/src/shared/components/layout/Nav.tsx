@@ -1,338 +1,304 @@
-import { useUIStore } from "@/app/providers/store.provider";
 import { observer } from "mobx-react-lite";
-import { FaSignInAlt } from "react-icons/fa";
-import { ImCross } from "react-icons/im";
-import { RxHamburgerMenu } from "react-icons/rx";
-import { useNavigate } from "react-router";
-import { Button } from "../ui";
+import type { ReactNode } from "react";
+import { Link, useLocation } from "react-router";
+import { FaBars, FaRightFromBracket, FaRightToBracket } from "react-icons/fa6";
+import { useAuthStore, useUIStore } from "@/app/providers/store.provider";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
-	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
-
 import { cn } from "@/shared/utils";
-import { FaCaretDown } from "react-icons/fa6";
-import ThemeToggle from "./ThemeToggle";
 
-const LeftMenuItems = () => {
-	const navigate = useNavigate();
-	const uiStore = useUIStore();
+interface MenuLink {
+	label: ReactNode;
+	to: string;
+}
 
-	// Close mobile menu when navigating
-	const handleNavigate = (path: string) => {
-		navigate(path);
-		if (uiStore.isMobile) {
-			uiStore.setHamburgerMenuOpen(false);
-		}
-	};
+interface MenuGroup {
+	label: ReactNode;
+	/** Path prefixes that mark this menu as the current section. */
+	sections: string[];
+	items: (MenuLink | "divider")[];
+}
 
-	return (
-		<>
-			<DropdownMenu>
-				<DropdownMenuTrigger asChild>
-					<Button
-						variant={"ghostHeaderLink"}
-						className={cn(
-							"min-h-[44px] touch-manipulation",
-							"items-center justify-center",
-							uiStore.isMobile && "w-full justify-center"
-						)}
-					>
-						<span>Find</span>
-						<span className="">
-							<FaCaretDown />
-						</span>
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent
-					className={cn(uiStore.isMobile && "w-screen max-w-none")}
-				>
-					<DropdownMenuGroup>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("browse/family")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Browse the WA Flora
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("keys")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Browse Interactive Keys
-						</DropdownMenuItem>
-						<DropdownMenuSeparator />
-						<DropdownMenuItem
-							onClick={() => handleNavigate("search/advanced")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Search the WA Flora
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/search")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Search Nuytsia
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("search/specimen")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Search the Herbarium Specimens
-						</DropdownMenuItem>
-					</DropdownMenuGroup>
-				</DropdownMenuContent>
-			</DropdownMenu>
-			<DropdownMenu>
-				<DropdownMenuTrigger asChild>
-					<Button
-						variant={"ghostHeaderLink"}
-						className={cn(
-							"min-h-[44px] touch-manipulation",
-							uiStore.isMobile && "w-full justify-center"
-						)}
-					>
-						<span className="italic">Nuytsia</span>
-						<span className="">
-							<FaCaretDown />
-						</span>
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent
-					className={cn(uiStore.isMobile && "w-screen max-w-none")}
-				>
-					<DropdownMenuGroup>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Home
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/current")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Current Issue
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/issues")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							All Issues
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/search")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Search Nuytsia
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/authors")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							For Authors
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/resources")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Other Resources
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("nuytsia/contact")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Contact Nuytsia
-						</DropdownMenuItem>
-					</DropdownMenuGroup>
-				</DropdownMenuContent>
-			</DropdownMenu>
+const MENUS: MenuGroup[] = [
+	{
+		label: "Find",
+		sections: ["/browse", "/keys", "/search"],
+		items: [
+			{ label: "Browse the WA Flora", to: "/browse/family" },
+			{ label: "Browse Interactive Keys", to: "/keys" },
+			"divider",
+			{ label: "Search the WA Flora", to: "/search/advanced" },
+			{
+				label: (
+					<>
+						Search <em>Nuytsia</em>
+					</>
+				),
+				to: "/nuytsia/search",
+			},
+			{ label: "Search the Herbarium Specimens", to: "/search/specimen" },
+		],
+	},
+	{
+		label: <em>Nuytsia</em>,
+		sections: ["/nuytsia"],
+		items: [
+			{ label: "Home", to: "/nuytsia" },
+			{ label: "Current Issue", to: "/nuytsia/current" },
+			{ label: "All Issues", to: "/nuytsia/issues" },
+			{
+				label: (
+					<>
+						Search <em>Nuytsia</em>
+					</>
+				),
+				to: "/nuytsia/search",
+			},
+			{ label: "For Authors", to: "/nuytsia/authors" },
+			{ label: "Other Resources", to: "/nuytsia/resources" },
+			{
+				label: (
+					<>
+						Contact <em>Nuytsia</em>
+					</>
+				),
+				to: "/nuytsia/contact",
+			},
+		],
+	},
+	{
+		label: "Our Flora",
+		sections: ["/in-focus", "/statistics", "/projects"],
+		items: [
+			{ label: "In Focus", to: "/in-focus" },
+			{ label: "Flora Statistics", to: "/statistics" },
+			{ label: "Projects", to: "/projects" },
+		],
+	},
+];
 
-			<DropdownMenu>
-				<DropdownMenuTrigger asChild>
-					<Button
-						variant={"ghostHeaderLink"}
-						className={cn(
-							"min-h-[44px] touch-manipulation",
-							uiStore.isMobile && "w-full justify-center"
-						)}
-					>
-						<span>Our Flora</span>
-						<span className="">
-							<FaCaretDown />
-						</span>
-					</Button>
-				</DropdownMenuTrigger>
-				<DropdownMenuContent
-					className={cn(uiStore.isMobile && "w-screen max-w-none")}
-				>
-					<DropdownMenuGroup>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("in-focus")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							In Focus
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("statistics")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Flora Statistics
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleNavigate("projects")}
-							className="min-h-[44px] touch-manipulation"
-						>
-							Projects
-						</DropdownMenuItem>
-					</DropdownMenuGroup>
-				</DropdownMenuContent>
-			</DropdownMenu>
+const LINK_CLASS =
+	"block py-2 md:px-2 text-white/55 no-underline transition-colors hover:text-white/75 hover:no-underline focus-visible:outline-2 focus-visible:outline-white/60";
 
-			<Button
-				variant={"ghostHeaderLink"}
-				onClick={() => handleNavigate("/help")}
-				className={cn(
-					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center"
-				)}
-			>
-				<span>Help</span>
-			</Button>
-		</>
+const ACTIVE_CLASS = "text-white hover:text-white";
+
+/** The small downward caret Bootstrap draws after a dropdown toggle. */
+const Caret = () => (
+	<span
+		aria-hidden
+		className="ml-[0.255em] inline-block border-x-[0.3em] border-t-[0.3em] border-b-0 border-x-transparent border-t-current align-[0.255em]"
+	/>
+);
+
+const MENU_CONTENT_CLASS =
+	"min-w-40 rounded-fb border border-black/[0.175] bg-white p-0 py-2 text-base text-fb-body shadow-none";
+
+const MENU_ITEM_CLASS =
+	"block w-full cursor-pointer rounded-none px-4 py-1 text-base text-fb-body no-underline whitespace-nowrap hover:bg-fb-light hover:text-fb-body focus:bg-fb-light data-[highlighted]:bg-fb-light";
+
+const isInSection = (pathname: string, prefixes: string[]) =>
+	prefixes.some(
+		(prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
 	);
-};
 
-const RightMenuItems = () => {
-	const navigate = useNavigate();
-	const uiStore = useUIStore();
-
-	// Close mobile menu when navigating
-	const handleNavigate = (path: string) => {
-		navigate(path);
-		if (uiStore.isMobile) {
-			uiStore.setHamburgerMenuOpen(false);
-		}
-	};
-
-	return (
-		<>
-			<ThemeToggle />
-			<Button
-				variant={"ghostHeaderLink"}
-				onClick={() => handleNavigate("/auth/sign-up")}
+const Dropdown = ({
+	menu,
+	active,
+	onNavigate,
+	alignEnd = false,
+}: {
+	menu: Pick<MenuGroup, "label" | "items">;
+	active: boolean;
+	onNavigate: () => void;
+	alignEnd?: boolean;
+}) => (
+	<li className="pb-0">
+		<DropdownMenu modal={false}>
+			<DropdownMenuTrigger
 				className={cn(
-					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center"
+					LINK_CLASS,
+					"cursor-pointer border-0 bg-transparent text-left data-[state=open]:text-white",
+					active && ACTIVE_CLASS
 				)}
 			>
-				<span>Sign Up</span>
-			</Button>
-			<Button
-				variant={"ghostHeaderLink"}
-				onClick={() => handleNavigate("/auth/login")}
-				className={cn(
-					"min-h-[44px] touch-manipulation",
-					uiStore.isMobile && "w-full justify-center"
-				)}
+				{menu.label}
+				<Caret />
+			</DropdownMenuTrigger>
+			<DropdownMenuContent
+				align={alignEnd ? "end" : "start"}
+				sideOffset={2}
+				className={MENU_CONTENT_CLASS}
 			>
-				<FaSignInAlt />
-				<span>Sign In</span>
-			</Button>
-		</>
-	);
-};
+				{menu.items.map((item, index) =>
+					item === "divider" ? (
+						<DropdownMenuSeparator
+							key={`divider-${index}`}
+							className="my-2 h-0 border-t border-black/[0.175] bg-transparent"
+						/>
+					) : (
+						<DropdownMenuItem key={item.to} asChild className={MENU_ITEM_CLASS}>
+							<Link to={item.to} onClick={onNavigate}>
+								{item.label}
+							</Link>
+						</DropdownMenuItem>
+					)
+				)}
+			</DropdownMenuContent>
+		</DropdownMenu>
+	</li>
+);
 
+/** The fixed green menu bar at the top of every page. */
 const Nav = observer(() => {
+	const { pathname } = useLocation();
 	const uiStore = useUIStore();
-	const navigate = useNavigate();
+	const authStore = useAuthStore();
+	const open = uiStore.isHamburgerMenuOpen;
+	const close = () => uiStore.setHamburgerMenuOpen(false);
+	const isHome = pathname === "/";
+	const user = authStore.user;
 
 	return (
-		<div
-			className={cn(
-				uiStore.isMobile ? "min-h-14" : "h-14",
-				"flex flex-col fb-brand bg-brand text-white",
-				"mobile-padding md:tablet-padding lg:desktop-padding"
-			)}
+		<nav
+			aria-label="Florabase menu"
+			className="fixed inset-x-0 top-0 z-[1030] flex flex-wrap items-center bg-fb-brand py-2 text-fb-light print:hidden"
 		>
-			<nav className={cn("w-full flex justify-between items-center", "h-14")}>
-				{/* Left */}
-				<div className="flex items-center">
+			<div className="container-fb flex flex-wrap items-center justify-between md:flex-nowrap">
+				{isHome ? (
 					<span
-						className="font-semibold text-[20px] cursor-pointer touch-manipulation"
-						onClick={() => navigate("/")}
-						role="button"
-						tabIndex={0}
-						onKeyDown={(e) => {
-							if (e.key === "Enter" || e.key === " ") {
-								navigate("/");
-							}
-						}}
-						aria-label="Go to Florabase homepage"
+						className="mr-4 py-[5px] text-xl leading-[30px] whitespace-nowrap text-white"
+						title="Welcome to Florabase—the Western Australian flora"
+					>
+						<strong>Florabase</strong>
+					</span>
+				) : (
+					<Link
+						to="/"
+						className="mr-4 py-[5px] text-xl leading-[30px] whitespace-nowrap text-white no-underline hover:text-white"
+						aria-label="Return to the Florabase home page"
+						title="Return to the Florabase home page"
 					>
 						Florabase
-					</span>
-					{!uiStore.isMobile && (
-						<div className="ml-2">
-							<LeftMenuItems />
-						</div>
-					)}
-				</div>
-
-				{/* Right */}
-				<div className="flex items-center gap-2">
-					{uiStore.isMobile ? (
-						<Button
-							variant={"ghostHeaderLink"}
-							onClick={() => uiStore.toggleHamburgerMenu()}
-							className="min-h-[44px] min-w-[44px] touch-manipulation p-2"
-							aria-label={
-								uiStore.isHamburgerMenuOpen
-									? "Close navigation menu"
-									: "Open navigation menu"
-							}
-							aria-expanded={uiStore.isHamburgerMenuOpen}
-							aria-controls="mobile-navigation-menu"
-						>
-							{!uiStore.isHamburgerMenuOpen ? (
-								<RxHamburgerMenu className="size-6" />
-							) : (
-								<ImCross className="size-6" />
-							)}
-						</Button>
-					) : (
-						<>
-							{/* <ThemeToggle /> */}
-							<RightMenuItems />
-						</>
-					)}
-				</div>
-			</nav>
-
-			{/* Mobile menu with smooth animation */}
-			<div
-				id="mobile-navigation-menu"
-				className={cn(
-					"overflow-hidden transition-all duration-300 ease-in-out",
-					uiStore.isHamburgerMenuOpen
-						? "max-h-96 opacity-100"
-						: "max-h-0 opacity-0"
+					</Link>
 				)}
-				aria-hidden={!uiStore.isHamburgerMenuOpen}
-			>
-				<div className="flex flex-col items-center w-full py-4 gap-2">
-					<div className="flex flex-col items-center gap-2 w-full">
-						<LeftMenuItems />
-					</div>
-					<div className="flex flex-col items-center gap-2 w-full mt-4 pt-4 border-t border-white/20">
-						<RightMenuItems />
-					</div>
+				<button
+					type="button"
+					className="rounded-fb border border-white/10 bg-transparent px-3 py-1 text-xl leading-none text-white/55 md:hidden"
+					aria-expanded={open}
+					aria-controls="menubar"
+					onClick={() => uiStore.setHamburgerMenuOpen(!open)}
+				>
+					<span className="sr-only">Toggle navigation</span>
+					<FaBars aria-hidden className="inline-block" />
+				</button>
+				<div
+					id="menubar"
+					className={cn(
+						"w-full grow basis-full items-center md:flex md:w-auto md:basis-auto",
+						open ? "block" : "hidden"
+					)}
+				>
+					<ul className="mb-0 flex list-none flex-col pl-0 md:mr-auto md:flex-row">
+						{MENUS.map((menu, index) => (
+							<Dropdown
+								key={index}
+								menu={menu}
+								active={isInSection(pathname, menu.sections)}
+								onNavigate={close}
+							/>
+						))}
+						<li className="pb-0">
+							<Link
+								to="/help"
+								onClick={close}
+								className={cn(
+									LINK_CLASS,
+									isInSection(pathname, ["/help"]) && ACTIVE_CLASS
+								)}
+							>
+								Help
+							</Link>
+						</li>
+					</ul>
+					<ul className="mb-0 flex list-none flex-col pl-0 md:flex-row">
+						{user ? (
+							<Dropdown
+								alignEnd
+								active={isInSection(pathname, ["/account", "/admin"])}
+								onNavigate={close}
+								menu={{
+									label: (
+										<>
+											Welcome <strong>{user.username}</strong>
+										</>
+									),
+									items: [
+										{
+											label: (
+												<>
+													<FaRightFromBracket
+														aria-hidden
+														className="mr-1 inline-block"
+													/>{" "}
+													Sign out
+												</>
+											),
+											to: "/signout",
+										},
+										{ label: "Account", to: "/account" },
+										...(authStore.isManager
+											? ([
+													"divider",
+													{ label: "Manage Users", to: "/admin/users" },
+												] as const)
+											: []),
+										...(authStore.isAdmin
+											? [{ label: "Developer Documentation", to: "/docs" }]
+											: []),
+									],
+								}}
+							/>
+						) : (
+							<>
+								<li className="pb-0">
+									<Link
+										to="/auth/sign-up"
+										onClick={close}
+										className={cn(
+											LINK_CLASS,
+											isInSection(pathname, ["/auth/sign-up"]) && ACTIVE_CLASS
+										)}
+									>
+										Sign Up
+									</Link>
+								</li>
+								<li className="pb-0">
+									<Link
+										to="/auth/login"
+										onClick={close}
+										className={cn(
+											LINK_CLASS,
+											isInSection(pathname, ["/auth/login"]) && ACTIVE_CLASS
+										)}
+									>
+										<FaRightToBracket
+											aria-hidden
+											className="mr-1 inline-block align-[-0.125em]"
+										/>{" "}
+										Sign in
+									</Link>
+								</li>
+							</>
+						)}
+					</ul>
 				</div>
 			</div>
-		</div>
+		</nav>
 	);
 });
 

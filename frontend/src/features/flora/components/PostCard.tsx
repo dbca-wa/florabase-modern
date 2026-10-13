@@ -1,57 +1,51 @@
-import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import type { InFocusPost } from "@/shared/types";
-import { Button } from "@/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardTitle,
-	CardFooter,
-} from "@/shared/components/ui/card";
+import { SafeHtml } from "@/shared/components/SafeHtml";
+import { formatShortDate } from "@/shared/utils/date-format.utils";
 
-// Placeholder shown when a post has no feature image, keeping card heights even.
-const PLACEHOLDER_IMAGE =
-	"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlPC90ZXh0Pjwvc3ZnPg==";
-
-const formatDisplayDate = (isoDate: string): string => {
-	const date = new Date(isoDate);
-	if (Number.isNaN(date.getTime())) return isoDate;
-	return date.toLocaleDateString("en-AU", {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-	});
-};
-
-/** Summary card for a single In Focus feature post. */
-export const PostCard = ({ post }: { post: InFocusPost }) => {
-	const navigate = useNavigate();
-
-	return (
-		<Card className="h-full p-0 border-0 gap-0 relative flex flex-col">
+/** Summary card for one In Focus post. */
+export const PostCard = ({ post }: { post: InFocusPost }) => (
+	<div className="mb-4 flex min-w-0 flex-col rounded-fb-lg border border-black/[0.176] bg-white break-words text-fb-body">
+		{post.feature_image ? (
 			<img
-				src={post.feature_image ?? PLACEHOLDER_IMAGE}
-				alt={post.feature_image ? post.title : ""}
-				className="w-full h-100 object-cover rounded-t-lg"
+				src={post.feature_image}
+				className="w-full rounded-t-[calc(0.2rem-1px)]"
+				alt="Post feature image"
 			/>
-			<CardContent className="p-6 border-b border-gray-200 flex-1">
-				<CardTitle className="text-xl mb-2">{post.title}</CardTitle>
-				{post.subtitle && (
-					<h4 className="text-lg text-gray-600 mb-3">{post.subtitle}</h4>
-				)}
-				{post.excerpt && <p className="text-gray-700 mb-4">{post.excerpt}</p>}
-				<Button
-					onClick={() => navigate(`/in-focus/${post.id}`)}
-					variant="link"
-					className="touch-manipulation p-0 underline"
-				>
-					Read
-				</Button>
-			</CardContent>
-			<CardFooter className="text-sm text-gray-500 bg-[#F9F9F9]">
-				{formatDisplayDate(post.published_date)}
-			</CardFooter>
-		</Card>
-	);
-};
+		) : (
+			<div
+				aria-hidden
+				className="h-64 w-full rounded-t-[calc(0.2rem-1px)] bg-fb-secondary-lighter"
+			/>
+		)}
+		<div className="flex-auto p-4">
+			<SafeHtml
+				as="h2"
+				inline
+				html={post.title}
+				className="mt-0 mb-2 text-[calc(1.25833rem+0.09996vw)] text-fb-body xl:text-[1.3333rem]"
+			/>
+			{post.subtitle && (
+				<SafeHtml
+					as="p"
+					inline
+					html={post.subtitle}
+					className="-mt-1 mb-2 font-heading text-xl/[1.2] font-medium text-fb-secondary"
+				/>
+			)}
+			{post.excerpt && <SafeHtml as="p" inline html={post.excerpt} />}
+			<Link to={`/in-focus/${post.id}`}>Read</Link>
+			{post.updated_at && (
+				<small className="text-[87.5%] font-light">
+					<br />
+					Updated: <span>{formatShortDate(post.updated_at)}</span>
+				</small>
+			)}
+		</div>
+		<div className="flex justify-between rounded-b-[calc(0.2rem-1px)] border-t border-black/[0.176] bg-[rgba(33,37,41,0.03)] px-4 py-2 text-[87.5%] text-[#6c757d]">
+			<span>{formatShortDate(post.published_at)}</span>
+		</div>
+	</div>
+);
 
 export default PostCard;

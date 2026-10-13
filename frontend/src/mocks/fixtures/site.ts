@@ -1,0 +1,27 @@
+import type { SiteNotice } from "@/shared/types";
+
+/** Notices as configured for the live site, including a past one. */
+export const siteNotices: SiteNotice[] = [
+	{
+		title: "Database Upgrade Notice",
+		content:
+			"Florabase will be offline for an hour on Monday, 23 November 2026 from 2 PM (AWST) due to a database upgrade. This upgrade will keep our infrastructure up-to-date and stable. We will post additional notices here during and after the work, and we thank you for your patience.",
+		start: "2026-11-19T16:00:00+08:00",
+		end: "2026-11-23T15:00:00+08:00",
+	},
+	{
+		title: "Service Notice",
+		content:
+			"The Western Australian Herbarium’s collections management system and census were set to read-only mode on 1 October 2025. Taxonomic updates published since this time are not being reflected in Florabase, herbarium collections, or Western Australia’s taxonomic names census (Nomos). Conservation listings displayed on Florabase may also be out of date. Please refer to DBCA’s Threatened species and communities webpage for the most recent Threatened and Priority Flora List, noting that recent taxonomic updates are similarly not included. Our database migration is moving to a staging phase. We thank you for your patience as we ensure the integrity of our biodiversity data, develop new workflows, and train staff to use the new systems. Please reach out to us if you have any questions or concerns.",
+		start: "2025-10-01T12:00:00+08:00",
+		end: "2027-02-01T12:00:00+08:00",
+	},
+];
+
+/** The notices in effect at a given time, in configured order. */
+export const activeNotices = (now: Date = new Date()): SiteNotice[] =>
+	siteNotices.filter(
+		(notice) =>
+			new Date(notice.start) <= now &&
+			(notice.end === null || now < new Date(notice.end))
+	);

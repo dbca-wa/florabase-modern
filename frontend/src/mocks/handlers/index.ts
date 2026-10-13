@@ -4,6 +4,7 @@ import { nuytsiaHandlers } from "./nuytsia.handlers";
 import { floraHandlers } from "./flora.handlers";
 import { authHandlers } from "./auth.handlers";
 import { miscHandlers } from "./misc.handlers";
+import { siteHandlers } from "./site.handlers";
 
 export const handlers = [
 	...authHandlers,
@@ -12,6 +13,7 @@ export const handlers = [
 	...nuytsiaHandlers,
 	...floraHandlers,
 	...miscHandlers,
+	...siteHandlers,
 ];
 
 export { setMockUser } from "./auth.handlers";

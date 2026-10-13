@@ -1,34 +1,25 @@
-import { Separator } from "@/shared/components/ui/separator";
+import type { InFocusListParams } from "@/shared/types";
 import { useInFocusPosts } from "../hooks/useInFocus";
 import { PostCard } from "./PostCard";
 
-// Landing-page feed of the most recent In Focus posts. Ordering is left to the
-// backend, which returns posts newest first.
-export const LatestPosts = () => {
-	const { data, isLoading, isError } = useInFocusPosts();
+/** Grid of In Focus post cards, one to three columns wide. Newest first. */
+export const LatestPosts = ({ params }: { params?: InFocusListParams }) => {
+	const { data, isLoading, isError } = useInFocusPosts(params);
+	if (isLoading) return <p className="text-fb-muted">Loading posts…</p>;
+	if (isError)
+		return (
+			<p className="text-fb-muted">Posts could not be loaded right now.</p>
+		);
 	const posts = data?.results ?? [];
+	if (posts.length === 0) return null;
 
 	return (
-		<div>
-			<div className="pb-12 pt-8">
-				<Separator />
-			</div>
-
-			{isLoading && <p className="text-muted-foreground">Loading posts…</p>}
-
-			{isError && (
-				<p className="text-muted-foreground">
-					Posts could not be loaded right now.
-				</p>
-			)}
-
-			{!isLoading && !isError && (
-				<div className="flex flex-col gap-8 md:grid md:grid-cols-2 xl:grid-cols-3">
-					{posts.map((post) => (
-						<PostCard key={post.id} post={post} />
-					))}
+		<div className="-mx-3 grid grid-cols-1 items-start md:grid-cols-2 xl:grid-cols-3">
+			{posts.map((post) => (
+				<div key={post.id} className="px-3">
+					<PostCard post={post} />
 				</div>
-			)}
+			))}
 		</div>
 	);
 };

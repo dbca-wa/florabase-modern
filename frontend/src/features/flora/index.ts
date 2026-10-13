@@ -9,9 +9,11 @@ export {
 export {
 	useInFocusPosts,
 	useInFocusPost,
+	useInFocusTags,
 	inFocusKeys,
 } from "./hooks/useInFocus";
 export { useProjects, useProject, projectKeys } from "./hooks/useProjects";
 
 export { PostCard } from "./components/PostCard";
 export { LatestPosts } from "./components/LatestPosts";
+export { InFocusTags } from "./components/InFocusTags";

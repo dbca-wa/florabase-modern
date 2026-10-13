@@ -27,7 +27,7 @@ export class UIStore extends BaseStore<UIStoreState> {
 	constructor() {
 		super({
 			isMobile: window.innerWidth <= 767, // Initial mobile detection
-			theme: "dark",
+			theme: "light",
 			hamburgerMenuOpen: false,
 			hamburgerMenuCollapsed: false,
 			loading: false,
@@ -126,13 +126,8 @@ export class UIStore extends BaseStore<UIStoreState> {
 
 	private initFromStorage() {
 		try {
-			// Use the new storage config keys
-			const storedTheme = storage.getItem<Theme>(STORAGE_CONFIG.KEYS.THEME);
-			if (storedTheme) {
-				runInAction(() => {
-					this.state.theme = storedTheme;
-				});
-			}
+			// The site has a single light theme until a dark theme is designed,
+			// so a previously stored theme is not restored.
 
 			// For now, keep the loader key until you add it to config
 			const storedLoader = storage.getItem<Loader>("florabase_loader");
