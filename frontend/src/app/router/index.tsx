@@ -214,6 +214,10 @@ export const router = createBrowserRouter([
 						element: <SearchNameResultPage />,
 					},
 					{
+						path: "search/quick",
+						element: <SearchNameResultPage />,
+					},
+					{
 						path: "search/current/:id?",
 						element: <SearchCurrentPage />,
 					},
@@ -223,6 +227,10 @@ export const router = createBrowserRouter([
 					// Our Flora pages
 					{
 						path: "in-focus",
+						element: <FloraInFocusPage />,
+					},
+					{
+						path: "in-focus/tag/:tag",
 						element: <FloraInFocusPage />,
 					},
 					{
