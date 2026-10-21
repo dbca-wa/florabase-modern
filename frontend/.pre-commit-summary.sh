@@ -54,7 +54,7 @@ run_check() {
 
 # Run TypeScript type checking (critical)
 if command -v bun &> /dev/null; then
-    run_check "TypeScript (type checking)" "bun run tsc --noEmit" "true"
+    run_check "TypeScript (type checking)" "bun run typecheck" "true"
 else
     echo -e "${YELLOW}Bun not found, skipping TypeScript check${NC}"
     echo ""

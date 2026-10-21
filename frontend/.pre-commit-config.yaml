@@ -44,7 +44,7 @@ repos:
     hooks:
       - id: typescript
         name: TypeScript type checking
-        entry: bash -c 'bun run tsc --noEmit'
+        entry: bash -c 'bun run typecheck'
         language: system
         types: [ts, tsx]
         pass_filenames: false
