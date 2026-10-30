@@ -54,12 +54,8 @@ const PROTECTED_ROUTES = [
 	"/account-password",
 ];
 
-const ADMIN_ROUTES = [
-	"/admin/pending-registration",
-	"/admin/renewals",
-	"/admin/search-users",
-	"/admin/users",
-];
+// Every page under /admin requires a manager or administrator.
+const ADMIN_ROUTES = ["/admin"];
 
 // Helper function to check if route is public
 const isPublicRoute = (pathname: string): boolean => {
