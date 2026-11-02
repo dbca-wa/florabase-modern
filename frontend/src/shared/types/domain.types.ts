@@ -131,6 +131,10 @@ export interface Description {
 	phenology: string | null;
 	soil_type: string | null;
 	body: string | null;
+	/** Who last updated the short description, shown under it. */
+	updated_by?: string | null;
+	/** When the short description was last updated (ISO date). */
+	updated_on?: string | null;
 }
 
 /** A distribution statement entry, tied to an area/layer code. */

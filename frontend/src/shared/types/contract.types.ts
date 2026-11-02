@@ -137,6 +137,18 @@ export interface MapPoint {
 	count: number;
 }
 
+/** A specimen location on a species map, one point per collection. */
+export interface MapFeature {
+	type: "Feature";
+	properties: { id: string };
+	geometry: { type: "Point"; coordinates: [number, number] };
+}
+
+export interface MapFeatureCollection {
+	type: "FeatureCollection";
+	features: MapFeature[];
+}
+
 /** Aggregated taxon profile combining a name with its related content. */
 export interface TaxonProfile {
 	name: Name;
