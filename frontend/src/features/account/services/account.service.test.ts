@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { setMockUser } from "@/mocks/handlers";
 import { accountService } from "./account.service";
 
 describe("accountService", () => {
+	beforeEach(() => setMockUser("taplow.jed"));
+	afterEach(() => setMockUser(null));
 	it("returns the current account", async () => {
 		const account = await accountService.get();
 		expect(account).toHaveProperty("username");

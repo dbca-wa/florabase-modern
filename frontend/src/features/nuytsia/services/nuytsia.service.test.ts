@@ -24,7 +24,7 @@ describe("nuytsiaService", () => {
 	it("returns a paged list of issues", async () => {
 		const page = await nuytsiaService.getIssues();
 		expect(page.count).toBe(nuytsiaIssues.length);
-		expect(page.results.length).toBe(nuytsiaIssues.length);
+		expect(page.results.length).toBe(page.page_size);
 	});
 
 	it("returns an issue with its articles", async () => {
@@ -56,12 +56,12 @@ describe("nuytsiaService", () => {
 	});
 
 	it("searches articles by term", async () => {
-		const page = await nuytsiaService.searchArticles({ search: "Banksia" });
+		const page = await nuytsiaService.searchArticles({ search: "Acacia" });
 		expect(page.count).toBeGreaterThan(0);
 		page.results.forEach((article) => {
 			expect(
 				`${article.title} ${article.abstract ?? ""}`.toLowerCase()
-			).toContain("banksia");
+			).toContain("acacia");
 		});
 	});
 });

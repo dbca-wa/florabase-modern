@@ -40,7 +40,35 @@ export interface Name {
 	has_map: boolean;
 	has_photo: boolean;
 	parent_id: number | null;
+	/** Census rank identifier (10 kingdom, 140 family, 180 genus, 220 species). */
+	rank_id: number;
+	/** Census rank label, such as "Family" or "Subspecies". */
+	rank_name: string;
+	/** Name parts as stored in the census, used to italicise scientific names. */
+	name1: string | null;
+	name2: string | null;
+	rank3: string | null;
+	name3: string | null;
+	rank4: string | null;
+	name4: string | null;
+	/** Census naturalised status: A alien, N native, U uncertain, M mixed. */
+	naturalised_status: NaturalisedStatus;
+	/** Commonwealth (EPBC) and IUCN listing codes. */
+	epbc_code: string | null;
+	iucn_code: string | null;
+	/** The family the name belongs to, for names below family rank. */
+	family_id: number | null;
+	/** Broad group code, such as DICOT, MONOCOT, FERN, MOSS. */
+	supra_code: string | null;
+	/** Phrase-name or manuscript-name text, where the name is informal. */
+	informal: string | null;
+	/** Place of publication, such as "Fl. Austral. 5: 12 (1870)". */
+	reference: string | null;
+	/** Year of publication, if known. */
+	published_year: number | null;
 }
+/** Census naturalised status codes. */
+export type NaturalisedStatus = "A" | "N" | "U" | "M" | null;
 
 /** How precisely a specimen's coordinates may be shown. */
 export type CoordinateSensitivity = "public" | "restricted";
@@ -48,7 +76,7 @@ export type CoordinateSensitivity = "public" | "restricted";
 /** A WA Herbarium specimen record. */
 export interface Specimen {
 	id: number;
-	name_id: number;
+	name_id: number | null;
 	name: string;
 	collector: string | null;
 	collector_number: string | null;
@@ -60,11 +88,42 @@ export interface Specimen {
 	sensitivity: CoordinateSensitivity;
 	type_status: string | null;
 	project_code: string | null;
+	/** Herbarium record basis, such as "PreservedSpecimen". */
+	record_basis: string | null;
+	higher_taxon: string | null;
+	gathering_date_end: string | null;
+	text_gathering_date: string | null;
+	near_named_place: string | null;
+	state: string | null;
+	country_name: string | null;
+	vegetation: string | null;
+	biotope_text: string | null;
+	frequency: string | null;
+	notes: string | null;
+	datum: string | null;
+	/** Census conservation code of the identified name, if any. */
+	conservation_code: ConservationCode;
+	is_alien: boolean;
+	/**
+	 * Whether the viewer may see the locality text and precise coordinates.
+	 * When false those fields are null and only the nearest named place shows.
+	 */
+	can_see_detailed_locality: boolean;
+	identifier: string | null;
+	identification_date: string | null;
+	acquired_from: string | null;
+	duplicates_distributed_to: string | null;
 }
 
 /** Descriptive-catalogue profile content for a taxon. */
 export interface Description {
 	name_id: number;
+	perennation: string | null;
+	life_form: string | null;
+	comments: string | null;
+	phenology_full: string | null;
+	/** Literature the description draws on. May contain inline HTML. */
+	references: string | null;
 	habit: string | null;
 	habitat: string | null;
 	height: string | null;
@@ -79,6 +138,41 @@ export interface Distribution {
 	name_id: number;
 	area_code: string;
 	area_name: string;
+	/** Area layer: IBRA region, IBRA_SUB subregion, IMCRA or LGA. */
+	layer_code: AreaLayer;
+	entry_count: number;
+}
+export type AreaLayer = "IBRA" | "IBRA_SUB" | "IMCRA" | "LGA";
+
+/** Cross-reference types used by the census to link names. */
+export type XRefType =
+	"ISY" | "TSY" | "NSY" | "OGV" | "CON" | "ERR" | "MIS" | "EXC" | "FOR";
+
+/** A link from an old (non-current) name to the name that replaces it. */
+export interface XRef {
+	id: number;
+	xref_type: XRefType;
+	comments: string | null;
+	old_name: Name;
+	new_name: Name | null;
+}
+
+/** A photograph of a taxon, served from the image store. */
+export interface ProfilePhoto {
+	id: number;
+	name_id: number;
+	title: string;
+	url: string;
+	credit: string;
+}
+
+/** An interactive or printable identification key attached to a taxon. */
+export interface ProfileKey {
+	id: number;
+	name_id: number;
+	project_code: string;
+	title: string;
+	filename: string;
 }
 
 /** A synonymy / cross-reference link between names. */
@@ -89,7 +183,7 @@ export interface NameCrossReference {
 	relationship: "synonym" | "basionym" | "misapplied";
 }
 
-/** A taxonomic literature reference linked to a name. */
+/** A taxonomic literature reference linked to a name. Not exposed yet. */
 export interface TaxLitReference {
 	id: number;
 	name_id: number;
@@ -103,26 +197,42 @@ export interface NuytsiaVolume {
 	id: number;
 	number: number;
 	year: number;
+	title: string | null;
+	published_date: string | null;
+	is_completed: boolean;
+	is_special: boolean;
+	doi: string | null;
 }
-
 export interface NuytsiaIssue {
 	id: number;
 	volume_id: number;
+	/** Volume number the issue belongs to. */
+	volume: number;
 	number: number;
 	published_date: string | null;
+	doi: string | null;
 }
-
 export interface NuytsiaArticle {
 	id: number;
 	issue_id: number;
+	volume: number;
+	part: number;
 	title: string;
+	/** Title with inline HTML, such as italic scientific names. */
+	title_html: string;
 	authors: string[];
+	author_ids: number[];
 	page_start: number | null;
 	page_end: number | null;
+	article_type: string | null;
 	abstract: string | null;
+	published_date: string | null;
+	doi: string | null;
+	bhl_url: string | null;
+	file_size: number | null;
 	pdf_url: string | null;
+	name_ids: number[];
 }
-
 export interface NuytsiaAuthor {
 	id: number;
 	name: string;
@@ -186,6 +296,43 @@ export interface FloraStatistics {
 	conservation_taxa: number;
 }
 
+/** A statistic type with its definition, for the statistics table. */
+export interface StatisticType {
+	id: string;
+	name: string;
+	description: string;
+	order: number;
+}
+
+/** A column group in the statistics table, such as Monocotyledons ("Mo"). */
+export interface StatisticCategory {
+	id: string;
+	name: string;
+	/** Short heading used in the table header. */
+	code: string;
+	order: number;
+}
+
+/** One count within a row; value is null where no calculation was made. */
+export interface StatisticEntry {
+	cid: string;
+	value: number | null;
+}
+
+/** One row of the statistics table: a statistic and its count per category. */
+export interface StatisticRow {
+	id: string;
+	entries: StatisticEntry[];
+}
+
+/** The statistics table for one year. */
+export interface StatisticsYear {
+	year: number;
+	types: StatisticType[];
+	categories: StatisticCategory[];
+	data: StatisticRow[];
+}
+
 // Users and roles ---------------------------------------------------------
 
 /** Legacy Florabase permission roles. */
@@ -213,6 +360,40 @@ export interface AccountUser {
 	last_name: string | null;
 	roles: Role[];
 	subscription: Subscription | null;
+	/** Whether the account may sign in. */
+	is_enabled: boolean;
+	/** Group accounts are held by an organisation rather than a person. */
+	is_group: boolean;
+	group_name: string | null;
+	/** The role the person asked for when signing up. */
+	requested_role: Role | null;
+	signed_up_on: string | null;
+	last_seen_on: string | null;
+	/** Set once an administrator has reviewed the requested role. */
+	role_reviewed_on: string | null;
+	telephone: string | null;
+	address: UserAddress | null;
+	emails: UserEmail[];
+	/** Renewal date and fee for paying accounts. */
+	renew_on: string | null;
+	renew_amount: number | null;
+}
+
+export interface UserAddress {
+	street1: string | null;
+	street2: string | null;
+	suburb: string | null;
+	state: string | null;
+	postal_code: string | null;
+	country: string | null;
+}
+
+export interface UserEmail {
+	id: number;
+	email_address: string;
+	is_primary: boolean;
+	/** Null until the address has been confirmed by link. */
+	confirmed_on: string | null;
 }
 
 /**

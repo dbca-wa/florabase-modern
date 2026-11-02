@@ -16,6 +16,9 @@ export const setMockUser = (username: string | null): void => {
 		: null;
 };
 
+/** The account the mock currently treats as signed in, or null. */
+export const currentMockUser = (): AccountUser | null => activeUser;
+
 export const authHandlers = [
 	http.get(url(ENDPOINTS.AUTH.ME), () => {
 		if (!activeUser) {

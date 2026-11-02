@@ -5,10 +5,10 @@ import { setMockUser } from "@/mocks/handlers";
 describe("authService", () => {
 	it("logs in a known user", async () => {
 		const user = await authService.login({
-			username: "admin",
+			username: "quincey.otto",
 			password: "secret",
 		});
-		expect(user.username).toBe("admin");
+		expect(user.username).toBe("quincey.otto");
 		expect(user.roles).toContain("admin");
 	});
 
@@ -19,9 +19,9 @@ describe("authService", () => {
 	});
 
 	it("returns the current user when signed in", async () => {
-		setMockUser("botanist");
+		setMockUser("taplow.jed");
 		const user = await authService.getCurrentUser();
-		expect(user?.username).toBe("botanist");
+		expect(user?.username).toBe("taplow.jed");
 	});
 
 	it("returns null-ish (401) when anonymous", async () => {
@@ -29,6 +29,6 @@ describe("authService", () => {
 		await expect(authService.getCurrentUser()).rejects.toMatchObject({
 			status: 401,
 		});
-		setMockUser("botanist");
+		setMockUser("taplow.jed");
 	});
 });

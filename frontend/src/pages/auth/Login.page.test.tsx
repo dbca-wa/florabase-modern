@@ -32,7 +32,7 @@ describe("LoginPage", () => {
 		rootStore.authStore.reset();
 		renderPage();
 
-		await userEvent.type(screen.getByLabelText(/username/i), "admin");
+		await userEvent.type(screen.getByLabelText(/username/i), "quincey.otto");
 		await userEvent.type(screen.getByLabelText(/password/i), "secret");
 		await userEvent.click(screen.getByRole("button", { name: /sign in/i }));
 

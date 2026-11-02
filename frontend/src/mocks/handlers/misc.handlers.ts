@@ -1,7 +1,39 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import { mockUsers } from "../fixtures/users";
-import { paginate, readPageParams } from "../helpers";
+import type { AccountUser, Role } from "@/shared/types";
+import { notFound, paginate, readPageParams, requireRole } from "../helpers";
+import { tokenise } from "../search";
+import { currentMockUser } from "./auth.handlers";
+
+const ADMIN_ROLES: Role[] = ["manager", "admin"];
+const ACCOUNT_ROLES: Role[] = ["user", "specimen_basic", "specimen"];
+
+/** The name an account sorts by: the group name, or the surname. */
+const surnameKey = (user: AccountUser): string =>
+	(user.is_group ? user.group_name : user.last_name) ?? "";
+
+const sortByName = (users: AccountUser[]): AccountUser[] =>
+	[...users].sort((a, b) =>
+		`${surnameKey(a)} ${a.first_name ?? ""}`.localeCompare(
+			`${surnameKey(b)} ${b.first_name ?? ""}`,
+			"en-AU"
+		)
+	);
+
+const userFields = (user: AccountUser): string[] =>
+	[
+		user.username,
+		user.first_name,
+		user.last_name,
+		user.group_name,
+		user.telephone,
+		user.address?.suburb,
+		user.address?.state,
+		user.address?.postal_code,
+		user.address?.country,
+		...user.emails.map((e) => e.email_address),
+	].filter((v): v is string => Boolean(v));
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 
@@ -50,9 +82,11 @@ export const miscHandlers = [
 	),
 
 	// Account
-	http.get(url(ENDPOINTS.ACCOUNT.DETAIL), () =>
-		HttpResponse.json(mockUsers[0])
-	),
+	http.get(url(ENDPOINTS.ACCOUNT.DETAIL), () => {
+		const denied = requireRole(ACCOUNT_ROLES);
+		if (denied) return denied;
+		return HttpResponse.json(currentMockUser());
+	}),
 	http.post(url(ENDPOINTS.ACCOUNT.EMAIL), () =>
 		HttpResponse.json(
 			{ detail: "Confirmation email sent to the new address." },
@@ -63,28 +97,87 @@ export const miscHandlers = [
 		HttpResponse.json({ detail: "Password updated." })
 	),
 
-	// Admin
-	http.get(url(ENDPOINTS.ADMIN.USERS), ({ request }) => {
-		const { page, pageSize } = readPageParams(new URL(request.url));
-		return HttpResponse.json(paginate(mockUsers, page, pageSize));
+	// Admin: managers and administrators only.
+	http.get(url(ENDPOINTS.ADMIN.USER_LETTERS), () => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const letters = new Set(mockUsers.map((u) => surnameKey(u).charAt(0)));
+		return HttpResponse.json([...letters].sort());
 	}),
-	http.get(url("/admin/users/:id"), ({ params }) => {
+	http.get(url(ENDPOINTS.ADMIN.USER_SEARCH), ({ request }) => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const requestUrl = new URL(request.url);
+		const { page, pageSize } = readPageParams(requestUrl);
+		const q = requestUrl.searchParams.get("q");
+		const found = sortByName(
+			mockUsers.filter((u) =>
+				tokenise(q).every((token) =>
+					userFields(u).some((field) =>
+						field.toLowerCase().includes(token.toLowerCase())
+					)
+				)
+			)
+		);
+		return HttpResponse.json(paginate(found, page, pageSize));
+	}),
+	http.get(url(ENDPOINTS.ADMIN.USERS), ({ request }) => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const requestUrl = new URL(request.url);
+		const { page, pageSize } = readPageParams(requestUrl);
+		const letter = requestUrl.searchParams.get("letter")?.toLowerCase();
+		const found = sortByName(
+			mockUsers.filter(
+				(u) => !letter || surnameKey(u).toLowerCase().startsWith(letter)
+			)
+		);
+		return HttpResponse.json(paginate(found, page, pageSize));
+	}),
+	http.post(url("/admin/users/:id/toggle-disabled"), ({ params }) => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
 		const user = mockUsers.find((u) => u.id === Number(params.id));
-		if (!user) {
-			return HttpResponse.json({ detail: "User not found" }, { status: 404 });
-		}
+		if (!user) return notFound("User");
+		user.is_enabled = !user.is_enabled;
 		return HttpResponse.json(user);
 	}),
-	http.get(url(ENDPOINTS.ADMIN.PENDING_REGISTRATIONS), () =>
-		HttpResponse.json(paginate([mockUsers[0]], 1, 20))
-	),
-	http.get(url(ENDPOINTS.ADMIN.RENEWALS), () =>
-		HttpResponse.json(
-			paginate(
-				mockUsers.filter((u) => u.subscription),
-				1,
-				20
+	http.get(url("/admin/users/:id"), ({ params }) => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const user = mockUsers.find((u) => u.id === Number(params.id));
+		return user ? HttpResponse.json(user) : notFound("User");
+	}),
+	// Confirmed sign-ups that asked for specimen access and are not yet reviewed.
+	http.get(url(ENDPOINTS.ADMIN.PENDING_REGISTRATIONS), () => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const pending = sortByName(
+			mockUsers.filter(
+				(u) =>
+					(u.requested_role === "specimen" ||
+						u.requested_role === "specimen_basic") &&
+					u.role_reviewed_on === null &&
+					u.emails.some((e) => e.confirmed_on !== null)
 			)
-		)
-	),
+		);
+		return HttpResponse.json(paginate(pending, 1, 20));
+	}),
+	// Paying, enabled accounts whose renewal falls within the next month.
+	http.get(url(ENDPOINTS.ADMIN.RENEWALS), () => {
+		const denied = requireRole(ADMIN_ROLES);
+		if (denied) return denied;
+		const horizon = new Date();
+		horizon.setMonth(horizon.getMonth() + 1);
+		const due = mockUsers
+			.filter(
+				(u) =>
+					u.renew_on !== null &&
+					u.renew_amount !== null &&
+					u.is_enabled &&
+					new Date(u.renew_on) < horizon
+			)
+			.sort((a, b) => (a.renew_on ?? "").localeCompare(b.renew_on ?? ""));
+		return HttpResponse.json(paginate(due, 1, 20));
+	}),
 ];

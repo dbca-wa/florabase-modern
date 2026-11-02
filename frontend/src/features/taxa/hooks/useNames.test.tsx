@@ -15,12 +15,15 @@ describe("useNameSearch", () => {
 	});
 
 	it("passes filters through to the request", async () => {
-		const { result } = renderHook(() => useNameSearch({ search: "Banksia" }), {
-			wrapper: withQueryClient(),
-		});
+		const { result } = renderHook(
+			() => useNameSearch({ search: "Xanthorrhoea" }),
+			{
+				wrapper: withQueryClient(),
+			}
+		);
 
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
-		expect(result.current.data?.count).toBe(1);
-		expect(result.current.data?.results[0].genus).toBe("Banksia");
+		expect(result.current.data?.count).toBe(9);
+		expect(result.current.data?.results[0].genus).toBe("Xanthorrhoea");
 	});
 });

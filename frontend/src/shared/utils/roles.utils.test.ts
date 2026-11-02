@@ -20,6 +20,18 @@ const make = (
 	last_name: null,
 	roles,
 	subscription: sub ?? null,
+	is_enabled: true,
+	is_group: false,
+	group_name: null,
+	requested_role: null,
+	signed_up_on: null,
+	last_seen_on: null,
+	role_reviewed_on: null,
+	telephone: null,
+	address: null,
+	emails: [],
+	renew_on: null,
+	renew_amount: null,
 });
 
 describe("role helpers", () => {

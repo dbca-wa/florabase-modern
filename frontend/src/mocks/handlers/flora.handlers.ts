@@ -2,7 +2,8 @@ import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import { floraStatistics } from "../fixtures/flora";
 import { inFocusPosts, inFocusTags } from "../fixtures/in-focus";
-import { paginate, readPageParams } from "../helpers";
+import { statisticsYears } from "../fixtures/statistics";
+import { notFound, paginate, readPageParams } from "../helpers";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 
@@ -32,4 +33,11 @@ export const floraHandlers = [
 	http.get(url(ENDPOINTS.STATISTICS.SUMMARY), () =>
 		HttpResponse.json(floraStatistics)
 	),
+	http.get(url(ENDPOINTS.STATISTICS.YEARS), () =>
+		HttpResponse.json(statisticsYears.map((s) => s.year).sort())
+	),
+	http.get(url("/statistics/:year"), ({ params }) => {
+		const table = statisticsYears.find((s) => s.year === Number(params.year));
+		return table ? HttpResponse.json(table) : notFound("Statistics");
+	}),
 ];

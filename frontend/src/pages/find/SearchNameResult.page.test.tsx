@@ -20,18 +20,18 @@ const renderPage = (initialUrl: string) => {
 
 describe("SearchNameResult page", () => {
 	it("renders a matching fixture name from the search query", async () => {
-		renderPage("/search/name?search=Banksia");
+		renderPage("/search/name?search=Xanthorrhoea");
 
 		await waitFor(() =>
-			expect(screen.getAllByText(/menziesii/).length).toBeGreaterThan(0)
+			expect(screen.getAllByText(/preissii/).length).toBeGreaterThan(0)
 		);
 	});
 
 	it("has no detectable accessibility violations", async () => {
-		const { container } = renderPage("/search/name?search=Banksia");
+		const { container } = renderPage("/search/name?search=Xanthorrhoea");
 
 		await waitFor(() =>
-			expect(screen.getAllByText(/menziesii/).length).toBeGreaterThan(0)
+			expect(screen.getAllByText(/preissii/).length).toBeGreaterThan(0)
 		);
 
 		const results = await axe(container);

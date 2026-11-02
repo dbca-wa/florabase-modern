@@ -5,6 +5,10 @@
 
 import type {
 	Name,
+	XRef,
+	ProfilePhoto,
+	ProfileKey,
+	StatisticsYear,
 	Specimen,
 	NuytsiaIssue,
 	NuytsiaArticle,
@@ -41,18 +45,96 @@ export interface InFocusListParams extends ListParams {
 
 /** Advanced name-search parameters. */
 export interface NameSearchParams extends ListParams {
+	/** Quick search: whitespace-separated tokens, each matched against the name fields. */
+	q?: string;
 	family?: string;
 	genus?: string;
 	species?: string;
+	infraspecies?: string;
+	informal?: string;
 	author?: string;
+	reference?: string;
+	name_id?: number | string;
 	vernacular?: string;
+	/** Census code, or "*" for any conservation code. */
 	conservation_code?: string;
+	habit?: string;
+	habitat?: string;
+	soil_type?: string;
+	flower_colour?: string;
+	/** Flowering month number (1 to 12). */
+	phenology?: number | string;
+	/** "yes" or "no". */
+	is_current?: string;
 	current_only?: boolean;
+	/** Comma-separated naturalised status codes, for example "A,N". */
+	origin?: string;
+	/** "yes" or "no". */
+	photo_exists?: string;
+	/** Broad group code; "ANGIO" means dicots and monocots. */
+	supra_code?: string;
+	/** Comma-separated area codes the taxon must occur in. */
+	features?: string;
+	/** How multiple features combine: "union" (any) or "intersection" (all). */
+	op?: "union" | "intersection";
+}
+export interface SpecimenSearchParams extends ListParams {
+	name_id?: number | string;
+	specimen_id?: number | string;
+	genus?: string;
+	species?: string;
+	infraspecies?: string;
+	collector?: string;
+	collector_number?: string;
+	locality?: string;
+	state?: string;
+	acquired_from?: string;
+	duplicates_to?: string;
 }
 
-export interface SpecimenSearchParams extends ListParams {
-	name_id?: number;
-	collector?: string;
+/** A page of names plus the family and genus names above them. */
+export interface NameSearchResponse extends Paginated<Name> {
+	/** Ancestors (family to genus rank) of the names on this page. */
+	parents: Name[];
+}
+
+/** A name with the names directly beneath it, for the family browse tree. */
+export interface NameChildren {
+	name: Name;
+	children: Name[];
+}
+
+/** A name with the cross-references that link it to current and old names. */
+export interface NameCurrency {
+	name: Name;
+	cross_references: XRef[];
+}
+
+/** A code with its display label, for select lists and the codes help page. */
+export interface CodeOption {
+	code: string;
+	label: string;
+}
+
+export interface NamePhotos {
+	name: Name;
+	photos: ProfilePhoto[];
+}
+
+export interface NameKeys {
+	name: Name;
+	keys: ProfileKey[];
+}
+
+/** Years for which flora statistics are published, oldest first. */
+export type StatisticsYearsResponse = number[];
+export type StatisticsYearResponse = StatisticsYear;
+
+/** A map point: rounded location and the number of specimens there. */
+export interface MapPoint {
+	lat: number;
+	lng: number;
+	count: number;
 }
 
 /** Aggregated taxon profile combining a name with its related content. */
@@ -61,6 +143,14 @@ export interface TaxonProfile {
 	description: Description | null;
 	distribution: Distribution[];
 	specimen_count: number;
+	/** Family, genus and any other ancestors, highest rank first. */
+	breadcrumbs: Name[];
+	photos: ProfilePhoto[];
+	keys: ProfileKey[];
+	/** Cross-references where this name is the old or the new name. */
+	cross_references: XRef[];
+	/** Weed note HTML, for names covered by the weed project. */
+	weed_note: string | null;
 }
 
 export type NameListResponse = Paginated<Name>;
@@ -73,11 +163,24 @@ export interface NuytsiaHome {
 	current_issue: NuytsiaIssue | null;
 	volumes: NuytsiaVolume[];
 }
-
 /** An issue paired with the articles it contains. */
 export interface NuytsiaIssueDetail {
 	issue: NuytsiaIssue;
+	volume: NuytsiaVolume;
 	articles: NuytsiaArticle[];
+}
+/** A volume with its issues and their articles. */
+export interface NuytsiaVolumeDetail {
+	volume: NuytsiaVolume;
+	issues: NuytsiaIssueDetail[];
+}
+/** Article search parameters. */
+export interface NuytsiaSearchParams extends ListParams {
+	title?: string;
+	author?: string;
+	volume?: number | string;
+	year?: number | string;
+	type?: string;
 }
 
 export type NuytsiaAuthorsResponse = NuytsiaAuthor[];
@@ -103,3 +206,44 @@ export interface ForgotPasswordRequest {
 }
 
 export type CurrentUserResponse = AccountUser | null;
+
+/** Admin user search parameters. */
+export interface AdminUserListParams extends ListParams {
+	/** First letter of the surname. */
+	letter?: string;
+	role?: string;
+}
+
+/** Change to a user's roles or status made by an administrator. */
+export interface AdminUserUpdateRequest {
+	first_name?: string;
+	last_name?: string;
+	email?: string;
+	roles?: AccountUser["roles"];
+	is_disabled?: boolean;
+}
+
+/** Forgotten-password steps. */
+export interface PasswordResetRequest {
+	email: string;
+}
+export interface PasswordResetConfirmRequest {
+	token: string;
+	password: string;
+}
+
+/** Email address confirmation after sign-up. */
+export interface SignUpConfirmRequest {
+	token: string;
+}
+
+/** Fields shared by the help forms (contact, mail and fix name). */
+export interface HelpMessageRequest {
+	name: string;
+	email: string;
+	message: string;
+	name_id?: number;
+}
+
+/** A field-keyed validation error body (HTTP 400). */
+export type FieldErrors = Record<string, string[]>;
