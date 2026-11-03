@@ -4,6 +4,7 @@ export {
 	scientificNameText,
 	type NameSegment,
 } from "./name-format.utils";
+export { formatCensusName, censusNameText } from "./census-name.utils";
 export {
 	hasRole,
 	hasAnyRole,

@@ -10,6 +10,7 @@ import type { Name } from "@/shared/types";
 export interface NameSegment {
 	text: string;
 	italic: boolean;
+	bold?: boolean;
 }
 
 const ITALIC_RANKS: ReadonlySet<Name["rank"]> = new Set([
