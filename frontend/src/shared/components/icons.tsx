@@ -40,3 +40,46 @@ export const SquareQuestionIcon = (props: IconProps) => {
 		</svg>
 	);
 };
+
+/** The outline of a square drawn as dashes, for "nothing to show" buttons. */
+export const SquareDashedIcon = (props: IconProps) => (
+	<svg viewBox="0 0 448 512" fill="none" aria-hidden {...props}>
+		<rect
+			x="40"
+			y="72"
+			width="368"
+			height="368"
+			rx="40"
+			stroke="currentColor"
+			strokeWidth="48"
+			strokeDasharray="72 52"
+		/>
+	</svg>
+);
+
+/** A solid square with a conservation code, such as T or P1, cut out of it. */
+export const SquareCodeIcon = ({
+	code,
+	...props
+}: IconProps & { code: string }) => {
+	const maskId = useId();
+	return (
+		<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden {...props}>
+			<mask id={maskId}>
+				<path d={SQUARE} fill="white" />
+				<text
+					x="224"
+					y="340"
+					fill="black"
+					fontFamily="sans-serif"
+					fontSize={code.length > 1 ? 200 : 260}
+					fontWeight="700"
+					textAnchor="middle"
+				>
+					{code}
+				</text>
+			</mask>
+			<path d={SQUARE} mask={`url(#${maskId})`} />
+		</svg>
+	);
+};
