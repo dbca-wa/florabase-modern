@@ -245,14 +245,11 @@ export const namesHandlers = [
 		return HttpResponse.json(paginate(current, page, pageSize));
 	}),
 
-	http.get(url(ENDPOINTS.NAMES.FAMILY_LETTERS), () => {
-		const letters = new Set(
-			names
-				.filter((name) => name.family)
-				.map((name) => (name.family as string).charAt(0).toUpperCase())
-		);
-		return HttpResponse.json([...letters].sort());
-	}),
+	// The full census has families for every letter, so the navigation lists
+	// them all even though the sample covers only some.
+	http.get(url(ENDPOINTS.NAMES.FAMILY_LETTERS), () =>
+		HttpResponse.json([..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"])
+	),
 
 	http.get(url(ENDPOINTS.NAMES.FAMILIES), ({ request }) => {
 		const letter = new URL(request.url).searchParams.get("letter") ?? "a";
@@ -291,7 +288,7 @@ export const namesHandlers = [
 	http.get(url("/names/:id/children"), ({ params }) => {
 		const name = nameById.get(Number(params.id));
 		if (!name) return notFound("Name");
-		const children = names.filter((n) => n.parent_id === name.id);
+		const children = sortNames(names.filter((n) => n.parent_id === name.id));
 		const body: NameChildren = { name, children };
 		return HttpResponse.json(body);
 	}),

@@ -113,12 +113,12 @@ describe("mock API", () => {
 	});
 
 	describe("family browsing", () => {
-		it("lists the letters that have families", async () => {
+		it("lists every letter, as the full census has families for each", async () => {
 			const letters = await apiClient.get<string[]>(
 				ENDPOINTS.NAMES.FAMILY_LETTERS
 			);
-			expect(letters).toContain("Z");
-			expect(letters).not.toContain("Q");
+			expect(letters).toHaveLength(26);
+			expect(letters[0]).toBe("A");
 			expect(letters).toEqual([...letters].sort());
 		});
 
