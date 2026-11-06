@@ -40,6 +40,22 @@ describe("namesService", () => {
 		expect(Array.isArray(profile.photos)).toBe(true);
 		expect(Array.isArray(profile.cross_references)).toBe(true);
 	});
+	it("fetches families by letter and a family's genera", async () => {
+		const families = await namesService.getFamilies("z");
+		expect(families.map((f) => f.name1)).toEqual(["Zamiaceae"]);
+		const { name, children } = await namesService.getChildren(22735);
+		expect(name.id).toBe(22735);
+		expect(children.every((c) => c.parent_id === 22735)).toBe(true);
+	});
+	it("fetches photos and map data for a name", async () => {
+		const { photos } = await namesService.getPhotos(85);
+		expect(photos.length).toBeGreaterThan(0);
+		const features = await namesService.getMapFeatures(85);
+		expect(features.type).toBe("FeatureCollection");
+		expect(features.features.length).toBeGreaterThan(0);
+		const points = await namesService.getMapPoints(22735);
+		expect(points.every((p) => p.count > 0)).toBe(true);
+	});
 	it("rejects an unknown id with a 404", async () => {
 		await expect(namesService.getById(9999999)).rejects.toMatchObject({
 			status: 404,

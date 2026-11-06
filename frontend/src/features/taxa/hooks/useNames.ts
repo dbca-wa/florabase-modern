@@ -16,9 +16,19 @@ export const namesKeys = {
 	detail: (id: string | number) => [...namesKeys.details(), id] as const,
 	profiles: () => [...namesKeys.all, "profile"] as const,
 	profile: (id: string | number) => [...namesKeys.profiles(), id] as const,
+	familyLetters: () => [...namesKeys.all, "family-letters"] as const,
+	families: (letter: string) => [...namesKeys.all, "families", letter] as const,
+	children: (id: string | number) =>
+		[...namesKeys.all, "children", id] as const,
+	photos: (id: string | number) => [...namesKeys.all, "photos", id] as const,
+	mapFeatures: (id: string | number) =>
+		[...namesKeys.all, "map-features", id] as const,
+	mapPoints: (id: string | number) =>
+		[...namesKeys.all, "map-points", id] as const,
 };
 
 const FIVE_MINUTES = 5 * 60 * 1000;
+const TEN_MINUTES = 10 * 60 * 1000;
 
 /** Search names against the advanced-search filters. */
 export const useNameSearch = (params: NameSearchParams) =>
@@ -51,5 +61,61 @@ export const useTaxonProfile = (id: string | number | undefined) =>
 		queryKey: namesKeys.profile(id ?? ""),
 		queryFn: () => namesService.getProfile(id as string | number),
 		enabled: !!id,
+		staleTime: FIVE_MINUTES,
+	});
+
+/** Letters that start at least one family name. */
+export const useFamilyLetters = () =>
+	useQuery({
+		queryKey: namesKeys.familyLetters(),
+		queryFn: () => namesService.getFamilyLetters(),
+		staleTime: TEN_MINUTES,
+	});
+
+/** Families beginning with a letter. */
+export const useFamilies = (letter: string | undefined) =>
+	useQuery({
+		queryKey: namesKeys.families(letter ?? ""),
+		queryFn: () => namesService.getFamilies(letter as string),
+		enabled: !!letter,
+		staleTime: TEN_MINUTES,
+	});
+
+/** A name and the names directly beneath it. */
+export const useNameChildren = (id: string | number | undefined) =>
+	useQuery({
+		queryKey: namesKeys.children(id ?? ""),
+		queryFn: () => namesService.getChildren(id as string | number),
+		enabled: !!id,
+		staleTime: TEN_MINUTES,
+	});
+
+/** A name and its photographs. */
+export const useNamePhotos = (id: string | number | undefined) =>
+	useQuery({
+		queryKey: namesKeys.photos(id ?? ""),
+		queryFn: () => namesService.getPhotos(id as string | number),
+		enabled: !!id,
+		staleTime: FIVE_MINUTES,
+	});
+
+/** Specimen points for a species map. */
+export const useMapFeatures = (
+	id: string | number | undefined,
+	enabled = true
+) =>
+	useQuery({
+		queryKey: namesKeys.mapFeatures(id ?? ""),
+		queryFn: () => namesService.getMapFeatures(id as string | number),
+		enabled: !!id && enabled,
+		staleTime: FIVE_MINUTES,
+	});
+
+/** Weighted specimen points for a genus or higher map. */
+export const useMapPoints = (id: string | number | undefined, enabled = true) =>
+	useQuery({
+		queryKey: namesKeys.mapPoints(id ?? ""),
+		queryFn: () => namesService.getMapPoints(id as string | number),
+		enabled: !!id && enabled,
 		staleTime: FIVE_MINUTES,
 	});
