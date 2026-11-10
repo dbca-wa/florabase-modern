@@ -2,6 +2,7 @@ import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import type {
 	CodeOption,
+	Description,
 	Name,
 	NameChildren,
 	NameCurrency,
@@ -221,6 +222,13 @@ const crossReferencesFor = (id: number): XRef[] =>
 			];
 		});
 
+// The sample leaves out who compiled each description, so every description
+// is credited to the same made-up compiler.
+const describedBy = (description: Description | undefined) =>
+	description
+		? { ...description, updated_by: "Jed Taplow", updated_on: "2001-03-15" }
+		: null;
+
 export const namesHandlers = [
 	http.get(url(ENDPOINTS.NAMES.SEARCH), ({ request }) => {
 		const requestUrl = new URL(request.url);
@@ -328,7 +336,7 @@ export const namesHandlers = [
 		if (!name) return notFound("Name");
 		const profile: TaxonProfile = {
 			name,
-			description: descriptions.find((d) => d.name_id === id) ?? null,
+			description: describedBy(descriptions.find((d) => d.name_id === id)),
 			distribution: distributions.filter((d) => d.name_id === id),
 			specimen_count: specimenRecords.filter((s) => s.name_id === id).length,
 			breadcrumbs: ancestorsOf(name),
