@@ -38,9 +38,23 @@ export { ResultPageNav } from "./components/ResultPageNav";
 export { RareStatusNote } from "./components/RareStatusNote";
 export { CensusName } from "./components/CensusName";
 export {
+	TaxonProfileView,
+	ProfileBreadcrumb,
+	ProfileTitle,
+} from "./components/TaxonProfile";
+export { DistributionMap } from "./components/DistributionMap";
+export { PhotoFigures } from "./components/PhotoFigures";
+export {
 	buildLetterNav,
 	hierarchyNav,
 	toolbarButtons,
 	specimenLink,
 	type PageNav,
 } from "./utils/browse.utils";
+export {
+	conservationCodeLabel,
+	briefDescription,
+	distributionText,
+	formatLgaName,
+	profileBreadcrumb,
+} from "./utils/profile.utils";
