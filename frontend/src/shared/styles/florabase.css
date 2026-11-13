@@ -176,6 +176,9 @@
 	dl {
 		margin-top: 0;
 		margin-bottom: 1rem;
+	}
+	ol,
+	ul {
 		padding-left: 2rem;
 	}
 	li {
@@ -334,6 +337,105 @@
 	}
 }
 
+/*
+ * Form controls in the original site's Bootstrap style: text inputs, selects,
+ * checkboxes and radios. The is-valid class marks a field that was submitted
+ * and accepted.
+ */
+@layer components {
+	.fb-input,
+	.fb-select {
+		display: block;
+		width: 100%;
+		padding: 0.375rem 0.75rem;
+		font-size: 1rem;
+		font-weight: 400;
+		line-height: 1.5;
+		color: #212529;
+		background-color: #fff;
+		background-clip: padding-box;
+		border: 1px solid var(--color-fb-border);
+		border-radius: var(--radius-fb);
+		appearance: none;
+		transition:
+			border-color 0.15s ease-in-out,
+			box-shadow 0.15s ease-in-out;
+		&:focus {
+			border-color: #9fc2f2;
+			outline: 0;
+			box-shadow: 0 0 0 0.25rem rgba(63, 132, 229, 0.25);
+		}
+	}
+	.fb-select {
+		--fb-chevron: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+		padding-right: 2.25rem;
+		background-image: var(--fb-chevron);
+		background-repeat: no-repeat;
+		background-position: right 0.75rem center;
+		background-size: 16px 12px;
+	}
+	.fb-input.is-valid,
+	.fb-select.is-valid {
+		--fb-tick: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%233abb56' d='M2.3 6.73.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e");
+		border-color: var(--color-fb-success);
+		&:focus {
+			box-shadow: 0 0 0 0.25rem rgba(58, 187, 86, 0.25);
+		}
+	}
+	.fb-input.is-valid {
+		padding-right: calc(1.5em + 0.75rem);
+		background-image: var(--fb-tick);
+		background-repeat: no-repeat;
+		background-position: right calc(0.375em + 0.1875rem) center;
+		background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+	}
+	.fb-select.is-valid {
+		padding-right: 4.125rem;
+		background-image: var(--fb-chevron), var(--fb-tick);
+		background-position:
+			right 0.75rem center,
+			center right 2.25rem;
+		background-size:
+			16px 12px,
+			calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+	}
+	.fb-check {
+		--fb-checked: none;
+		flex-shrink: 0;
+		width: 1em;
+		height: 1em;
+		margin-top: 0.25em;
+		vertical-align: top;
+		appearance: none;
+		background-color: #fff;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: contain;
+		border: 1px solid rgba(0, 0, 0, 0.25);
+		print-color-adjust: exact;
+		&[type="checkbox"] {
+			--fb-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+			border-radius: 0.25em;
+		}
+		&[type="radio"] {
+			--fb-mark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e");
+			border-radius: 50%;
+		}
+		&:focus {
+			border-color: #9fc2f2;
+			outline: 0;
+			box-shadow: 0 0 0 0.25rem rgba(63, 132, 229, 0.25);
+		}
+		&:checked {
+			background-color: var(--color-fb-primary);
+			background-image: var(--fb-mark);
+			border-color: var(--color-fb-primary);
+		}
+		&.is-valid {
+			border-color: var(--color-fb-success);
+		}
+	}
+}
 @media print {
 	html {
 		background-color: transparent;
