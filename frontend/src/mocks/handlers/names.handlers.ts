@@ -62,6 +62,18 @@ export const SUPRA_CODE_OPTIONS: CodeOption[] = [
 	{ code: "SLIMEMOULD", label: "Slime Moulds" },
 ];
 
+const BEARD_PROVINCES: [string, CodeOption][] = [
+	[
+		"BEARD_ER",
+		{ code: "BEARD_ER", label: "Eremaean Province", group: "BEARD" },
+	],
+	["BEARD_N", { code: "BEARD_N", label: "Northern Province", group: "BEARD" }],
+	[
+		"BEARD_SW",
+		{ code: "BEARD_SW", label: "South-West Province", group: "BEARD" },
+	],
+];
+
 /** Census codes are stored as "1" to "4"; the contract exposes "P1" to "P4". */
 const toCensusCode = (name: Name): string | null =>
 	name.conservation_code ? name.conservation_code.replace("P", "") : null;
@@ -177,7 +189,7 @@ const advancedSearch = (params: URLSearchParams): Name[] => {
 		if (areaCodes.length > 0) {
 			const own = distributions
 				.filter((a) => a.name_id === name.id)
-				.map((a) => a.area_code);
+				.map((a) => `${a.layer_code}_${a.area_code}`);
 			checks.push(
 				union
 					? areaCodes.some((c) => own.includes(c))
@@ -279,14 +291,14 @@ export const namesHandlers = [
 		HttpResponse.json(SUPRA_CODE_OPTIONS)
 	),
 	http.get(url(ENDPOINTS.NAMES.AREAS), () => {
-		const unique = new Map<string, CodeOption>();
+		const unique = new Map<string, CodeOption>(BEARD_PROVINCES);
 		for (const area of distributions) {
-			if (area.layer_code === "IBRA" || area.layer_code === "IMCRA") {
-				unique.set(area.area_code, {
-					code: area.area_code,
-					label: area.area_name,
-				});
-			}
+			const code = `${area.layer_code}_${area.area_code}`;
+			unique.set(code, {
+				code,
+				label: area.area_name,
+				group: area.layer_code,
+			});
 		}
 		return HttpResponse.json(
 			[...unique.values()].sort((a, b) => a.label.localeCompare(b.label))
@@ -306,6 +318,7 @@ export const namesHandlers = [
 		if (!name) return notFound("Name");
 		const body: NameCurrency = {
 			name,
+			comments: null,
 			cross_references: crossReferencesFor(name.id),
 		};
 		return HttpResponse.json(body);

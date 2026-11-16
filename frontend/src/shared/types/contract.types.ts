@@ -73,7 +73,7 @@ export interface NameSearchParams extends ListParams {
 	photo_exists?: string;
 	/** Broad group code; "ANGIO" means dicots and monocots. */
 	supra_code?: string;
-	/** Comma-separated area codes the taxon must occur in. */
+	/** Comma-separated areas, as layer and area code (IBRA_AVW), the taxon must occur in. */
 	features?: string;
 	/** How multiple features combine: "union" (any) or "intersection" (all). */
 	op?: "union" | "intersection";
@@ -107,6 +107,8 @@ export interface NameChildren {
 /** A name with the cross-references that link it to current and old names. */
 export interface NameCurrency {
 	name: Name;
+	/** The curator's note on the name, if any. */
+	comments: string | null;
 	cross_references: XRef[];
 }
 
@@ -114,6 +116,8 @@ export interface NameCurrency {
 export interface CodeOption {
 	code: string;
 	label: string;
+	/** The group the option belongs to, such as an area layer. */
+	group?: string;
 }
 
 export interface NamePhotos {

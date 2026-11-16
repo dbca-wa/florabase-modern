@@ -20,11 +20,9 @@ const SEARCH_TIP =
  * the quick name search.
  */
 const HeaderSearch = () => {
-	const { pathname, search } = useLocation();
+	const { pathname } = useLocation();
 	const navigate = useNavigate();
-	const current =
-		pathname === "/search/quick" ? new URLSearchParams(search).get("q") : null;
-	const [query, setQuery] = useState(current ?? "");
+	const [query, setQuery] = useState("");
 
 	const submit = (event: FormEvent) => {
 		event.preventDefault();
