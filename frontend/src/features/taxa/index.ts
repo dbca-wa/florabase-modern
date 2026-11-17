@@ -10,6 +10,8 @@ export {
 	useTaxonProfile,
 	useFamilyLetters,
 	useFamilies,
+	useAreas,
+	useNameCurrency,
 	useNameChildren,
 	useNamePhotos,
 	useMapFeatures,
@@ -21,17 +23,17 @@ export {
 	useSpecimen,
 	specimensKeys,
 } from "./hooks/useSpecimens";
-
 export {
 	advancedSearchSchema,
 	advancedSearchDefaults,
-	searchValuesToParams,
-	paramsToSearchParams,
+	isEmptySearch,
+	pageFromParams,
+	searchValuesFromParams,
 	type AdvancedSearchInput,
 	type AdvancedSearchOutput,
 } from "./schemas/search.schema";
-
-export type { AdvancedSearchValues } from "./types";
+export { AdvancedSearch, QuickSearch } from "./components/NameSearch";
+export { NameCurrency } from "./components/NameCurrency";
 export { FamiliesByLetter, FamilyGenera } from "./components/FamilyBrowse";
 export { NameResultTable } from "./components/NameResultTable";
 export { ResultPageNav } from "./components/ResultPageNav";

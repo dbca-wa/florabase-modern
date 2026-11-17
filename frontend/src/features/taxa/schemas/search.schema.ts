@@ -1,91 +1,101 @@
 import { z } from "zod";
-import type { NameSearchParams } from "@/shared/types";
+import { MAX_AREAS } from "../utils/search.constants";
 
-// Validation and normalisation for the advanced name-search form.
-//
-// Every field is optional: an empty form is a valid (broad) search. Text fields
-// are trimmed so stray whitespace never leaks into the query string.
-
-const optionalText = z
+// The advanced name search keeps the original site's query string, so existing
+// links and bookmarks keep working: /search/advanced?genus=acacia&conscode=T.
+// Every field is optional; a search with no terms is rejected by
+// isEmptySearch rather than by the schema.
+const text = z
 	.string()
 	.trim()
 	.optional()
 	.transform((value) => value ?? "");
 
 export const advancedSearchSchema = z.object({
-	search: optionalText,
-	family: optionalText,
-	genus: optionalText,
-	species: optionalText,
-	infraspecies: optionalText,
-	author: optionalText,
-	vernacular: optionalText,
-	conservation_code: optionalText,
-	current_only: z.boolean().default(false),
+	scode: text,
+	family: text,
+	genus: text,
+	species: text,
+	infrasp: text,
+	author: text,
+	common: text,
+	origin: z.array(z.enum(["n", "m", "a", "u"])).default([]),
+	conscode: text,
+	current: z.enum(["", "yes", "no"]).default(""),
+	ms: text,
+	id: z
+		.string()
+		.trim()
+		.regex(/^\d{0,6}$/)
+		.optional()
+		.transform((value) => value ?? ""),
+	reference: text,
+	photo: z.enum(["", "yes", "no"]).default(""),
+	colour: text,
+	fltime: text,
+	habitat: text,
+	habit: text,
+	soiltype: text,
+	f: z.array(z.string().min(1)).max(MAX_AREAS).default([]),
+	op: z.enum(["intersect", "union"]).default("intersect"),
 });
 
 export type AdvancedSearchInput = z.input<typeof advancedSearchSchema>;
 export type AdvancedSearchOutput = z.output<typeof advancedSearchSchema>;
 
-/** Default values for the form; matches the schema shape. */
 export const advancedSearchDefaults: AdvancedSearchOutput = {
-	search: "",
+	scode: "",
 	family: "",
 	genus: "",
 	species: "",
-	infraspecies: "",
+	infrasp: "",
 	author: "",
-	vernacular: "",
-	conservation_code: "",
-	current_only: false,
+	common: "",
+	origin: [],
+	conscode: "",
+	current: "",
+	ms: "",
+	id: "",
+	reference: "",
+	photo: "",
+	colour: "",
+	fltime: "",
+	habitat: "",
+	habit: "",
+	soiltype: "",
+	f: [],
+	op: "intersect",
 };
 
-/** Build URL search params from validated form values, dropping empty fields. */
-export const searchValuesToParams = (
-	values: AdvancedSearchOutput
-): URLSearchParams => {
-	const params = new URLSearchParams();
-	const append = (key: string, value: string) => {
-		if (value) params.set(key, value);
-	};
+const LIST_KEYS = ["origin", "f"] as const;
 
-	append("search", values.search);
-	append("family", values.family);
-	append("genus", values.genus);
-	append("species", values.species);
-	append("infraspecies", values.infraspecies);
-	append("author", values.author);
-	append("vernacular", values.vernacular);
-	append("conservation_code", values.conservation_code);
-	if (values.current_only) params.set("current_only", "true");
-
-	return params;
-};
-
-/** Read a NameSearchParams object back out of URL search params. */
-export const paramsToSearchParams = (
-	source: URLSearchParams
-): NameSearchParams => {
-	const params: NameSearchParams = {};
-	const text = (key: keyof NameSearchParams) => {
-		const value = source.get(key as string);
-		if (value) {
-			(params[key] as string) = value;
+/** Reads the form values from a query string, accepting `f[]` and `f` alike. */
+export const searchValuesFromParams = (source: URLSearchParams): unknown => {
+	const raw: Record<string, string | string[]> = {};
+	for (const key of Object.keys(advancedSearchDefaults)) {
+		if ((LIST_KEYS as readonly string[]).includes(key)) {
+			raw[key] = [...source.getAll(`${key}[]`), ...source.getAll(key)].filter(
+				Boolean
+			);
+		} else {
+			const value = source.get(key);
+			if (value !== null) raw[key] = value;
 		}
-	};
-
-	text("search");
-	text("family");
-	text("genus");
-	text("species");
-	text("author");
-	text("vernacular");
-	text("conservation_code");
-	if (source.get("current_only") === "true") {
-		params.current_only = true;
 	}
-	const page = Number(source.get("page"));
-	if (page > 0) params.page = page;
+	return raw;
+};
 
-	return params;
+/** Whether no search term at all has been entered. The operation does not count. */
+export const isEmptySearch = (values: AdvancedSearchOutput): boolean =>
+	Object.entries(values).every(([key, value]) =>
+		key === "op" ? true : Array.isArray(value) ? value.length === 0 : !value
+	);
+
+/** The page number in a query string, or null when it is not a positive whole number. */
+export const pageFromParams = (source: URLSearchParams): number | null => {
+	const value = source.get("page");
+	if (value === null) return 1;
+	return /^\d+$/.test(value) && Number(value) > 0 && Number(value) <= 50_000
+		? Number(value)
+		: null;
 };

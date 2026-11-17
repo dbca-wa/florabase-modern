@@ -1,11 +1,14 @@
 import { apiClient, ENDPOINTS } from "@/shared/services/api";
 import type {
+	CodeOption,
 	MapFeatureCollection,
 	MapPoint,
 	Name,
 	NameChildren,
+	NameCurrency,
 	NamePhotos,
 	NameSearchParams,
+	NameSearchResponse,
 	Paginated,
 	TaxonProfile,
 } from "@/shared/types";
@@ -15,8 +18,8 @@ import type {
 
 export const namesService = {
 	/** Search names with optional name and descriptive filters. */
-	search: (params: NameSearchParams): Promise<Paginated<Name>> =>
-		apiClient.get<Paginated<Name>>(ENDPOINTS.NAMES.SEARCH, { params }),
+	search: (params: NameSearchParams): Promise<NameSearchResponse> =>
+		apiClient.get<NameSearchResponse>(ENDPOINTS.NAMES.SEARCH, { params }),
 
 	/** List currently accepted names only. */
 	getCurrent: (params: NameSearchParams = {}): Promise<Paginated<Name>> =>
@@ -38,10 +41,16 @@ export const namesService = {
 	getFamilies: (letter: string): Promise<Name[]> =>
 		apiClient.get<Name[]>(ENDPOINTS.NAMES.FAMILIES, { params: { letter } }),
 
+	/** The areas a distribution search can filter on, grouped by layer. */
+	getAreas: (): Promise<CodeOption[]> =>
+		apiClient.get<CodeOption[]>(ENDPOINTS.NAMES.AREAS),
 	/** A name together with the names directly beneath it. */
 	getChildren: (id: string | number): Promise<NameChildren> =>
 		apiClient.get<NameChildren>(ENDPOINTS.NAMES.CHILDREN(id)),
 
+	/** A name with the cross-references that say whether and why it is current. */
+	getCurrency: (id: string | number): Promise<NameCurrency> =>
+		apiClient.get<NameCurrency>(ENDPOINTS.NAMES.CURRENCY(id)),
 	/** A name together with its photographs. */
 	getPhotos: (id: string | number): Promise<NamePhotos> =>
 		apiClient.get<NamePhotos>(ENDPOINTS.NAMES.PHOTOS(id)),

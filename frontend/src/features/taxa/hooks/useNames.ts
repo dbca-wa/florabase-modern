@@ -20,6 +20,9 @@ export const namesKeys = {
 	families: (letter: string) => [...namesKeys.all, "families", letter] as const,
 	children: (id: string | number) =>
 		[...namesKeys.all, "children", id] as const,
+	currency: (id: string | number) =>
+		[...namesKeys.all, "currency", id] as const,
+	areas: () => [...namesKeys.all, "areas"] as const,
 	photos: (id: string | number) => [...namesKeys.all, "photos", id] as const,
 	mapFeatures: (id: string | number) =>
 		[...namesKeys.all, "map-features", id] as const,
@@ -81,6 +84,13 @@ export const useFamilies = (letter: string | undefined) =>
 		staleTime: TEN_MINUTES,
 	});
 
+/** Areas for the distribution filter of the advanced search. */
+export const useAreas = () =>
+	useQuery({
+		queryKey: namesKeys.areas(),
+		queryFn: () => namesService.getAreas(),
+		staleTime: TEN_MINUTES,
+	});
 /** A name and the names directly beneath it. */
 export const useNameChildren = (id: string | number | undefined) =>
 	useQuery({
@@ -90,6 +100,14 @@ export const useNameChildren = (id: string | number | undefined) =>
 		staleTime: TEN_MINUTES,
 	});
 
+/** A name with its currency cross-references. */
+export const useNameCurrency = (id: string | number | undefined) =>
+	useQuery({
+		queryKey: namesKeys.currency(id ?? ""),
+		queryFn: () => namesService.getCurrency(id as string | number),
+		enabled: !!id,
+		staleTime: FIVE_MINUTES,
+	});
 /** A name and its photographs. */
 export const useNamePhotos = (id: string | number | undefined) =>
 	useQuery({

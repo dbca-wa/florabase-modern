@@ -106,7 +106,7 @@ const buttonIcon = (button: ToolbarButton, name: Name) => {
 };
 
 const GROUP_BUTTON =
-	"block rounded-none border-0 px-[0.8125rem] py-[0.4375rem] leading-6 no-underline transition-colors duration-150 focus-visible:z-[1] focus-visible:shadow-[0_0_0_0.25rem_rgba(63,132,229,0.5)] focus-visible:outline-none";
+	"block flex-auto rounded-none border-0 px-[0.8125rem] py-[0.4375rem] leading-6 no-underline transition-colors duration-150 focus-visible:z-[1] focus-visible:shadow-[0_0_0_0.25rem_rgba(63,132,229,0.5)] focus-visible:outline-none";
 
 const Toolbar = ({ name }: { name: Name }) => (
 	<div
@@ -185,7 +185,9 @@ export const NameResultTable = ({
 							<span className="common">{name.vernacular_name} </span>
 						)}
 						{name.reference && (
-							<small className="break-words">{name.reference}</small>
+							<small className="break-words [word-break:break-word]">
+								{name.reference}
+							</small>
 						)}
 					</td>
 					<td>
