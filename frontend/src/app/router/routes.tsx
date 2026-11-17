@@ -252,10 +252,6 @@ export const routes: RouteObject[] = [
 						element: <SearchWAFloraPage />,
 					},
 					{
-						path: "search/name",
-						element: <SearchNameResultPage />,
-					},
-					{
 						path: "search/quick",
 						element: <SearchNameResultPage />,
 					},
