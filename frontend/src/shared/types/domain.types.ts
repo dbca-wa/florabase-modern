@@ -110,6 +110,8 @@ export interface Specimen {
 	 */
 	can_see_detailed_locality: boolean;
 	identifier: string | null;
+	/** How the identifier dealt with the sheet: det., conf., cit., upg. or tss. */
+	identifier_role?: string | null;
 	identification_date: string | null;
 	acquired_from: string | null;
 	duplicates_distributed_to: string | null;
