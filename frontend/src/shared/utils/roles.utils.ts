@@ -30,3 +30,7 @@ export const canViewFullSpecimen = (user: AccountUser | null): boolean => {
 	// If a subscription is present it must be active; absence means role-only access.
 	return user.subscription ? user.subscription.is_active : true;
 };
+
+/** The specimen database is open to holders of either specimen role. */
+export const canSearchSpecimens = (user: AccountUser | null): boolean =>
+	hasAnyRole(user, ["specimen", "specimen_basic"]);

@@ -12,5 +12,6 @@ export {
 	isManager,
 	isPotmEditor,
 	canViewFullSpecimen,
+	canSearchSpecimens,
 } from "./roles.utils";
 export { resolveCoordinates, type DisplayCoordinates } from "./specimen.utils";

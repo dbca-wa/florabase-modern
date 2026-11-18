@@ -6,6 +6,7 @@ import {
 	isManager,
 	isPotmEditor,
 	canViewFullSpecimen,
+	canSearchSpecimens,
 } from "./roles.utils";
 import type { AccountUser, Role } from "@/shared/types";
 
@@ -79,5 +80,14 @@ describe("role helpers", () => {
 		it("is false for anonymous", () => {
 			expect(canViewFullSpecimen(null)).toBe(false);
 		});
+	});
+});
+
+describe("canSearchSpecimens", () => {
+	it("is true for either specimen role and false otherwise", () => {
+		expect(canSearchSpecimens(make(["user", "specimen_basic"]))).toBe(true);
+		expect(canSearchSpecimens(make(["user", "specimen"]))).toBe(true);
+		expect(canSearchSpecimens(make(["user"]))).toBe(false);
+		expect(canSearchSpecimens(null)).toBe(false);
 	});
 });
