@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from "react";
 import { cn } from "@/shared/utils";
-import { SquareExclamationIcon } from "../icons";
+import { SquareExclamationIcon, SquareInfoIcon } from "../icons";
 
 interface WarningAlertProps {
 	children: ReactNode;
 	className?: string;
 	/** "danger" is the red error box used for form problems. */
-	variant?: "warning" | "danger";
+	variant?: "warning" | "danger" | "info";
 	/** A heading above the message. */
 	title?: string;
 	/** Adds a close button that hides the box. */
@@ -19,6 +19,7 @@ const VARIANTS = {
 		"border-fb-notice-border bg-fb-notice-bg text-fb-notice-text [&_a]:font-bold [&_a]:text-inherit",
 	danger:
 		"border-[#e09eac] bg-[#f0cfd6] text-[#470513] [&_a]:font-bold [&_a]:text-inherit",
+	info: "border-[#bed6f6] bg-[#dfeafb] text-[#253d5d] [&_a]:font-bold [&_a]:text-inherit",
 };
 
 /**
@@ -47,7 +48,11 @@ export const WarningAlert = ({
 				className
 			)}
 		>
-			<SquareExclamationIcon className="box-content h-8 w-10 shrink-0 self-stretch pt-4" />
+			{variant === "info" ? (
+				<SquareInfoIcon className="box-content h-8 w-10 shrink-0 self-stretch pt-4" />
+			) : (
+				<SquareExclamationIcon className="box-content h-8 w-10 shrink-0 self-stretch pt-4" />
+			)}
 			<div className="p-4 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
 				{title && (
 					<h4 className="mt-0 mb-6 font-heading text-xl leading-[1.2] font-medium">
