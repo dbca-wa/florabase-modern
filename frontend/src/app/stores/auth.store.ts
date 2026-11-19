@@ -9,6 +9,7 @@ import {
 	hasRole,
 	hasAnyRole,
 	canViewFullSpecimen,
+	canSearchSpecimens,
 } from "@/shared/utils";
 
 export interface LoginCredentials {
@@ -64,6 +65,9 @@ export class AuthStore extends BaseStore<AuthStoreState> {
 
 	get canViewFullSpecimen(): boolean {
 		return canViewFullSpecimen(this.state.user);
+	}
+	get canSearchSpecimens(): boolean {
+		return canSearchSpecimens(this.state.user);
 	}
 
 	get lastError(): string | null {
