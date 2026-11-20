@@ -36,6 +36,8 @@ const viewOf = (record: SpecimenRecord): Specimen => {
 	void _lat;
 	void _lng;
 	const detailed = hasFullAccess() || record.conservation_code === null;
+	// The sample omits how each sheet was identified, so each counts as a determination.
+	specimen.identifier_role ??= "det.";
 	if (detailed) return { ...specimen, can_see_detailed_locality: true };
 	return {
 		...specimen,
