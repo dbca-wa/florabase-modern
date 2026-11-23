@@ -15,10 +15,14 @@ export const specimensKeys = {
 const FIVE_MINUTES = 5 * 60 * 1000;
 
 /** Search specimens against collection and taxonomic filters. */
-export const useSpecimenSearch = (params: SpecimenSearchParams) =>
+export const useSpecimenSearch = (
+	params: SpecimenSearchParams,
+	enabled = true
+) =>
 	useQuery({
 		queryKey: specimensKeys.search(params),
 		queryFn: () => specimensService.search(params),
+		enabled,
 		staleTime: FIVE_MINUTES,
 	});
 
