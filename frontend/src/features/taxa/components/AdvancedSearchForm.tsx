@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { fbButton } from "@/shared/components/ui/custom/fb-button";
 import { cn } from "@/shared/utils";
@@ -17,141 +17,17 @@ import {
 	ORIGIN_OPTIONS,
 	SUPRA_CODE_OPTIONS,
 	YES_NO_OPTIONS,
-	type SearchOption,
 } from "../utils/search.constants";
 import { FeatureSelect } from "./FeatureSelect";
-
-const Row = ({
-	children,
-	className,
-}: {
-	children: ReactNode;
-	className?: string;
-}) => (
-	<div className={cn("-mx-1 -mt-2 flex flex-wrap", className)}>{children}</div>
-);
-
-const Col = ({ width, children }: { width: string; children: ReactNode }) => (
-	<div className={cn("mt-2 w-full flex-none px-1", width)}>{children}</div>
-);
-
-const Legend = ({ children }: { children: ReactNode }) => (
-	<legend className="float-left mb-2 w-full p-0 text-[calc(1.275rem+0.3vw)] leading-normal xl:text-2xl">
-		{children}
-	</legend>
-);
-
-const Label = ({
-	htmlFor,
-	children,
-}: {
-	htmlFor: string;
-	children: string;
-}) => (
-	<label htmlFor={htmlFor} className="mb-2 inline-block">
-		{children}
-	</label>
-);
-
-interface FieldProps {
-	id: string;
-	label: string;
-	width: string;
-	title?: string;
-	valid: boolean;
-	defaultValue: string;
-}
-
-const TextField = ({
-	id,
-	label,
-	width,
-	title,
-	valid,
-	defaultValue,
-	type = "text",
-}: FieldProps & { type?: "text" | "number" }) => (
-	<Col width={width}>
-		<Label htmlFor={id}>{label}</Label>
-		<input
-			type={type}
-			id={id}
-			name={id}
-			defaultValue={defaultValue}
-			title={title}
-			{...(type === "number" ? { min: 1, max: 100000, step: 1 } : {})}
-			className={cn("fb-input", valid && "is-valid")}
-		/>
-	</Col>
-);
-
-const SelectField = ({
-	id,
-	label,
-	width,
-	title,
-	valid,
-	defaultValue,
-	options,
-}: FieldProps & { options: SearchOption[] }) => (
-	<Col width={width}>
-		<Label htmlFor={id}>{label}</Label>
-		<select
-			id={id}
-			name={id}
-			defaultValue={defaultValue}
-			title={title}
-			className={cn("fb-select", valid && "is-valid")}
-		>
-			<option value=""></option>
-			{options.map((option, index) => (
-				<option key={`${option.value}-${index}`} value={option.value}>
-					{option.label}
-				</option>
-			))}
-		</select>
-	</Col>
-);
-
-const CheckItem = ({
-	id,
-	name,
-	type,
-	value,
-	checked,
-	valid,
-	describedBy,
-	label,
-	children,
-}: {
-	id: string;
-	name: string;
-	type: "checkbox" | "radio";
-	value: string;
-	checked: boolean;
-	valid: boolean;
-	describedBy?: string;
-	/** Accessible name when the visible label is an image. */
-	label?: string;
-	children: ReactNode;
-}) => (
-	<div className="relative mr-4 mb-0.5 inline-block pl-6">
-		<input
-			type={type}
-			id={id}
-			name={name}
-			value={value}
-			defaultChecked={checked}
-			aria-describedby={describedBy}
-			aria-label={label}
-			className={cn("fb-check float-left -ml-6", valid && "is-valid")}
-		/>
-		<label htmlFor={id}>{children}</label>
-	</div>
-);
-
-const SM_2 = "sm:w-1/6";
-const SM_10 = "sm:w-5/6";
+import {
+	CheckItem,
+	Legend,
+	Row,
+	SM_10,
+	SM_2,
+	SelectField,
+	TextField,
+} from "./form-controls";
 
 interface AdvancedSearchFormProps {
 	values: AdvancedSearchOutput;

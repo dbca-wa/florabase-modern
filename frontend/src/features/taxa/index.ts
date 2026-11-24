@@ -34,6 +34,8 @@ export {
 } from "./schemas/search.schema";
 export { AdvancedSearch, QuickSearch } from "./components/NameSearch";
 export { NameCurrency } from "./components/NameCurrency";
+export { SpecimenSearch } from "./components/SpecimenSearch";
+export { specimenPageFromParams } from "./schemas/specimen-search.schema";
 export { FamiliesByLetter, FamilyGenera } from "./components/FamilyBrowse";
 export { NameResultTable } from "./components/NameResultTable";
 export { ResultPageNav } from "./components/ResultPageNav";
