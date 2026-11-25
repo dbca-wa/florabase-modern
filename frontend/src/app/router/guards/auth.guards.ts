@@ -101,6 +101,9 @@ const isProtectedRoute = (pathname: string): boolean => {
 	});
 };
 
+// The specimen database needs a specimen role on top of signing in.
+const isSpecimenRoute = (pathname: string): boolean =>
+	pathname === "/search/specimen" || pathname.startsWith("/search/specimen/");
 // Helper route to check if route is admin only
 const isAdminRoute = (pathname: string): boolean => {
 	// Check exact matches first
@@ -158,6 +161,9 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 		if (!authStore.isAuthenticated) {
 			const returnTo = encodeURIComponent(pathname + url.search);
 			return redirect(`/auth/login?returnTo=${returnTo}`);
+		}
+		if (isSpecimenRoute(pathname) && !authStore.canSearchSpecimens) {
+			return redirect("/403");
 		}
 		return null;
 	}
