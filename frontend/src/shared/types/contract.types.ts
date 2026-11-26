@@ -263,3 +263,25 @@ export interface HelpMessageRequest {
 
 /** A field-keyed validation error body (HTTP 400). */
 export type FieldErrors = Record<string, string[]>;
+
+/** A curated interactive identification key in the list on the keys page. */
+export interface CuratedKey {
+	id: number;
+	/** Title, which may contain inline HTML such as italics. */
+	title: string;
+	/** Paragraphs describing the key; each may contain inline HTML. */
+	abstract: string[];
+	/** The authors as inline HTML, when the key credits them. */
+	authors: string | null;
+	/** The software that runs the key, when it is one of the two listed. */
+	type: "lucid" | "delta" | null;
+	start_links: { url: string; text: string }[];
+	/** Set when the card spans the full row instead of the usual third. */
+	wide: boolean;
+}
+
+/** The curated keys together with the families that have a WAGenera key. */
+export interface CuratedKeyList {
+	keys: CuratedKey[];
+	wagenera_families: { id: number; name: string }[];
+}

@@ -179,6 +179,8 @@ export interface ProfileKey {
 	project_code: string;
 	title: string;
 	filename: string;
+	/** Who compiled the key. */
+	compiler?: string | null;
 }
 
 /** A synonymy / cross-reference link between names. */
