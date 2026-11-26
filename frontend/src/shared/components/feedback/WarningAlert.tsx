@@ -9,6 +9,8 @@ interface WarningAlertProps {
 	variant?: "warning" | "danger" | "info";
 	/** A heading above the message. */
 	title?: string;
+	/** The heading element, chosen to fit the page outline; it looks the same either way. */
+	titleAs?: "h2" | "h3" | "h4";
 	/** Adds a close button that hides the box. */
 	dismissible?: boolean;
 	id?: string;
@@ -32,6 +34,7 @@ export const WarningAlert = ({
 	className,
 	variant = "warning",
 	title,
+	titleAs: Heading = "h4",
 	dismissible = false,
 	id,
 }: WarningAlertProps) => {
@@ -55,9 +58,9 @@ export const WarningAlert = ({
 			)}
 			<div className="p-4 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
 				{title && (
-					<h4 className="mt-0 mb-6 font-heading text-xl leading-[1.2] font-medium">
+					<Heading className="mt-0 mb-6 font-heading text-xl leading-[1.2] font-medium">
 						{title}
-					</h4>
+					</Heading>
 				)}
 				{children}
 			</div>
