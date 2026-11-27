@@ -1,5 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
+import { curatedKeys } from "../fixtures/keys";
 import { mockUsers } from "../fixtures/users";
 import type { AccountUser, Role } from "@/shared/types";
 import { notFound, paginate, readPageParams, requireRole } from "../helpers";
@@ -41,16 +42,7 @@ const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 // correctly shaped data so the corresponding pages can render and submit.
 export const miscHandlers = [
 	// Keys
-	http.get(url(ENDPOINTS.KEYS.LIST), () =>
-		HttpResponse.json([
-			{
-				id: 1,
-				title: "Key to the genera of Western Australia",
-				taxon: "wa-genera",
-			},
-			{ id: 2, title: "Key to Acacia", taxon: "Acacia" },
-		])
-	),
+	http.get(url(ENDPOINTS.KEYS.LIST), () => HttpResponse.json(curatedKeys)),
 	http.get(url("/keys/taxon/:taxon"), ({ params }) =>
 		HttpResponse.json([
 			{

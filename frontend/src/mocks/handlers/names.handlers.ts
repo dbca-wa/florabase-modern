@@ -337,7 +337,10 @@ export const namesHandlers = [
 	http.get(url("/names/:id/keys"), ({ params }) => {
 		const name = nameById.get(Number(params.id));
 		if (!name) return notFound("Name");
-		const own = keys.filter((k) => k.name_id === name.id);
+		// The sample leaves out who compiled each key, so made-up names stand in.
+		const own = keys
+			.filter((k) => k.name_id === name.id)
+			.map((k) => ({ ...k, compiler: "J. Taplow, I. Marlowe, O. Quincey" }));
 		if (own.length === 0) return notFound("Keys");
 		const body: NameKeys = { name, keys: own };
 		return HttpResponse.json(body);
