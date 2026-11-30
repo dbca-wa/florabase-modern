@@ -210,6 +210,10 @@ export interface NuytsiaVolume {
 	is_completed: boolean;
 	is_special: boolean;
 	doi: string | null;
+	/** Cover image of the volume, when one has been published. */
+	cover_url: string | null;
+	/** The whole volume as a single PDF, when available. */
+	pdf_url: string | null;
 }
 export interface NuytsiaIssue {
 	id: number;
@@ -217,6 +221,10 @@ export interface NuytsiaIssue {
 	/** Volume number the issue belongs to. */
 	volume: number;
 	number: number;
+	/** Part label shown to readers, such as "2" or "1&2"; null when the volume has no parts. */
+	part: string | null;
+	/** Page range covered by the issue, such as "85–137". */
+	pages: string | null;
 	published_date: string | null;
 	doi: string | null;
 }
@@ -224,7 +232,8 @@ export interface NuytsiaArticle {
 	id: number;
 	issue_id: number;
 	volume: number;
-	part: number;
+	/** Part label of the issue the article appeared in, such as "2" or "1&2". */
+	part: string | null;
 	title: string;
 	/** Title with inline HTML, such as italic scientific names. */
 	title_html: string;
@@ -240,6 +249,12 @@ export interface NuytsiaArticle {
 	file_size: number | null;
 	pdf_url: string | null;
 	name_ids: number[];
+	received_date?: string | null;
+	accepted_date?: string | null;
+	/** The corrigendum that amends this article. */
+	corrigendum_id?: number | null;
+	/** The article this corrigendum amends. */
+	corrigendum_reference_id?: number | null;
 }
 export interface NuytsiaAuthor {
 	id: number;

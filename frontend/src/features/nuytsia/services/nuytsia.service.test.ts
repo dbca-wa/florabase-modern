@@ -39,9 +39,33 @@ describe("nuytsiaService", () => {
 
 	it("returns a single article", async () => {
 		const target = nuytsiaArticles[0];
-		const article = await nuytsiaService.getArticle(target.id);
-		expect(article.id).toBe(target.id);
-		expect(article.title).toBe(target.title);
+		const detail = await nuytsiaService.getArticle(target.id);
+		expect(detail.article.id).toBe(target.id);
+		expect(detail.article.title).toBe(target.title);
+		expect(detail.issue.id).toBe(target.issue_id);
+		expect(detail.volume.id).toBe(detail.issue.volume_id);
+	});
+	it("returns a volume with its issues and articles", async () => {
+		const detail = await nuytsiaService.getVolume(1001);
+		expect(detail.volume.number).toBe(1);
+		expect(detail.issues.length).toBeGreaterThan(0);
+		detail.issues.forEach(({ issue }) => {
+			expect(issue.volume_id).toBe(1001);
+		});
+	});
+	it("searches by title, author part and year", async () => {
+		const byTitle = await nuytsiaService.searchArticles({
+			title: "Grevillea",
+		});
+		expect(byTitle.count).toBeGreaterThan(0);
+		const byYear = await nuytsiaService.searchArticles({ year: 1974 });
+		byYear.results.forEach((article) => {
+			expect(article.published_date?.startsWith("1974")).toBe(true);
+		});
+		const byPart = await nuytsiaService.searchArticles({ part: "1-2" });
+		byPart.results.forEach((article) => {
+			expect(article.part).toBe("1&2");
+		});
 	});
 
 	it("rejects with a 404 for an unknown article", async () => {

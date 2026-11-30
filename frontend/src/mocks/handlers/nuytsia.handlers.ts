@@ -1,6 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import type {
+	NuytsiaArticleDetail,
 	NuytsiaHome,
 	NuytsiaIssue,
 	NuytsiaIssueDetail,
@@ -78,7 +79,9 @@ export const nuytsiaHandlers = [
 		if (!volume) return notFound("Volume");
 		const issues = nuytsiaIssues
 			.filter((i) => i.volume_id === volume.id)
-			.sort((a, b) => a.number - b.number)
+			.sort((a, b) =>
+				(a.published_date ?? "").localeCompare(b.published_date ?? "")
+			)
 			.flatMap((issue) => issueDetail(issue) ?? []);
 		if (issues.length === 0) return notFound("Volume");
 		const body: NuytsiaVolumeDetail = { volume, issues };
@@ -98,18 +101,21 @@ export const nuytsiaHandlers = [
 		const free = searchParams.get("search");
 		const year = searchParams.get("year");
 		const volume = searchParams.get("volume");
+		const part = searchParams.get("part");
 		const type = searchParams.get("type");
 		const found = nuytsiaArticles
 			.filter(
 				(a) =>
 					matchesTokens(free, [text(a.title), text(a.abstract)]) &&
 					matchesTokens(searchParams.get("title"), [text(a.title)]) &&
+					matchesTokens(searchParams.get("abstract"), [text(a.abstract)]) &&
 					matchesTokens(searchParams.get("author"), a.authors.map(text)) &&
 					(!volume || a.volume === Number(volume)) &&
+					(!part || a.part === part.replace("-", "&")) &&
 					(!year || a.published_date?.startsWith(year)) &&
 					(!type || a.article_type === type)
 			)
-			.sort((a, b) => b.id - a.id);
+			.sort((a, b) => a.volume - b.volume || a.id - b.id);
 		if (!pageInRange(found.length, page, pageSize)) return invalidPage();
 		return HttpResponse.json(paginate(found, page, pageSize));
 	}),
@@ -122,6 +128,10 @@ export const nuytsiaHandlers = [
 
 	http.get(url("/nuytsia/articles/:id"), ({ params }) => {
 		const article = nuytsiaArticles.find((a) => a.id === Number(params.id));
-		return article ? HttpResponse.json(article) : notFound("Article");
+		const issue = nuytsiaIssues.find((i) => i.id === article?.issue_id);
+		const volume = nuytsiaVolumes.find((v) => v.id === issue?.volume_id);
+		if (!article || !issue || !volume) return notFound("Article");
+		const body: NuytsiaArticleDetail = { article, issue, volume };
+		return HttpResponse.json(body);
 	}),
 ];

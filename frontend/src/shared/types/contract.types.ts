@@ -185,6 +185,12 @@ export interface NuytsiaIssueDetail {
 	volume: NuytsiaVolume;
 	articles: NuytsiaArticle[];
 }
+/** An article with the issue and volume it was published in. */
+export interface NuytsiaArticleDetail {
+	article: NuytsiaArticle;
+	issue: NuytsiaIssue;
+	volume: NuytsiaVolume;
+}
 /** A volume with its issues and their articles. */
 export interface NuytsiaVolumeDetail {
 	volume: NuytsiaVolume;
@@ -193,7 +199,9 @@ export interface NuytsiaVolumeDetail {
 /** Article search parameters. */
 export interface NuytsiaSearchParams extends ListParams {
 	title?: string;
+	abstract?: string;
 	author?: string;
+	part?: string;
 	volume?: number | string;
 	year?: number | string;
 	type?: string;

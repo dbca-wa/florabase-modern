@@ -1,127 +1,142 @@
-import { useParams, useNavigate, Link } from "react-router";
-import { Button } from "@/shared/components/ui/button";
-import { useNuytsiaArticle } from "@/features/nuytsia";
-import { NuytsiaSidebar } from "./components/NuytsiaSidebar";
-import { formatAuthors, formatPageRange } from "./nuytsia.format";
-
+import { Link, useParams } from "react-router";
+import {
+	DisplayHeading,
+	formatIssueDate,
+	issueBreadcrumbTitle,
+	NuytsiaBreadcrumb,
+	NuytsiaLayout,
+	ReferenceAuthors,
+	ShortReference,
+	useNuytsiaArticle,
+} from "@/features/nuytsia";
+import { SafeHtml } from "@/shared/components/SafeHtml";
+import { fbButton } from "@/shared/components/ui/custom/fb-button";
+const GROUP_ITEM =
+	"rounded-none first:rounded-l-fb last:rounded-r-fb -ml-px first:ml-0";
+/** One article: its abstract, PDF and Biodiversity Heritage Library links, and publication details. */
 const NuytsiaArticleDetailPage = () => {
-	const { id } = useParams<{ id: string }>();
-	const navigate = useNavigate();
-	const { data: article, isLoading, isError } = useNuytsiaArticle(id);
-
-	const journalCoverImage = "/images/nuytsia-cover.jpg";
-
-	if (isLoading) {
-		return (
-			<div className="container mt-5">
-				<div className="row">
-					<div className="col-lg-8 order-1 order-lg-2">
-						<div className="text-center py-5">
-							<p>Loading article…</p>
-						</div>
-					</div>
-					<div className="col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
-					</div>
-				</div>
-			</div>
-		);
-	}
-
-	if (isError || !article) {
-		return (
-			<div className="container mt-5">
-				<div className="row">
-					<div className="col-lg-8 order-1 order-lg-2">
-						<div className="text-center py-5">
-							<h2>Article Not Found</h2>
-							<p>The requested article could not be found.</p>
-							<Button onClick={() => navigate("/nuytsia")}>
-								Return to Nuytsia Home
-							</Button>
-						</div>
-					</div>
-					<div className="col-lg-4 order-2 order-lg-1">
-						<NuytsiaSidebar journalCoverImage={journalCoverImage} />
-					</div>
-				</div>
-			</div>
-		);
-	}
-
-	const authors = formatAuthors(article.authors);
-	const pageRange = formatPageRange(article.page_start, article.page_end);
-
+	const { id } = useParams();
+	const { data: detail, isLoading } = useNuytsiaArticle(id);
 	return (
-		<div className="container mt-5">
-			<div className="row">
-				{/* Main Content */}
-				<main className="col-lg-8 order-1 order-lg-2">
-					{/* Breadcrumb Navigation */}
-					<nav aria-label="Breadcrumb" className="mb-4">
-						<ol className="breadcrumb">
-							<li className="breadcrumb-item">
-								<Link to="/nuytsia" className="text-blue-600 underline">
-									<em>Nuytsia</em>
-								</Link>
-							</li>
-							<li className="breadcrumb-item">
-								<Link
-									to={`/nuytsia/issues/${article.issue_id}`}
-									className="text-blue-600 underline"
-								>
-									Issue
-								</Link>
-							</li>
-						</ol>
-					</nav>
-
-					{/* Article Title */}
-					<h2 className="display-6">{article.title}</h2>
-
-					{authors && <p className="text-secondary">{authors}</p>}
-
-					{/* Abstract */}
-					{article.abstract && <p className="lead">{article.abstract}</p>}
-
-					{/* Action Buttons */}
-					<div className="btn-group mb-3 flex flex-wrap gap-2 sm:gap-0">
-						{article.pdf_url ? (
-							<Button asChild className="min-h-[44px] touch-manipulation">
-								<a
-									href={article.pdf_url}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									PDF
-								</a>
-							</Button>
+		<NuytsiaLayout page="issues">
+			{isLoading && <p>Loading…</p>}
+			{!isLoading && !detail && (
+				<p>The requested article could not be found.</p>
+			)}
+			{detail && (
+				<>
+					<NuytsiaBreadcrumb
+						crumbs={[
+							{ label: <em>Nuytsia</em>, to: "/nuytsia" },
+							{
+								label: `Volume ${detail.volume.number}`,
+								to: `/nuytsia/volumes/${detail.volume.id}`,
+							},
+							{
+								label: issueBreadcrumbTitle(detail.issue),
+								to: `/nuytsia/issues/${detail.issue.id}`,
+							},
+						]}
+					/>
+					{detail.article.corrigendum_reference_id && (
+						<p className="mt-8 mb-0">
+							<span className="inline-block rounded-fb bg-fb-secondary px-[0.65em] py-[0.35em] text-[0.75em] leading-none font-bold text-white uppercase">
+								Corrigendum
+							</span>
+						</p>
+					)}
+					<DisplayHeading
+						className={
+							detail.article.corrigendum_reference_id ? "mt-0" : undefined
+						}
+					>
+						<SafeHtml inline html={detail.article.title_html} />
+						<br />
+						<small className="inline-block text-[0.666667em] leading-[1.3333] text-fb-secondary">
+							<ReferenceAuthors authors={detail.article.authors} />
+						</small>
+					</DisplayHeading>
+					{detail.article.abstract && (
+						<SafeHtml
+							as="p"
+							inline
+							className="lead"
+							html={detail.article.abstract}
+						/>
+					)}
+					<div className="mb-4 inline-flex align-middle">
+						{detail.article.pdf_url ? (
+							<a
+								href={detail.article.pdf_url}
+								className={fbButton("primary", "md", GROUP_ITEM)}
+							>
+								PDF
+							</a>
 						) : (
-							<Button
+							<button
+								type="button"
+								className={fbButton("primary", "md", GROUP_ITEM)}
 								disabled
-								className="min-h-[44px] touch-manipulation"
 								title="PDF unavailable"
 							>
 								PDF
-							</Button>
+							</button>
+						)}
+						{detail.article.bhl_url ? (
+							<a
+								href={detail.article.bhl_url}
+								className={fbButton("secondary", "md", GROUP_ITEM)}
+							>
+								<abbr title="Biodiversity Heritage Library">BHL</abbr> Article
+							</a>
+						) : (
+							<button
+								type="button"
+								className={fbButton("secondary", "md", GROUP_ITEM)}
+								disabled
+								title="BHL link unavailable"
+							>
+								Article in BHL
+							</button>
+						)}
+						{detail.article.corrigendum_reference_id && (
+							<Link
+								to={`/nuytsia/article/${detail.article.corrigendum_reference_id}`}
+								className={fbButton("secondary", "md", GROUP_ITEM)}
+							>
+								Original Article
+							</Link>
+						)}
+						{detail.article.corrigendum_id && (
+							<Link
+								to={`/nuytsia/article/${detail.article.corrigendum_id}`}
+								className={fbButton("secondary", "md", GROUP_ITEM)}
+								title="View the corrigendum article"
+							>
+								Corrigendum
+							</Link>
 						)}
 					</div>
-
-					{/* Article Metadata */}
-					{pageRange && (
-						<div className="article_meta space-y-2">
-							<div>Pages {pageRange}</div>
+					<div>
+						<ShortReference article={detail.article} />
+					</div>
+					<div>Permalink: {detail.article.doi}</div>
+					{detail.article.received_date && (
+						<div>
+							Submitted: {formatIssueDate(detail.article.received_date)}
 						</div>
 					)}
-				</main>
-
-				{/* Sidebar */}
-				<div className="col-lg-4 order-2 order-lg-1">
-					<NuytsiaSidebar journalCoverImage={journalCoverImage} />
-				</div>
-			</div>
-		</div>
+					{detail.article.accepted_date && (
+						<div>Accepted: {formatIssueDate(detail.article.accepted_date)}</div>
+					)}
+					{detail.article.published_date && (
+						<div>
+							Published: {formatIssueDate(detail.article.published_date)}
+						</div>
+					)}
+				</>
+			)}
+		</NuytsiaLayout>
 	);
 };
-
 export default NuytsiaArticleDetailPage;
