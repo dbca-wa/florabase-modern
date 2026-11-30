@@ -44,6 +44,7 @@ import NuytsiaIssueDetailPage from "@/pages/nuytsia/NuytsiaIssueDetail.page";
 import BrowseKeysByTaxonPage from "@/pages/find/BrowseKeysByTaxon.page";
 import BrowseKeyWageneraPage from "@/pages/find/BrowseKeyWagenera.page";
 
+import NuytsiaVolumeDetailPage from "@/pages/nuytsia/NuytsiaVolumeDetail.page";
 import NuytsiaHomePage from "@/pages/nuytsia/NuytsiaHome.page";
 import NuytsiaCurrentIssuePage from "@/pages/nuytsia/NuytsiaCurrentIssue.page";
 import NuytsiaIssuesPage from "@/pages/nuytsia/NuytsiaIssues.page";
@@ -213,6 +214,10 @@ export const routes: RouteObject[] = [
 							{
 								path: "issues/:id",
 								element: <NuytsiaIssueDetailPage />,
+							},
+							{
+								path: "volumes/:id",
+								element: <NuytsiaVolumeDetailPage />,
 							},
 						],
 					},
