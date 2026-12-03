@@ -1,171 +1,125 @@
-import type { FloraStatistics } from "@/shared/types";
-import { useFloraStatistics } from "@/features/flora";
+import { Navigate, useParams } from "react-router";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
+	buildDefinitions,
+	buildStatisticsTable,
+	buildYearNav,
+	useStatisticsYear,
+	useStatisticsYears,
+} from "@/features/flora";
+import { ResultPageNav } from "@/features/taxa";
+import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@/shared/components/ui/table";
+	PageLayout,
+	Preamble,
+} from "@/shared/components/layout/ContentContainer";
+import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { cn } from "@/shared/utils";
 
-const formatNumber = (value: number) =>
-	new Intl.NumberFormat("en-AU").format(value);
+const CELL = "p-1";
 
-// Labels and short explanations for each summary figure. Static reference copy,
-// not data pretending to come from the API.
-const summaryRows: {
-	key: keyof FloraStatistics;
-	label: string;
-	definition: string;
-}[] = [
-	{
-		key: "total_names",
-		label: "Total names",
-		definition:
-			"All names on record, including currently accepted names and their synonyms.",
-	},
-	{
-		key: "current_names",
-		label: "Current names",
-		definition: "Names that are currently accepted in the WA Census.",
-	},
-	{
-		key: "families",
-		label: "Families",
-		definition: "Distinct plant families represented in the flora.",
-	},
-	{
-		key: "genera",
-		label: "Genera",
-		definition: "Distinct genera represented in the flora.",
-	},
-	{
-		key: "species",
-		label: "Species",
-		definition: "Distinct species at or below the rank of species.",
-	},
-	{
-		key: "naturalised",
-		label: "Naturalised",
-		definition:
-			"Introduced taxa that have established self-sustaining populations.",
-	},
-	{
-		key: "conservation_taxa",
-		label: "Conservation taxa",
-		definition:
-			"Taxa listed as threatened or priority under conservation legislation.",
-	},
-];
-
-const SummaryTable = ({ stats }: { stats: FloraStatistics }) => (
-	<div className="overflow-x-auto">
-		<Table>
-			<TableHeader>
-				<TableRow>
-					<TableHead className="font-semibold">Statistic</TableHead>
-					<TableHead className="text-right font-semibold">Count</TableHead>
-				</TableRow>
-			</TableHeader>
-			<TableBody>
-				{summaryRows.map((row) => (
-					<TableRow key={row.key}>
-						<TableCell className="font-medium">{row.label}</TableCell>
-						<TableCell className="text-right">
-							{formatNumber(stats[row.key])}
-						</TableCell>
-					</TableRow>
-				))}
-			</TableBody>
-		</Table>
-	</div>
-);
-
-const DefinitionsList = () => (
-	<Card>
-		<CardHeader>
-			<CardTitle>Definitions</CardTitle>
-		</CardHeader>
-		<CardContent>
-			<p className="text-gray-600 mb-4">
-				Definitions for the figures shown above.
-			</p>
-			<dl className="space-y-4">
-				{summaryRows.map((row) => (
-					<div
-						key={row.key}
-						className="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-4"
-					>
-						<dt className="font-semibold sm:col-span-1">{row.label}</dt>
-						<dd className="text-gray-700 sm:col-span-3">{row.definition}</dd>
-					</div>
-				))}
-			</dl>
-		</CardContent>
-	</Card>
-);
-
+/** The flora statistics for one year, defaulting to the latest published. */
 const FloraStatisticsPage = () => {
-	const { data: stats, isLoading, isError } = useFloraStatistics();
+	const params = useParams();
+	const { data: years, isError: yearsFailed } = useStatisticsYears();
+	const latest = years ? years[years.length - 1] : undefined;
+	const year = params.year ? Number(params.year) : latest;
+	const known = years && year !== undefined && years.includes(year);
+	const { data, isError } = useStatisticsYear(known ? year : undefined);
+
+	if (years && !known) return <Navigate to="/404" replace />;
+
+	const table = data ? buildStatisticsTable(data) : null;
+	const unavailable = yearsFailed || isError;
 
 	return (
-		<div className="container mx-auto px-4 py-6">
-			<main id="main-content" className="space-y-8">
-				<div>
-					<p className="text-lg font-light leading-relaxed">
-						Statistics for the Western Australian flora at or below the rank of
-						species for all groups traditionally managed by herbaria, including
-						vascular plants, algae, fungi, lichens, mosses and slime moulds.
-					</p>
+		<PageLayout
+			preamble={
+				<Preamble>
+					<PageTitle subtitle={year ? `${year} Flora Statistics` : undefined}>
+						Western Australian Flora Statistics
+					</PageTitle>
+				</Preamble>
+			}
+		>
+			<p className="lead">
+				Statistics for the Western Australian flora at or below the rank of
+				species for all groups traditionally managed by herbaria, including
+				vascular plants, algae, fungi, lichens, mosses and slime moulds.
+			</p>
+			{years && year !== undefined && (
+				<ResultPageNav
+					nav={buildYearNav(years, year)}
+					label="Year navigation"
+				/>
+			)}
+			{!table && !unavailable && <p>Loading..</p>}
+			{unavailable && (
+				<WarningAlert variant="info">
+					<p>Data is not currently available</p>
+				</WarningAlert>
+			)}
+			{data && data.data.length === 0 && (
+				<WarningAlert variant="info">
+					<p>{data.year} statistics are coming soon.</p>
+				</WarningAlert>
+			)}
+			{table && data && data.data.length > 0 && (
+				<div className="overflow-x-auto">
+					<table className="mb-4 w-full border-collapse align-top text-fb-dark">
+						<caption className="py-2 text-left text-fb-muted">
+							<strong>Table 1.</strong> <strong>A</strong>: Algae;{" "}
+							<strong>B</strong>: Bryophytes; <strong>Cr</strong>: Cryptogams;{" "}
+							<strong>D</strong>: Dicotyledons; <strong>F</strong>: Fungi;{" "}
+							<strong>G</strong> Gymnosperms; <strong>L</strong>: Lichens;{" "}
+							<strong>Lw</strong> Liverworts; <strong>Mo</strong>:
+							Monocotyledons; <strong>My</strong>: Myxomycetes;{" "}
+							<strong>P</strong>: Pteridophytes; <strong>Va</strong>: Vascular
+							Plants. A dash “<strong>-</strong>” indicates that no calculation
+							was made for the statistic.
+						</caption>
+						<thead>
+							<tr className="border-b-2 border-fb-dark">
+								<th className={cn(CELL, "text-left")}>Statistic</th>
+								{table.head.map((label) => (
+									<th key={label} className={cn(CELL, "text-right")}>
+										{label}
+									</th>
+								))}
+							</tr>
+						</thead>
+						<tbody>
+							{table.rows.map((row) => (
+								<tr
+									key={row.id}
+									className="border-t border-[#c2c2c2] last:border-b odd:bg-black/5"
+								>
+									<th scope="row" className={cn(CELL, "text-left")}>
+										{row.name}
+									</th>
+									{row.cells.map((cell, index) => (
+										<td key={index} className={cn(CELL, "text-right")}>
+											{cell}
+										</td>
+									))}
+								</tr>
+							))}
+						</tbody>
+					</table>
 				</div>
-
-				{isLoading && (
-					<Card>
-						<CardContent className="flex justify-center items-center py-12">
-							<span>Loading statistics…</span>
-						</CardContent>
-					</Card>
-				)}
-
-				{isError && (
-					<Card>
-						<CardContent className="py-8">
-							<p className="text-gray-700">
-								Statistics could not be loaded right now.
-							</p>
-						</CardContent>
-					</Card>
-				)}
-
-				{!isLoading && !isError && stats && (
-					<>
-						<SummaryTable stats={stats} />
-						<DefinitionsList />
-					</>
-				)}
-
-				<Card className="bg-gray-50">
-					<CardHeader>
-						<CardTitle>About these statistics</CardTitle>
-					</CardHeader>
-					<CardContent>
-						<p className="text-gray-700">
-							These statistics are updated regularly as new species are
-							discovered and taxonomic revisions are made. The data reflects the
-							current state of knowledge about Western Australia's flora as
-							maintained by the Western Australian Herbarium.
-						</p>
-					</CardContent>
-				</Card>
-			</main>
-		</div>
+			)}
+			<hr />
+			<h2>Definitions</h2>
+			<p>Definitions for terms used in the table above.</p>
+			<dl>
+				{data &&
+					buildDefinitions(data).map((term) => (
+						<div key={term.name}>
+							<dt>{term.name}</dt>
+							<dd>{term.text}</dd>
+						</div>
+					))}
+			</dl>
+		</PageLayout>
 	);
 };
 
