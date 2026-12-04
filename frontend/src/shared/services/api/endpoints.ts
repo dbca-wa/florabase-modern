@@ -107,6 +107,8 @@ export const ENDPOINTS = {
 		FIX_NAME: "/help/fix-name",
 		CONTACT: "/help/contact",
 		MAIL: "/help/mail",
+		FORGOTTEN: "/help/forgotten",
+		FORGOTTEN_RESET: "/help/forgotten/reset",
 	},
 
 	// Site-wide notices shown under the menu bar
