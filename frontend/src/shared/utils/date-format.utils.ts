@@ -45,3 +45,22 @@ export const formatShortDate = (iso: string): string =>
 		month: "short",
 		year: "numeric",
 	}).format(new Date(iso));
+
+/** Formats a moment as "1 January 2027 at 9:25 am AWST (+0800)", in the site's time zone. */
+export const formatDateTimeWithZone = (iso: string): string => {
+	const parts = new Intl.DateTimeFormat("en-AU", {
+		timeZone: SITE_TIME_ZONE,
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+		hour: "numeric",
+		minute: "2-digit",
+		hour12: true,
+		timeZoneName: "longOffset",
+	}).formatToParts(new Date(iso));
+	const time = `${part(parts, "hour")}:${part(parts, "minute")} ${part(parts, "dayPeriod").toLowerCase()}`;
+	const offset = (
+		part(parts, "timeZoneName").replace("GMT", "") || "+00:00"
+	).replace(":", "");
+	return `${part(parts, "day")} ${part(parts, "month")} ${part(parts, "year")} at ${time} AWST (${offset})`;
+};

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	formatDateTimeWithZone,
 	formatLongDate,
 	formatLongDateTime,
 	formatShortDate,
@@ -30,5 +31,13 @@ describe("formatLongDate", () => {
 describe("formatShortDate", () => {
 	it("uses a short month name", () => {
 		expect(formatShortDate("2027-01-01T00:00:00+08:00")).toBe("1 Jan 2027");
+	});
+});
+
+describe("formatDateTimeWithZone", () => {
+	it("formats in Perth time with the zone and offset", () => {
+		expect(formatDateTimeWithZone("2025-12-12T01:25:00Z")).toBe(
+			"12 December 2025 at 9:25 am AWST (+0800)"
+		);
 	});
 });
