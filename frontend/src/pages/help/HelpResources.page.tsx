@@ -1,240 +1,119 @@
-import { useNavigate } from "react-router";
-import { cn } from "@/shared/utils";
-import { Button } from "@/shared/components/ui/button";
-import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
+import { HelpLayout } from "@/features/help";
+import { FbCard, FbCardBody } from "@/shared/components/layout/FbCard";
 
-const helpNavItems = [
-	{
-		id: "help-introduction",
-		title: "Introduction to FloraBase",
-		href: "/help",
-	},
-	{
-		id: "help-glossary",
-		title: "Botanical Glossary",
-		href: "/help/glossary",
-	},
-	{
-		id: "help-conservation-codes",
-		title: "Conservation Codes",
-		href: "/help/conservation-codes",
-	},
-	{ id: "help-contact-us", title: "Contact", href: "/help/contact" },
-	{
-		id: "help-copyright",
-		title: "Copyright and Conditions of Use",
-		href: "/help/copyright",
-	},
-	{ id: "help-keys", title: "Interactive Keys", href: "/help/keys" },
-	{ id: "help-maps", title: "Maps", href: "/help/maps" },
-	{ id: "help-photos", title: "Photographs", href: "/help/photos" },
-	{ id: "help-names", title: "Plant Names", href: "/help/names" },
-	{
-		id: "help-docs",
-		title: "Publication Guidelines and Tutorials",
-		href: "/help/docs",
-	},
-	{
-		id: "help-resources",
-		title: "Resources",
-		subtitle: "Downloads and Links",
-		href: "/help/resources",
-		active: true,
-	},
-	{
-		id: "help-icons",
-		title: "About the Search Icons",
-		href: "/help/searchicons",
-	},
-	{ id: "help-search", title: "Searching FloraBase", href: "/help/searches" },
-];
-
-const HelpNavigation = ({ className }: { className?: string }) => {
-	const navigate = useNavigate();
-
-	return (
-		<Card className={className}>
-			<CardHeader>
-				<CardTitle>Help</CardTitle>
-			</CardHeader>
-			<CardContent className="p-0">
-				<div className="space-y-1">
-					{helpNavItems.map((item) => (
-						<Button
-							key={item.id}
-							variant={item.active ? "default" : "ghost"}
-							onClick={() => navigate(item.href)}
-							className={cn(
-								"w-full justify-start min-h-[44px] touch-manipulation text-left",
-								"px-4 py-3 rounded-none border-0",
-								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
-							)}
+const HelpResourcesPage = () => (
+	<HelpLayout subtitle="Resources" active="resources">
+		<h2 id="downloads">Downloads</h2>
+		<div className="-mx-3 mb-12 flex flex-wrap">
+			<div className="w-full px-3">
+				<FbCard>
+					<FbCardBody>
+						<h5 id="dictionary" className="mb-2">
+							Scientific Plant Names Dictionary
+						</h5>
+						<p className="last:mb-0">
+							A Microsoft Word-compatible dictionary of the taxonomic names of
+							Western Australian plants, fungi, algae and protists compiled by
+							Margaret Langley, a botanist with our ecosystem science group.
+						</p>
+						<h6>Installation</h6>
+						<ul className="list-disc pl-5">
+							<li>Download the Scientific Plant Names Dictionary, below.</li>
+							<li>
+								See the “Add a third-party custom dictionary” or “Add an
+								existing custom dictionary” item on{" "}
+								<a href="https://support.office.com/en-us/article/add-or-edit-words-in-a-spell-check-dictionary-56e5c373-29f8-4d11-baf6-87151725c0dc">
+									this Microsoft Word support article
+								</a>{" "}
+								to help you install the dictionary if you run into trouble.
+							</li>
+							<li>
+								For other word processors, consult the relevant documentation
+								for how to install and use Microsoft Word custom dictionaries.
+							</li>
+							<li>
+								This version of the dictionary is encoded in UTF-16 for easiest
+								use with the latest versions of Word. You may need to convert
+								the file to UTF-8 to make it work on old versions of Word or
+								other word processors.
+							</li>
+						</ul>
+						<a
+							href="/help/resources/dictionary/wacensus2022.dic"
+							download
+							className="[&+&]:ml-4"
 						>
-							<div className="flex flex-col items-start">
-								<span className="font-medium">{item.title}</span>
-								{item.subtitle && (
-									<span className="text-xs text-gray-500 mt-1">
-										{item.subtitle}
-									</span>
-								)}
-							</div>
-						</Button>
-					))}
-				</div>
-			</CardContent>
-		</Card>
-	);
-};
-
-interface ResourceItem {
-	name: string;
-	description: string;
-	url?: string;
-	internal?: string;
-}
-
-interface ResourceCategory {
-	title: string;
-	items: ResourceItem[];
-}
-
-const resourceCategories: ResourceCategory[] = [
-	{
-		title: "Downloads",
-		items: [
-			{
-				name: "Species Lists",
-				description: "Downloadable lists of Western Australian flora",
-			},
-			{
-				name: "Distribution Data",
-				description: "Geographic distribution datasets",
-			},
-			{
-				name: "Conservation Status Lists",
-				description: "Current conservation status information",
-			},
-		],
-	},
-	{
-		title: "External Links",
-		items: [
-			{
-				name: "Australasian Virtual Herbarium",
-				description: "Access to herbarium specimens across Australia",
-				url: "https://avh.ala.org.au",
-			},
-			{
-				name: "Western Australian Herbarium",
-				description: "Official herbarium website",
-				url: "https://www.dbca.wa.gov.au",
-			},
-			{
-				name: "Atlas of Living Australia",
-				description: "National biodiversity database",
-				url: "https://ala.org.au",
-			},
-		],
-	},
-	{
-		title: "Publications",
-		items: [
-			{
-				name: "Nuytsia Journal",
-				description: "Botanical research journal",
-				internal: "/nuytsia",
-			},
-			{
-				name: "Flora Guides",
-				description: "Field guides and identification resources",
-			},
-			{
-				name: "Research Papers",
-				description: "Scientific publications and taxonomic studies",
-			},
-		],
-	},
-];
-
-const HelpResourcesPage = () => {
-	const navigate = useNavigate();
-
-	return (
-		<div className="container mx-auto px-4 py-6">
-			<main id="main-content" className="space-y-8">
-				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-					{/* Main content */}
-					<div className="lg:col-span-3">
-						<div className="space-y-6">
-							{/* Introduction */}
-							<div>
-								<p className="text-lg font-light leading-relaxed">
-									Additional resources, downloads, and links related to Western
-									Australian flora and botanical research.
-								</p>
-							</div>
-
-							{/* Resource Categories */}
-							{resourceCategories.map((category, index) => (
-								<Card key={index}>
-									<CardHeader>
-										<CardTitle className="text-xl">{category.title}</CardTitle>
-									</CardHeader>
-									<CardContent>
-										<div className="space-y-4">
-											{category.items.map((item, itemIndex) => (
-												<div
-													key={itemIndex}
-													className="border-b border-gray-200 pb-4 last:border-b-0"
-												>
-													<div className="flex flex-col space-y-2">
-														<div className="flex items-start justify-between">
-															<h4 className="font-semibold text-gray-900">
-																{item.name}
-															</h4>
-															{(item.url || item.internal) && (
-																<Button
-																	variant="outline"
-																	size="sm"
-																	onClick={() => {
-																		if (item.url) {
-																			window.open(item.url, "_blank");
-																		} else if (item.internal) {
-																			navigate(item.internal);
-																		}
-																	}}
-																	className="min-h-[44px] touch-manipulation"
-																>
-																	{item.url ? "Visit" : "View"}
-																</Button>
-															)}
-														</div>
-														<p className="text-gray-600 text-sm">
-															{item.description}
-														</p>
-													</div>
-												</div>
-											))}
-										</div>
-									</CardContent>
-								</Card>
-							))}
-						</div>
-					</div>
-
-					{/* Sidebar - Help Navigation */}
-					<div className="lg:col-span-1">
-						<HelpNavigation className="sticky top-6" />
-					</div>
-				</div>
-			</main>
+							Download the dictionary
+						</a>
+					</FbCardBody>
+				</FbCard>
+			</div>
 		</div>
-	);
-};
+		<h2 id="links">Links</h2>
+		<div className="-mx-3 mb-12 flex flex-wrap">
+			<div className="w-full px-3 md:w-1/2">
+				<FbCard className="mb-4">
+					<FbCardBody>
+						<h4 className="mb-2">The Australasian Virtual Herbarium</h4>
+						<h5 className="-mt-1 mb-4 text-fb-muted">AVH</h5>
+						<p className="last:mb-0">
+							The Australasian Virtual Herbarium provides access to the eight
+							million records of collecting data from Australian and New Zealand
+							herbaria in one place.
+						</p>
+						<a
+							href="https://avh.chah.org.au/"
+							target="_blank"
+							rel="noreferrer"
+							className="[&+&]:ml-4"
+						>
+							Visit AVH
+						</a>
+					</FbCardBody>
+				</FbCard>
+			</div>
+			<div className="w-full px-3 md:w-1/2">
+				<FbCard className="mb-4">
+					<FbCardBody>
+						<h4 className="mb-2">WorldWideWattle</h4>
+						<p className="last:mb-0">
+							Bruce Maslin’s <i>Acacia</i>-focussed site, detailing the
+							nomenclature of both <i>Acacia</i> sens. lat. and <i>Acacia</i>{" "}
+							sens. strict.
+						</p>
+						<a
+							href="http://worldwidewattle.com"
+							target="_blank"
+							rel="noreferrer"
+							className="[&+&]:ml-4"
+						>
+							Visit WorldWideWattle
+						</a>
+					</FbCardBody>
+				</FbCard>
+			</div>
+			<div className="w-full px-3 md:w-1/2">
+				<FbCard>
+					<FbCardBody>
+						<h4 className="mb-2">
+							Department of Biodiversity, Conservation and Attractions Library
+						</h4>
+						<p className="last:mb-0">
+							The Department’s biodiversity-focussed library.
+						</p>
+						<a
+							href="https://library.dbca.wa.gov.au/"
+							target="_blank"
+							rel="noreferrer"
+							className="[&+&]:ml-4"
+						>
+							Visit the Library
+						</a>
+					</FbCardBody>
+				</FbCard>
+			</div>
+		</div>
+	</HelpLayout>
+);
 
 export default HelpResourcesPage;

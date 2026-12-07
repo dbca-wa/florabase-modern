@@ -1,29 +1,37 @@
-// Feature-local payload and response shapes for the help feedback flows.
+import type {
+	FixNameValues,
+	ForgottenValues,
+	MailTopic,
+	MailValues,
+	ResetPasswordValues,
+} from "../schemas/help.schemas";
 
-/** Payload for suggesting a correction to a taxon name. */
-export interface FixNamePayload {
-	realName: string;
-	email: string;
-	action: string;
-	reason: string;
-	nameId?: string;
-	naturalised?: string;
-	familyOrGenus?: string;
-	species?: string;
-	infraspecificRank?: string;
-	infraspecies?: string;
-	author?: string;
-	additionalInformation?: string;
+/** A correction to a name, sent to the Herbarium by email. */
+export interface FixNamePayload extends FixNameValues {
+	name_id: number;
 }
 
-/** Payload for a general contact/feedback message. */
-export interface ContactPayload {
-	realName: string;
-	email: string;
-	message: string;
+/** A feedback message on one of the site's topics. */
+export interface MailPayload extends MailValues {
+	id: MailTopic;
 }
 
-/** Both feedback endpoints acknowledge with a human-readable detail string. */
+/** A request for a password reset email. */
+export type ForgottenPayload = ForgottenValues;
+
+/** The new password, with the code from the reset email. */
+export interface ResetPasswordPayload extends ResetPasswordValues {
+	hash: string;
+}
+
+/** The form endpoints acknowledge with a human-readable detail string. */
 export interface FeedbackResponse {
 	detail: string;
+}
+
+/** When a password reset request stops being valid. */
+export interface ForgottenResponse extends FeedbackResponse {
+	timeout_minutes: number;
+	/** ISO 8601 timestamp. */
+	expires_at: string;
 }

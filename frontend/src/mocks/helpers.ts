@@ -1,4 +1,5 @@
 import { HttpResponse } from "msw";
+import type { ZodType } from "zod";
 import type { Paginated, Role } from "@/shared/types";
 import { currentMockUser } from "./handlers/auth.handlers";
 
@@ -70,3 +71,21 @@ export const requireRole = (allowed: Role[]) => {
 /** Whether a page number is valid for the number of items and page size. */
 export const pageInRange = (count: number, page: number, pageSize: number) =>
 	page >= 1 && (page - 1) * pageSize < Math.max(count, 1);
+
+/**
+ * Validate a request body against a schema. Returns Django-style field errors
+ * (`{field: [message]}`) for a 400 response, or null when the body is valid.
+ */
+export const validationErrors = (
+	schema: ZodType,
+	body: unknown
+): Record<string, string[]> | null => {
+	const result = schema.safeParse(body);
+	if (result.success) return null;
+	const errors: Record<string, string[]> = {};
+	for (const issue of result.error.issues) {
+		const field = String(issue.path[0] ?? "non_field_errors");
+		(errors[field] ??= []).push(issue.message);
+	}
+	return errors;
+};

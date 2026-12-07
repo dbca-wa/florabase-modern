@@ -1,133 +1,67 @@
-import { useNavigate } from "react-router";
-import { cn } from "@/shared/utils";
-import { Button } from "@/shared/components/ui/button";
+import { Link } from "react-router";
+import { HelpLayout } from "@/features/help";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
+	FbCard,
+	FbCardBody,
+	FbCardHeader,
+} from "@/shared/components/layout/FbCard";
 
-const helpNavItems = [
-	{
-		id: "help-introduction",
-		title: "Introduction to FloraBase",
-		href: "/help",
-	},
-	{
-		id: "help-glossary",
-		title: "Botanical Glossary",
-		href: "/help/glossary",
-	},
-	{
-		id: "help-conservation-codes",
-		title: "Conservation Codes",
-		href: "/help/conservation-codes",
-	},
-	{ id: "help-contact-us", title: "Contact", href: "/help/contact" },
-	{
-		id: "help-copyright",
-		title: "Copyright and Conditions of Use",
-		href: "/help/copyright",
-	},
-	{ id: "help-keys", title: "Interactive Keys", href: "/help/keys" },
-	{ id: "help-maps", title: "Maps", href: "/help/maps" },
-	{ id: "help-photos", title: "Photographs", href: "/help/photos" },
-	{ id: "help-names", title: "Plant Names", href: "/help/names" },
-	{
-		id: "help-docs",
-		title: "Publication Guidelines and Tutorials",
-		href: "/help/docs",
-		active: true,
-	},
-	{
-		id: "help-resources",
-		title: "Resources",
-		subtitle: "Downloads and Links",
-		href: "/help/resources",
-	},
-	{
-		id: "help-icons",
-		title: "About the Search Icons",
-		href: "/help/searchicons",
-	},
-	{ id: "help-search", title: "Searching FloraBase", href: "/help/searches" },
-];
-
-const HelpNavigation = ({ className }: { className?: string }) => {
-	const navigate = useNavigate();
-
-	return (
-		<Card className={className}>
-			<CardHeader>
-				<CardTitle>Help</CardTitle>
-			</CardHeader>
-			<CardContent className="p-0">
-				<div className="space-y-1">
-					{helpNavItems.map((item) => (
-						<Button
-							key={item.id}
-							variant={item.active ? "default" : "ghost"}
-							onClick={() => navigate(item.href)}
-							className={cn(
-								"w-full justify-start min-h-[44px] touch-manipulation text-left",
-								"px-4 py-3 rounded-none border-0",
-								item.active && "bg-blue-50 text-blue-700 hover:bg-blue-100"
-							)}
-						>
-							<div className="flex flex-col items-start">
-								<span className="font-medium">{item.title}</span>
-								{item.subtitle && (
-									<span className="text-xs text-gray-500 mt-1">
-										{item.subtitle}
-									</span>
-								)}
-							</div>
-						</Button>
-					))}
-				</div>
-			</CardContent>
-		</Card>
-	);
-};
-
-const HelpDocsPage = () => {
-	return (
-		<div className="container mx-auto px-4 py-6">
-			<main id="main-content" className="space-y-8">
-				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-					{/* Main content */}
-					<div className="lg:col-span-3">
-						<div className="space-y-6">
-							<div className="prose max-w-none">
-								<p className="text-lg font-light leading-relaxed">
-									Publication guidelines and tutorials for contributing to
-									FloraBase and related botanical publications.
-								</p>
-
-								<p>
-									This section provides information for researchers,
-									taxonomists, and other contributors who wish to publish
-									botanical information through the Western Australian
-									Herbarium.
-								</p>
-
-								<p>
-									For detailed guidelines and submission procedures, please
-									contact the Western Australian Herbarium directly.
-								</p>
-							</div>
-						</div>
-					</div>
-
-					{/* Sidebar - Help Navigation */}
-					<div className="lg:col-span-1">
-						<HelpNavigation className="sticky top-6" />
-					</div>
-				</div>
-			</main>
-		</div>
-	);
-};
+const HelpDocsPage = () => (
+	<HelpLayout subtitle="Publication Guidelines and Tutorials" active="docs">
+		<p className="lead">
+			Florabase is built from the work of many contributors. This area contains
+			resources for authors and contributors.
+		</p>
+		<h2>Key User Guides</h2>
+		<ul className="list-disc pl-5">
+			<li>
+				<a href="/help/keys/wagenera_guide.pdf">
+					Western Australian Genera and Families of Flowering Plants (WAGenera)
+					Key User Guide
+				</a>
+			</li>
+		</ul>
+		<h2>Software Tutorials</h2>
+		<ul className="list-disc pl-5">
+			<li>
+				<a href="/help/keys/intkey_tutorial.pdf">DELTA Intkey Tutorial</a>
+			</li>
+		</ul>
+		<FbCard className="mb-4">
+			<FbCardHeader>Note</FbCardHeader>
+			<FbCardBody>
+				<p className="last:mb-0">
+					Hints on getting started with the Interactive Key software can be
+					found on the{" "}
+					<strong>
+						<Link to="/help/keys/">Interactive Keys Help</Link>
+					</strong>{" "}
+					page.
+				</p>
+			</FbCardBody>
+		</FbCard>
+		<h2>Document Submission Guidelines</h2>
+		<ul className="list-disc pl-5">
+			<li>
+				<a href="/help/docs/author-guide-taxon-descriptions.pdf">
+					Author guidelines for submission of scientific taxon descriptions to
+					Florabase
+				</a>
+			</li>
+			<li>
+				Publication guidelines also exist for submitting articles to our journal
+				of systematic botany,{" "}
+				<em>
+					<strong>Nuytsia</strong>
+				</em>
+				, see the{" "}
+				<Link to="/nuytsia/">
+					<em>Nuytsia</em> journal home page
+				</Link>{" "}
+				for more information.
+			</li>
+		</ul>
+	</HelpLayout>
+);
 
 export default HelpDocsPage;

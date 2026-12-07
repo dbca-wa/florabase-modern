@@ -1,9 +1,22 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
+import {
+	fixNameSchema,
+	forgottenSchema,
+	isMailTopic,
+	mailSchema,
+	resetPasswordSchema,
+} from "@/features/help/schemas/help.schemas";
 import { curatedKeys } from "../fixtures/keys";
 import { mockUsers } from "../fixtures/users";
 import type { AccountUser, Role } from "@/shared/types";
-import { notFound, paginate, readPageParams, requireRole } from "../helpers";
+import {
+	notFound,
+	paginate,
+	readPageParams,
+	requireRole,
+	validationErrors,
+} from "../helpers";
 import { tokenise } from "../search";
 import { currentMockUser } from "./auth.handlers";
 
@@ -65,14 +78,50 @@ export const miscHandlers = [
 		])
 	),
 
-	// Help feedback
-	http.post(url(ENDPOINTS.HELP.FIX_NAME), () =>
-		HttpResponse.json({ detail: "Feedback received" }, { status: 201 })
-	),
-	http.post(url(ENDPOINTS.HELP.CONTACT), () =>
-		HttpResponse.json({ detail: "Message sent" }, { status: 201 })
-	),
-
+	// Help forms: validated as the original forms are, then acknowledged. No
+	// email is sent.
+	http.post(url(ENDPOINTS.HELP.FIX_NAME), async ({ request }) => {
+		const { name_id, ...values } = (await request.json()) as Record<
+			string,
+			unknown
+		>;
+		const errors = validationErrors(fixNameSchema, values);
+		if (errors) return HttpResponse.json(errors, { status: 400 });
+		if (!name_id) return notFound("Name");
+		return HttpResponse.json(
+			{ detail: "Correction received" },
+			{ status: 201 }
+		);
+	}),
+	http.post(url(ENDPOINTS.HELP.MAIL), async ({ request }) => {
+		const { id, ...values } = (await request.json()) as Record<string, unknown>;
+		if (typeof id !== "string" || !isMailTopic(id)) return notFound("Topic");
+		const errors = validationErrors(mailSchema, values);
+		if (errors) return HttpResponse.json(errors, { status: 400 });
+		return HttpResponse.json({ detail: "Message sent" }, { status: 201 });
+	}),
+	http.post(url(ENDPOINTS.HELP.FORGOTTEN), async ({ request }) => {
+		const values = (await request.json()) as Record<string, unknown>;
+		const errors = validationErrors(forgottenSchema, values);
+		if (errors) return HttpResponse.json(errors, { status: 400 });
+		if (values.username === "unknown") return notFound("Account");
+		const timeoutMinutes = 60;
+		return HttpResponse.json({
+			detail: "Reset instructions sent",
+			timeout_minutes: timeoutMinutes,
+			expires_at: new Date(Date.now() + timeoutMinutes * 60000).toISOString(),
+		});
+	}),
+	http.post(url(ENDPOINTS.HELP.FORGOTTEN_RESET), async ({ request }) => {
+		const { hash, ...values } = (await request.json()) as Record<
+			string,
+			unknown
+		>;
+		const errors = validationErrors(resetPasswordSchema, values);
+		if (errors) return HttpResponse.json(errors, { status: 400 });
+		if (!hash || hash === "expired") return notFound("Reset request");
+		return HttpResponse.json({ detail: "Password reset" });
+	}),
 	// Account
 	http.get(url(ENDPOINTS.ACCOUNT.DETAIL), () => {
 		const denied = requireRole(ACCOUNT_ROLES);
