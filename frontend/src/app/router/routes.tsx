@@ -37,6 +37,13 @@ import HelpKeysPage from "@/pages/help/HelpKeys.page";
 import HelpGlossaryPage from "@/pages/help/HelpGlossary.page";
 import HelpFixNamePage from "@/pages/help/HelpFixName.page";
 import HelpMailPage from "@/pages/help/HelpMail.page";
+import HelpMailCompletePage from "@/pages/help/HelpMailComplete.page";
+import HelpFixNameCompletePage from "@/pages/help/HelpFixNameComplete.page";
+import HelpPrivacyPage from "@/pages/help/HelpPrivacy.page";
+import HelpForgottenPage from "@/pages/help/HelpForgotten.page";
+import HelpForgottenRequestedPage from "@/pages/help/HelpForgottenRequested.page";
+import HelpForgottenResetPage from "@/pages/help/HelpForgottenReset.page";
+import HelpForgottenCompletedPage from "@/pages/help/HelpForgottenCompleted.page";
 
 import NuytsiaArticleDetailPage from "@/pages/nuytsia/NuytsiaArticleDetail.page";
 import NuytsiaIssueDetailPage from "@/pages/nuytsia/NuytsiaIssueDetail.page";
@@ -105,7 +112,6 @@ const legacyRoutes: RouteObject[] = [
 	{ path: "signup/complete", loader: redirectTo("/auth/sign-up") },
 	{ path: "signup-confirm", loader: redirectTo("/auth/sign-up") },
 	{ path: "signout", loader: redirectTo("/") },
-	{ path: "help/forgotten/*", loader: redirectTo("/auth/forgot-password") },
 	{
 		path: "browse/photo/:id",
 		loader: redirectTo((p) => `/browse/image/${p.id}`),
@@ -164,13 +170,23 @@ export const routes: RouteObject[] = [
 								path: "searchicons",
 								element: <HelpSearchIconsPage />,
 							},
+							{ path: "privacy", element: <HelpPrivacyPage /> },
 							{
-								path: "fixname/:id?",
-								element: <HelpFixNamePage />,
+								path: "fixname/complete",
+								element: <HelpFixNameCompletePage />,
 							},
+							{ path: "fixname/:id", element: <HelpFixNamePage /> },
+							{ path: "mail", element: <HelpMailPage /> },
+							{ path: "mail/complete", element: <HelpMailCompletePage /> },
+							{ path: "forgotten", element: <HelpForgottenPage /> },
 							{
-								path: "mail",
-								element: <HelpMailPage />,
+								path: "forgotten/requested",
+								element: <HelpForgottenRequestedPage />,
+							},
+							{ path: "forgotten/reset", element: <HelpForgottenResetPage /> },
+							{
+								path: "forgotten/completed",
+								element: <HelpForgottenCompletedPage />,
 							},
 						],
 					},
