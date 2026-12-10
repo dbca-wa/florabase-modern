@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { email, MESSAGES, oneOf, text } from "./validation";
+import {
+	confirmMatches,
+	email,
+	MESSAGES,
+	newPassword,
+	oneOf,
+	passwordText,
+	text,
+} from "@/shared/utils/validation.utils";
 
 export const FIX_NAME_ACTIONS = [
 	{ value: "new", label: "New name" },
@@ -116,48 +124,20 @@ export const forgottenDefaults: ForgottenValues = {
 	securityAnswer: "",
 };
 
-const PASSWORD_MIN = 8;
-const PASSWORD_MAX = 255;
-
-const count = (value: string, pattern: RegExp) =>
-	(value.match(pattern) ?? []).length;
-
-const password = text({ required: true, min: PASSWORD_MIN, max: PASSWORD_MAX });
-
 /** Step three: choosing the new password. */
 export const resetPasswordSchema = z
 	.object({
-		password: password.superRefine((value, ctx) => {
-			if (value === "") return;
-			const needs: [RegExp, string][] = [
-				[/\p{Ll}/gu, "lowercase"],
-				[/\p{Lu}/gu, "uppercase"],
-				[/\p{P}/gu, "punctuation"],
-				[/\p{Nd}/gu, "numeric"],
-			];
-			for (const [pattern, type] of needs) {
-				if (count(value, pattern) < 1) {
-					ctx.addIssue({
-						code: "custom",
-						message: MESSAGES.passwordNeeds(1, type),
-					});
-				}
-			}
-		}),
-		passwordConfirmation: password,
+		password: newPassword(),
+		passwordConfirmation: passwordText(),
 	})
-	.superRefine((values, ctx) => {
-		if (
-			values.passwordConfirmation !== "" &&
-			values.passwordConfirmation !== values.password
-		) {
-			ctx.addIssue({
-				code: "custom",
-				path: ["passwordConfirmation"],
-				message: MESSAGES.passwordMismatch,
-			});
-		}
-	});
+	.superRefine((values, ctx) =>
+		confirmMatches(
+			ctx,
+			values.password,
+			values.passwordConfirmation,
+			"passwordConfirmation"
+		)
+	);
 
 export type ResetPasswordValues = z.infer<typeof resetPasswordSchema>;
 

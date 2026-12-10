@@ -6,7 +6,7 @@ import {
 	useStatisticsYear,
 	useStatisticsYears,
 } from "@/features/flora";
-import { ResultPageNav } from "@/features/taxa";
+import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
 import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {
 	PageLayout,

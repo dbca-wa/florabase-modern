@@ -10,8 +10,11 @@ import {
 	forgottenSchema,
 	type ForgottenValues,
 } from "../schemas/help.schemas";
-import { applyFieldErrors } from "../utils/form.utils";
-import { StackedInput, StackedTextarea } from "./FormFields";
+import { applyFieldErrors } from "@/shared/utils/form.utils";
+import {
+	StackedInput,
+	StackedTextarea,
+} from "@/shared/components/form/FormFields";
 
 const FIELDS = Object.keys(forgottenDefaults) as (keyof ForgottenValues)[];
 

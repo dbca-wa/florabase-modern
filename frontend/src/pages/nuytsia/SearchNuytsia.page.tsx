@@ -8,7 +8,7 @@ import {
 	useNuytsiaSearch,
 	type SearchValues,
 } from "@/features/nuytsia";
-import { ResultPageNav } from "@/features/taxa";
+import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
 import { buildPageNav, pageLink } from "@/features/taxa/utils/search.utils";
 import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import type { NuytsiaSearchParams } from "@/shared/types";

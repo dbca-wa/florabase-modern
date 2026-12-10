@@ -38,7 +38,6 @@ export { SpecimenSearch } from "./components/SpecimenSearch";
 export { specimenPageFromParams } from "./schemas/specimen-search.schema";
 export { FamiliesByLetter, FamilyGenera } from "./components/FamilyBrowse";
 export { NameResultTable } from "./components/NameResultTable";
-export { ResultPageNav } from "./components/ResultPageNav";
 export { RareStatusNote } from "./components/RareStatusNote";
 export { CensusName } from "./components/CensusName";
 export {

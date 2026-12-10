@@ -37,7 +37,7 @@ import {
 	SelectField,
 	TextField,
 } from "./form-controls";
-import { ResultPageNav } from "./ResultPageNav";
+import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
 
 const PAGE_SIZE = 20;
 const AVH_URL = "https://avh.chah.org.au/";

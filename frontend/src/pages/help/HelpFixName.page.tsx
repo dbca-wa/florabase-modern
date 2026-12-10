@@ -17,7 +17,7 @@ import {
 	useSubmitFixName,
 	type FixNameValues,
 } from "@/features/help";
-import { applyFieldErrors } from "@/features/help/utils/form.utils";
+import { applyFieldErrors } from "@/shared/utils/form.utils";
 import { CensusName, useName } from "@/features/taxa";
 import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {

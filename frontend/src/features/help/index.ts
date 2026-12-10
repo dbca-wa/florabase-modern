@@ -14,8 +14,8 @@ export {
 	RadioRow,
 	StackedInput,
 	StackedTextarea,
-} from "./components/FormFields";
-export { applyFieldErrors } from "./utils/form.utils";
+} from "@/shared/components/form/FormFields";
+export { applyFieldErrors } from "@/shared/utils/form.utils";
 export { HelpMap } from "./components/HelpMap";
 export { helpService } from "./services/help.service";
 export {

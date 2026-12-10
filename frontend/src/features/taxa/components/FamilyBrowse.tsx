@@ -14,7 +14,7 @@ import {
 } from "../utils/browse.utils";
 import { NameResultTable } from "./NameResultTable";
 import { RareStatusNote } from "./RareStatusNote";
-import { ResultPageNav } from "./ResultPageNav";
+import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
 
 const Lead = () => (
 	<p className="lead mb-12">
