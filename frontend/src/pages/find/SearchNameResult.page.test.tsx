@@ -50,7 +50,7 @@ describe("quick search results", () => {
 
 	it("rejects an invalid page number", async () => {
 		renderPage("/search/quick?q=acacia&page=abc");
-		expect(await screen.findByText("Bad Request")).toBeInTheDocument();
+		expect(await screen.findByText("400 Bad Request")).toBeInTheDocument();
 	});
 
 	it("has no detectable accessibility violations", async () => {
