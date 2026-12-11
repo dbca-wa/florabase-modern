@@ -225,30 +225,41 @@ export const StackedInput = ({
 	required,
 	type = "text",
 	large,
+	help,
 	...limits
-}: InputFieldProps & { large?: boolean }) => (
-	<div className="mb-4">
-		<label htmlFor={id} className={STACKED_LABEL}>
-			{label}
-			{required && <RequiredMark />}
-		</label>
-		<input
-			id={id}
-			type={type}
-			required={required}
-			aria-invalid={error ? true : undefined}
-			aria-describedby={error ? `${id}-error` : undefined}
-			className={cn(
-				"fb-input",
-				large && "rounded-fb-lg px-4 py-2 text-xl",
-				fieldState(error, submitted)
+}: InputFieldProps & { large?: boolean; help?: ReactNode }) => {
+	const describedBy = [help ? `${id}-help` : null, error ? `${id}-error` : null]
+		.filter(Boolean)
+		.join(" ");
+	return (
+		<div className="mb-4">
+			<label htmlFor={id} className={STACKED_LABEL}>
+				{label}
+				{required && <RequiredMark />}
+			</label>
+			<input
+				id={id}
+				type={type}
+				required={required}
+				aria-invalid={error ? true : undefined}
+				aria-describedby={describedBy || undefined}
+				className={cn(
+					"fb-input",
+					large && "rounded-fb-lg px-4 py-2 text-xl",
+					fieldState(error, submitted)
+				)}
+				{...limits}
+				{...register}
+			/>
+			{help && (
+				<div id={`${id}-help`} className="mt-1 text-[0.875em] text-fb-muted">
+					{help}
+				</div>
 			)}
-			{...limits}
-			{...register}
-		/>
-		<FieldError id={`${id}-error`} error={error} />
-	</div>
-);
+			<FieldError id={`${id}-error`} error={error} />
+		</div>
+	);
+};
 
 /** A labelled multi-line input with the label above it. */
 export const StackedTextarea = ({
@@ -350,7 +361,7 @@ export const HorizontalTextarea = ({
 				required={required}
 				aria-invalid={error ? true : undefined}
 				aria-describedby={error ? `${id}-error` : undefined}
-				className={cn("fb-input", fieldState(error, submitted))}
+				className={cn("fb-input min-h-[110px]", fieldState(error, submitted))}
 				{...register}
 			/>
 			<FieldError id={`${id}-error`} error={error} />
@@ -380,12 +391,7 @@ export const HorizontalRadios = ({
 	flush?: boolean;
 }) => (
 	<fieldset className={cn("-mx-3 flex flex-wrap", flush ? "mb-0" : "mb-4")}>
-		<legend
-			className={cn(
-				H_LABEL,
-				"float-left mb-0 pt-0 text-base md:float-none md:py-[calc(0.375rem+1px)] md:pt-0"
-			)}
-		>
+		<legend className={cn(H_LABEL, "float-left mb-0 pt-0 text-base")}>
 			{label}
 			{required && <RequiredMark />}
 		</legend>

@@ -1,17 +1,6 @@
-import { Outlet } from "react-router";
-import ContentContainer from "./ContentContainer";
+import MainLayout from "./MainLayout";
 
-const AuthLayout = () => {
-	return (
-		<div className="min-h-screen">
-			<div>Auth Layout</div>
-
-			{/* Content */}
-			<ContentContainer>
-				<Outlet />
-			</ContentContainer>
-		</div>
-	);
-};
+/** The frame around the sign in and sign up pages, which is the site's standard frame. */
+const AuthLayout = () => <MainLayout />;
 
 export default AuthLayout;

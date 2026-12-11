@@ -219,10 +219,25 @@ export interface LoginRequest {
 
 export interface SignUpRequest {
 	username: string;
-	email: string;
 	password: string;
-	first_name?: string;
-	last_name?: string;
+	passwordConfirmation: string;
+	/** The access asked for: "specimen" or "user". */
+	requestedRole: string;
+	/** "yes" for a shared or group account. */
+	isGroup: string;
+	givenName: string;
+	surname: string;
+	companyOrGroupName: string;
+	emailAddress: string;
+	telephone: string;
+	street1: string;
+	street2: string;
+	suburb: string;
+	state: string;
+	postalCode: string;
+	country: string;
+	securityQuestion: string;
+	securityAnswer: string;
 }
 
 export interface ForgotPasswordRequest {
@@ -259,6 +274,11 @@ export interface PasswordResetConfirmRequest {
 /** Email address confirmation after sign-up. */
 export interface SignUpConfirmRequest {
 	token: string;
+}
+export interface SignUpConfirmResponse {
+	detail: string;
+	/** Whether the person asked for specimen access when signing up. */
+	wants_specimen_access: boolean;
 }
 
 /** Fields shared by the help forms (contact, mail and fix name). */

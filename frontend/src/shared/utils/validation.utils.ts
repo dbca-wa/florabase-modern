@@ -10,6 +10,10 @@ export const MESSAGES = {
 	notNumber: "Please provide a number.",
 	notInteger: "Please provide an integer.",
 	passwordMismatch: "The confirmation password must match the password.",
+	emailMismatch:
+		"The confirmation email address must match your chosen email address.",
+	authenticationFailed:
+		"Authentication failed. Please check that your credentials are correct before trying again. If you have just signed up to Florabase, check that you have confirmed your email address.",
 	between: (min: number, max: number) =>
 		`You must provide a value between ${min} and ${max} characters long.`,
 	tooShort: (min: number) =>

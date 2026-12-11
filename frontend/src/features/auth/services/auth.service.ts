@@ -5,6 +5,8 @@ import type {
 	LoginRequest,
 	SignUpRequest,
 	ForgotPasswordRequest,
+	SignUpConfirmRequest,
+	SignUpConfirmResponse,
 } from "@/shared/types";
 
 // Authentication is session/cookie based; the client sends credentials on every
@@ -25,6 +27,13 @@ export const authService = {
 	signUp: (payload: SignUpRequest): Promise<{ detail: string }> =>
 		apiClient.postPublic<{ detail: string }>(ENDPOINTS.AUTH.SIGN_UP, payload),
 
+	confirmSignUp: (
+		payload: SignUpConfirmRequest
+	): Promise<SignUpConfirmResponse> =>
+		apiClient.postPublic<SignUpConfirmResponse>(
+			ENDPOINTS.AUTH.SIGN_UP_CONFIRM,
+			payload
+		),
 	forgotPassword: (
 		payload: ForgotPasswordRequest
 	): Promise<{ detail: string }> =>
