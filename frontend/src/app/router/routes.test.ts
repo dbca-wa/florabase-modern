@@ -77,8 +77,10 @@ describe("legacy address redirects", () => {
 	it.each([
 		["/signin", "/auth/login"],
 		["/signup", "/auth/sign-up"],
-		["/signup-confirm?c=abc", "/auth/sign-up?c=abc"],
-		["/signup/complete", "/auth/sign-up"],
+		["/signup-confirm?c=abc", "/auth/sign-up/confirm?c=abc"],
+		["/signup/complete?success=yes", "/auth/sign-up/complete?success=yes"],
+		["/account-password/edit", "/account-password"],
+		["/account-email/add", "/account-email"],
 		["/signout", "/"],
 		["/browse/photo/42", "/browse/image/42"],
 		["/browse/key/42", "/keys/taxon/42"],

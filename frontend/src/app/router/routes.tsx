@@ -76,6 +76,8 @@ import FloraProjectsPage from "@/pages/flora/FloraProjects.page";
 // Auth Pages
 import LoginPage from "@/pages/auth/Login.page";
 import SignUpPage from "@/pages/auth/SignUp.page";
+import SignUpCompletePage from "@/pages/auth/SignUpComplete.page";
+import SignUpConfirmPage from "@/pages/auth/SignUpConfirm.page";
 import ForgotPasswordPage from "@/pages/auth/ForgotPassword.page";
 
 // Protected Pages
@@ -109,8 +111,10 @@ const redirectTo =
 const legacyRoutes: RouteObject[] = [
 	{ path: "signin", loader: redirectTo("/auth/login") },
 	{ path: "signup", loader: redirectTo("/auth/sign-up") },
-	{ path: "signup/complete", loader: redirectTo("/auth/sign-up") },
-	{ path: "signup-confirm", loader: redirectTo("/auth/sign-up") },
+	{ path: "signup/complete", loader: redirectTo("/auth/sign-up/complete") },
+	{ path: "signup-confirm", loader: redirectTo("/auth/sign-up/confirm") },
+	{ path: "account-password/edit", loader: redirectTo("/account-password") },
+	{ path: "account-email/add", loader: redirectTo("/account-email") },
 	{ path: "signout", loader: redirectTo("/") },
 	{
 		path: "browse/photo/:id",
@@ -321,6 +325,8 @@ export const routes: RouteObject[] = [
 							children: [
 								{ path: "login", element: <LoginPage /> },
 								{ path: "sign-up", element: <SignUpPage /> },
+								{ path: "sign-up/complete", element: <SignUpCompletePage /> },
+								{ path: "sign-up/confirm", element: <SignUpConfirmPage /> },
 								{
 									path: "forgot-password",
 									element: <ForgotPasswordPage />,
