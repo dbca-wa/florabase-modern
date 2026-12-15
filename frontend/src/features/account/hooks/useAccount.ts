@@ -16,28 +16,41 @@ export const useAccount = () =>
 		staleTime: 5 * 60 * 1000,
 	});
 
+/** Adds an email address. Field errors are left for the form to show. */
 export const useAddEmail = () => {
 	const queryClient = useQueryClient();
 	return useMutation({
 		mutationFn: (payload: AddEmailPayload) => accountService.addEmail(payload),
-		onSuccess: async (response) => {
+		onSuccess: async () => {
 			await queryClient.invalidateQueries({ queryKey: accountKeys.all });
-			toast.success(response.detail || "Email address added.");
-		},
-		onError: (error: ApiError) => {
-			toast.error(error.message || "Could not add the email address.");
+			toast.success(
+				"Your email address was successfully added, please check your email account for a confirmation message."
+			);
 		},
 	});
 };
 
+/** Changes the password. Field errors are left for the form to show. */
 export const useChangePassword = () =>
 	useMutation({
 		mutationFn: (payload: ChangePasswordPayload) =>
 			accountService.changePassword(payload),
-		onSuccess: (response) => {
-			toast.success(response.detail || "Password updated.");
-		},
-		onError: (error: ApiError) => {
-			toast.error(error.message || "Could not update the password.");
+		onSuccess: () => {
+			toast.success("Password successfully changed");
 		},
 	});
+
+/** Deletes the signed-in account. */
+export const useDeleteAccount = () => {
+	const queryClient = useQueryClient();
+	return useMutation({
+		mutationFn: accountService.remove,
+		onSuccess: () => {
+			queryClient.removeQueries({ queryKey: accountKeys.all });
+			toast.success("Account successfully deleted");
+		},
+		onError: (error: ApiError) => {
+			toast.error(error.message || "Your account could not be deleted.");
+		},
+	});
+};

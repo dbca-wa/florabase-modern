@@ -1,171 +1,114 @@
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/shared/components/ui/button";
-import { Input } from "@/shared/components/ui/input";
+import { useAuthStore } from "@/app/providers/store.provider";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
-import {
+	changePasswordDefaults,
 	changePasswordSchema,
 	useChangePassword,
 	type ChangePasswordValues,
 } from "@/features/account";
+import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
+import { StackedInput } from "@/shared/components/form/FormFields";
+import {
+	PageLayout,
+	Preamble,
+} from "@/shared/components/layout/ContentContainer";
+import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import { applyFieldErrors } from "@/shared/utils/form.utils";
 
+const FIELDS = Object.keys(
+	changePasswordDefaults
+) as (keyof ChangePasswordValues)[];
+
+/** Changes the signed-in account's password, then signs the account out. */
 const AccountPasswordPage = () => {
 	const navigate = useNavigate();
+	const authStore = useAuthStore();
 	const changePassword = useChangePassword();
-
 	const {
 		register,
 		handleSubmit,
-		formState: { errors },
+		setError,
+		formState: { errors, isSubmitted },
 	} = useForm<ChangePasswordValues>({
 		resolver: zodResolver(changePasswordSchema),
-		defaultValues: {
-			oldPassword: "",
-			newPassword: "",
-			newPasswordConfirmation: "",
-		},
+		defaultValues: changePasswordDefaults,
 	});
 
 	const onSubmit = async (values: ChangePasswordValues) => {
 		try {
-			await changePassword.mutateAsync({
-				old_password: values.oldPassword,
-				new_password: values.newPassword,
-			});
-			navigate("/account");
-		} catch {
-			// Error surfaced by the mutation's toast.
+			await changePassword.mutateAsync(values);
+			await authStore.logout();
+			navigate("/", { replace: true });
+		} catch (error) {
+			applyFieldErrors(error, FIELDS, setError);
 		}
 	};
 
+	const field = (key: keyof ChangePasswordValues) => ({
+		register: register(key),
+		error: errors[key]?.message,
+		submitted: isSubmitted,
+	});
+
 	return (
-		<div className="container mt-5">
-			<main className="col">
-				<form
-					onSubmit={handleSubmit(onSubmit)}
-					className="max-w-2xl mx-auto"
-					noValidate
-				>
-					<Card>
-						<CardHeader>
-							<CardTitle>Change Password</CardTitle>
-						</CardHeader>
-						<CardContent className="space-y-4">
-							<p className="text-muted-foreground">
-								Update your account password. Choose a strong password that you
-								haven't used before.
-							</p>
-
-							<div>
-								<label htmlFor="oldPassword" className="block mb-1 font-medium">
-									Current Password
-								</label>
-								<Input
-									id="oldPassword"
-									type="password"
-									autoComplete="current-password"
-									aria-invalid={!!errors.oldPassword}
-									aria-describedby={
-										errors.oldPassword ? "old-password-error" : undefined
-									}
-									{...register("oldPassword")}
-								/>
-								{errors.oldPassword && (
-									<p
-										id="old-password-error"
-										role="alert"
-										className="text-red-600 text-sm mt-1"
-									>
-										{errors.oldPassword.message}
-									</p>
-								)}
-							</div>
-
-							<div>
-								<label htmlFor="newPassword" className="block mb-1 font-medium">
-									New Password
-								</label>
-								<Input
-									id="newPassword"
-									type="password"
-									autoComplete="new-password"
-									aria-invalid={!!errors.newPassword}
-									aria-describedby={
-										errors.newPassword ? "new-password-error" : undefined
-									}
-									{...register("newPassword")}
-								/>
-								{errors.newPassword && (
-									<p
-										id="new-password-error"
-										role="alert"
-										className="text-red-600 text-sm mt-1"
-									>
-										{errors.newPassword.message}
-									</p>
-								)}
-							</div>
-
-							<div>
-								<label
-									htmlFor="newPasswordConfirmation"
-									className="block mb-1 font-medium"
-								>
-									Confirm New Password
-								</label>
-								<Input
-									id="newPasswordConfirmation"
-									type="password"
-									autoComplete="new-password"
-									aria-invalid={!!errors.newPasswordConfirmation}
-									aria-describedby={
-										errors.newPasswordConfirmation
-											? "confirm-password-error"
-											: undefined
-									}
-									{...register("newPasswordConfirmation")}
-								/>
-								{errors.newPasswordConfirmation && (
-									<p
-										id="confirm-password-error"
-										role="alert"
-										className="text-red-600 text-sm mt-1"
-									>
-										{errors.newPasswordConfirmation.message}
-									</p>
-								)}
-							</div>
-
-							<div className="flex flex-col sm:flex-row gap-3">
-								<Button
-									type="submit"
-									className="min-h-[44px] flex-grow"
-									disabled={changePassword.isPending}
-								>
-									{changePassword.isPending
-										? "Updating password..."
-										: "Update Password"}
-								</Button>
-								<Button
-									type="button"
-									variant="outline"
-									className="min-h-[44px]"
-									onClick={() => navigate("/account")}
-								>
-									Cancel
-								</Button>
-							</div>
-						</CardContent>
-					</Card>
-				</form>
-			</main>
-		</div>
+		<PageLayout
+			preamble={
+				<Preamble>
+					<PageTitle>Change your Account Password</PageTitle>
+				</Preamble>
+			}
+		>
+			{Object.keys(errors).length > 0 && (
+				<WarningAlert variant="danger" title="Error" dismissible>
+					<p>
+						We were not able to process your form. Please correct the problems
+						identified below and try again.
+					</p>
+				</WarningAlert>
+			)}
+			<form onSubmit={handleSubmit(onSubmit)} noValidate>
+				<StackedInput
+					id="oldPassword"
+					label="Old Password"
+					type="password"
+					required
+					{...field("oldPassword")}
+				/>
+				<StackedInput
+					id="newPassword"
+					label="New Password"
+					type="password"
+					required
+					minLength={8}
+					maxLength={255}
+					{...field("newPassword")}
+				/>
+				<StackedInput
+					id="newPasswordConfirmation"
+					label="Confirm New Password"
+					type="password"
+					required
+					minLength={8}
+					maxLength={255}
+					{...field("newPasswordConfirmation")}
+				/>
+				<div className="mb-4">
+					<button
+						type="submit"
+						disabled={changePassword.isPending}
+						className={fbButton("primary")}
+					>
+						Submit
+					</button>{" "}
+					<Link className={fbButton("secondary")} to="/account">
+						Cancel
+					</Link>
+				</div>
+			</form>
+		</PageLayout>
 	);
 };
 

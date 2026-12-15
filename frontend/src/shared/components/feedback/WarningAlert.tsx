@@ -6,7 +6,7 @@ interface WarningAlertProps {
 	children: ReactNode;
 	className?: string;
 	/** "danger" is the red error box used for form problems. */
-	variant?: "warning" | "danger" | "info";
+	variant?: "warning" | "danger" | "info" | "success";
 	/** A heading above the message. */
 	title?: string;
 	/** The heading element, chosen to fit the page outline; it looks the same either way. */
@@ -22,6 +22,8 @@ const VARIANTS = {
 	danger:
 		"border-[#e09eac] bg-[#f0cfd6] text-[#470513] [&_a]:font-bold [&_a]:text-inherit",
 	info: "border-[#bed6f6] bg-[#dfeafb] text-[#253d5d] [&_a]:font-bold [&_a]:text-inherit",
+	success:
+		"border-[#b0e4bb] bg-[#d8f1dd] text-[#174b22] [&_a]:font-bold [&_a]:text-inherit",
 };
 
 /**
@@ -51,7 +53,7 @@ export const WarningAlert = ({
 				className
 			)}
 		>
-			{variant === "info" ? (
+			{variant === "info" || variant === "success" ? (
 				<SquareInfoIcon className="box-content h-8 w-10 shrink-0 self-stretch pt-4" />
 			) : (
 				<SquareExclamationIcon className="box-content h-8 w-10 shrink-0 self-stretch pt-4" />

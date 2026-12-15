@@ -1,116 +1,327 @@
-import { Link } from "react-router";
-import { useAccount } from "@/features/account";
-import { Button } from "@/shared/components/ui/button";
+import { Fragment, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { FaTrash } from "react-icons/fa6";
+import { useAuthStore } from "@/app/providers/store.provider";
+import { useAccount, useDeleteAccount } from "@/features/account";
+import { ConfirmDialog } from "@/shared/components/feedback/ConfirmDialog";
+import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
+	PageLayout,
+	Preamble,
+} from "@/shared/components/layout/ContentContainer";
+import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import type { AccountUser } from "@/shared/types";
+import {
+	accountFullName,
+	accountRepresentative,
+	accountType,
+	formatRenewalAmount,
+	formatRenewalDate,
+	formatTelephone,
+	hasAddress,
+	hasMissingData,
+	isPayingCustomer,
+	lastSeenDate,
+	signedUpDate,
+} from "@/shared/utils/account.utils";
 
-// The account area is only meaningful for a signed-in user; route protection is
-// applied in the auth layer. This page reads the current account and presents it.
+const TH = "text-left align-top";
+const NONE = <em>None recorded</em>;
 
-const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
-	<div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b py-3 last:border-b-0">
-		<span className="font-medium text-gray-700">{label}</span>
-		<span className="sm:text-right">{value}</span>
-	</div>
-);
-
-const AccountPage = () => {
-	const { data: account, isLoading, isError } = useAccount();
-
-	if (isLoading) {
+/** The account's email addresses, each with the actions the original offers. */
+const EmailRows = ({ account }: { account: AccountUser }) => {
+	if (account.emails.length === 0) {
 		return (
-			<div className="container mx-auto px-4 py-10">
-				<p className="text-gray-500">Loading your account...</p>
-			</div>
+			<tr>
+				<th className={TH}>Email Addresses</th>
+				<td>{NONE}</td>
+				<td>
+					<Link to="/account-email">Add an email address</Link>
+				</td>
+			</tr>
 		);
 	}
-
-	if (isError || !account) {
-		return (
-			<div className="container mx-auto px-4 py-10">
-				<p className="text-red-600">
-					Unable to load your account. Please try again later.
-				</p>
-			</div>
-		);
-	}
-
-	const fullName = [account.first_name, account.last_name]
-		.filter(Boolean)
-		.join(" ");
-
-	const hasFullSpecimenAccess = account.roles.includes("specimen");
-	const accountType = hasFullSpecimenAccess
-		? "Full Specimen Access"
-		: "Standard Access";
-
+	const deletable = account.emails.length > 1;
 	return (
-		<div className="container mx-auto px-4 py-6 max-w-3xl">
-			<main id="main-content" className="space-y-6">
-				<Card>
-					<CardHeader>
-						<CardTitle>Account Information</CardTitle>
-					</CardHeader>
-					<CardContent>
-						<Row label="Account Username" value={account.username} />
-						<Row
-							label="Account Password"
-							value={
-								<Link
-									to="/account-password"
-									className="text-blue-600 underline"
-								>
-									Change
-								</Link>
-							}
-						/>
-						{fullName && <Row label="Account Name" value={fullName} />}
-						<Row
-							label="Email Address"
-							value={
-								<span className="flex flex-col sm:items-end gap-1">
-									<span>{account.email}</span>
-									<Link
-										to="/account-email"
-										className="text-blue-600 underline text-sm"
-									>
-										Add another email address
-									</Link>
-								</span>
-							}
-						/>
-						<Row label="Account Type" value={accountType} />
-						{account.subscription && (
+		<>
+			<tr>
+				<th className={TH} rowSpan={account.emails.length + 1}>
+					Email Addresses
+				</th>
+			</tr>
+			{account.emails.map((email) => (
+				<tr key={email.id}>
+					<td className="pb-4">
+						<strong>{email.email_address}</strong>
+						{email.is_primary && (
 							<>
-								<Row
-									label="Subscription"
-									value={account.subscription.is_active ? "Active" : "Inactive"}
-								/>
-								{account.subscription.expires_at && (
-									<Row
-										label="Renewal Date"
-										value={account.subscription.expires_at}
-									/>
-								)}
+								<br />
+								Primary email address
 							</>
 						)}
-					</CardContent>
-				</Card>
+						{!email.confirmed_on && (
+							<>
+								<br />
+								This address has not yet been confirmed! <br />
+								<Link to={`/account-email/resend-confirmation/${email.id}`}>
+									Resend Confirmation
+								</Link>
+							</>
+						)}
+						{!email.is_primary && (
+							<>
+								<br />
+								<Link to={`/account-email/set-primary/${email.id}`}>
+									Set Primary
+								</Link>
+							</>
+						)}
+					</td>
+					<td>
+						{deletable && !email.is_primary && (
+							<Link
+								to={`/account-email/delete/${email.id}`}
+								className="text-fb-danger"
+							>
+								Delete
+							</Link>
+						)}
+					</td>
+				</tr>
+			))}
+			<tr>
+				<td />
+				<td>
+					<Link to="/account-email">Add another email address</Link>
+				</td>
+			</tr>
+		</>
+	);
+};
 
-				<div className="flex flex-col sm:flex-row gap-3">
-					<Button asChild className="min-h-[44px]">
-						<Link to="/account-password">Change Password</Link>
-					</Button>
-					<Button asChild variant="outline" className="min-h-[44px]">
-						<Link to="/account-email">Add Email Address</Link>
-					</Button>
-				</div>
-			</main>
-		</div>
+const Address = ({ account }: { account: AccountUser }) => {
+	const address = account.address;
+	if (!address || !hasAddress(account)) return <td>{NONE}</td>;
+	return (
+		<td className="h-card">
+			<div className="p-adr">
+				{(address.street1 || address.street2) && (
+					<span className="p-street-address">
+						{[address.street1, address.street2].filter(Boolean).map((line) => (
+							<Fragment key={line}>
+								{line},<br />
+							</Fragment>
+						))}
+					</span>
+				)}
+				{[
+					["p-locality", address.suburb],
+					["p-region", address.state],
+					["p-postal-code", address.postal_code],
+					["p-country-name", address.country],
+				]
+					.filter(([, value]) => value)
+					.map(([className, value]) => (
+						<Fragment key={className}>
+							<span className={className ?? undefined}>{value}</span>{" "}
+						</Fragment>
+					))}
+			</div>
+		</td>
+	);
+};
+
+const AccountTable = ({ account }: { account: AccountUser }) => {
+	const representative = accountRepresentative(account);
+	return (
+		<table className="fb-table">
+			<tbody>
+				<tr>
+					<th className={TH}>Account Username</th>
+					<td className="text-[calc(1.275rem+0.3vw)] xl:text-2xl">
+						{account.username}
+					</td>
+					<td />
+				</tr>
+				<tr>
+					<th className={TH}>Account Password</th>
+					<td>
+						<em>hidden</em>
+					</td>
+					<td>
+						<Link to="/account-password">Change</Link>
+					</td>
+				</tr>
+				<tr>
+					<th className={TH}>Account Name</th>
+					<td>{accountFullName(account)}</td>
+					<td />
+				</tr>
+				{representative && (
+					<tr>
+						<th className={TH}>Account Representative</th>
+						<td>{representative}</td>
+						<td />
+					</tr>
+				)}
+				<EmailRows account={account} />
+				<tr>
+					<th className={TH}>Telephone</th>
+					<td>
+						{account.telephone ? formatTelephone(account.telephone) : NONE}
+					</td>
+					<td />
+				</tr>
+				<tr>
+					<th className={TH}>Address</th>
+					<Address account={account} />
+					<td />
+				</tr>
+				<tr>
+					<th className={TH}>Security Question</th>
+					<td>
+						<em>hidden</em>
+					</td>
+					<td />
+				</tr>
+				<tr>
+					<th className={TH}>Account Type</th>
+					<td>{accountType(account)}</td>
+					<td />
+				</tr>
+				{isPayingCustomer(account) && (
+					<>
+						<tr>
+							<th className={TH}>Account Renewal Date</th>
+							<td>{formatRenewalDate(account.renew_on)}</td>
+							<td />
+						</tr>
+						<tr>
+							<th className={TH}>Account Renewal Amount</th>
+							<td>{formatRenewalAmount(account.renew_amount)}</td>
+							<td />
+						</tr>
+					</>
+				)}
+				<tr>
+					<th className={TH}>Last Seen</th>
+					<td>{lastSeenDate(account)}</td>
+					<td />
+				</tr>
+				<tr>
+					<th className={TH}>Signed Up On</th>
+					<td>{signedUpDate(account)}</td>
+					<td />
+				</tr>
+			</tbody>
+		</table>
+	);
+};
+
+/** The signed-in account's details, with links to change them. */
+const AccountPage = () => {
+	const { data: account, isError } = useAccount();
+	const authStore = useAuthStore();
+	const navigate = useNavigate();
+	const remove = useDeleteAccount();
+	const [confirming, setConfirming] = useState(false);
+
+	const onDelete = async () => {
+		try {
+			await remove.mutateAsync();
+			setConfirming(false);
+			await authStore.logout();
+			navigate("/", { replace: true });
+		} catch {
+			// The mutation reports the failure.
+		}
+	};
+
+	return (
+		<PageLayout
+			preamble={
+				<Preamble>
+					<PageTitle>Your Account</PageTitle>
+				</Preamble>
+			}
+		>
+			{isError && (
+				<WarningAlert title="No such user">
+					<p>There is no such user.</p>
+				</WarningAlert>
+			)}
+			{account && (
+				<>
+					{hasMissingData(account) && (
+						<WarningAlert>
+							<p>
+								<strong>Psst!</strong> Your account is missing some crucial
+								information that will help you if you forget your password. You
+								should edit your account and provide the values noted below as “
+								<em>None recorded</em>”.
+							</p>
+						</WarningAlert>
+					)}
+					<AccountTable account={account} />
+					<div
+						className="mt-4 flex flex-wrap"
+						role="toolbar"
+						aria-label="Button toolbar"
+					>
+						<div className="mr-auto">
+							<Link className={fbButton("primary", "lg")} to="/account/edit">
+								Edit
+							</Link>
+						</div>
+						<div>
+							<button
+								type="button"
+								className={fbButton("danger", "lg")}
+								title="Delete my account"
+								onClick={() => setConfirming(true)}
+							>
+								<FaTrash
+									className="inline-block h-[1em] w-[1.25em] align-[-0.125em]"
+									aria-hidden
+								/>{" "}
+								Delete my account
+							</button>
+						</div>
+					</div>
+					<ConfirmDialog
+						open={confirming}
+						title="Confirm account deletion"
+						onClose={() => setConfirming(false)}
+						cancel={
+							<button
+								type="button"
+								className={fbButton("secondary")}
+								onClick={() => setConfirming(false)}
+							>
+								Cancel
+							</button>
+						}
+						actions={
+							<button
+								type="button"
+								className={fbButton("danger")}
+								disabled={remove.isPending}
+								onClick={onDelete}
+							>
+								<FaTrash
+									className="inline-block h-[1em] w-[1.25em] align-[-0.125em]"
+									aria-hidden
+								/>{" "}
+								Delete
+							</button>
+						}
+					>
+						<p>Are you sure you want to delete your account?</p>
+					</ConfirmDialog>
+				</>
+			)}
+		</PageLayout>
 	);
 };
 

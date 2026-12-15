@@ -1,32 +1,64 @@
 import { z } from "zod";
+import {
+	MESSAGES,
+	confirmMatches,
+	email,
+	newPassword,
+	passwordText,
+	text,
+} from "@/shared/utils/validation.utils";
 
+/** Adding another email address: the current password, then the address twice. */
 export const addEmailSchema = z
 	.object({
-		password: z.string().min(1, "Current password is required."),
-		email: z.string().email("Please enter a valid email address."),
-		emailConfirmation: z.string().email("Please confirm your email address."),
+		password: passwordText(),
+		newEmailAddress: email({ min: 4, max: 128 }),
+		newEmailAddressConfirmation: email({ min: 4, max: 128 }),
 	})
-	.refine((data) => data.email === data.emailConfirmation, {
-		message: "Email addresses do not match.",
-		path: ["emailConfirmation"],
-	});
-
-export const changePasswordSchema = z
-	.object({
-		oldPassword: z.string().min(1, "Current password is required."),
-		newPassword: z
-			.string()
-			.min(8, "New password must be at least 8 characters long."),
-		newPasswordConfirmation: z.string().min(1, "Please confirm your password."),
-	})
-	.refine((data) => data.newPassword === data.newPasswordConfirmation, {
-		message: "New passwords do not match.",
-		path: ["newPasswordConfirmation"],
-	})
-	.refine((data) => data.oldPassword !== data.newPassword, {
-		message: "New password must be different from your current password.",
-		path: ["newPassword"],
+	.superRefine((values, ctx) => {
+		if (
+			values.newEmailAddressConfirmation !== "" &&
+			values.newEmailAddressConfirmation !== values.newEmailAddress
+		) {
+			ctx.addIssue({
+				code: "custom",
+				path: ["newEmailAddressConfirmation"],
+				message: MESSAGES.emailMismatch,
+			});
+		}
 	});
 
 export type AddEmailValues = z.infer<typeof addEmailSchema>;
+
+export const addEmailDefaults: AddEmailValues = {
+	password: "",
+	newEmailAddress: "",
+	newEmailAddressConfirmation: "",
+};
+
+/**
+ * Changing the password. The old password has no length limits so that very
+ * old passwords can still be changed.
+ */
+export const changePasswordSchema = z
+	.object({
+		oldPassword: text({ required: true }),
+		newPassword: newPassword(),
+		newPasswordConfirmation: passwordText(),
+	})
+	.superRefine((values, ctx) =>
+		confirmMatches(
+			ctx,
+			values.newPassword,
+			values.newPasswordConfirmation,
+			"newPasswordConfirmation"
+		)
+	);
+
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
+
+export const changePasswordDefaults: ChangePasswordValues = {
+	oldPassword: "",
+	newPassword: "",
+	newPasswordConfirmation: "",
+};
