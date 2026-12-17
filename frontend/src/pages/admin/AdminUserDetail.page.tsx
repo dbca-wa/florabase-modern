@@ -1,105 +1,178 @@
-import { useParams, Link } from "react-router";
-import { useAdminUser } from "@/features/admin";
-import { Button } from "@/shared/components/ui/button";
+import { Fragment, useState, type ReactNode } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { FaPencil, FaTrash, FaUsers } from "react-icons/fa6";
+import { DeleteUserDialog, useAdminUser } from "@/features/admin";
+import { Error404Page } from "@/pages/ErrorStatus.page";
+import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
-import { AdminSidebar } from "./components/AdminSidebar";
+	PageLayout,
+	Preamble,
+} from "@/shared/components/layout/ContentContainer";
+import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import type { AccountUser } from "@/shared/types";
+import {
+	ROLE_NAMES,
+	accountFullName,
+	filingLetter,
+	formatRenewalAmount,
+	formatRenewalDate,
+	hasMissingData,
+	isPayingCustomer,
+	lastSeenDate,
+	needsRenewal,
+	roleNames,
+	signedUpDate,
+} from "@/shared/utils/account.utils";
 
-// Read-only view of a single account. Editing and account actions are handled
-// alongside the auth work; this presents the account details.
+const ICON = "inline-block h-[1em] w-[1.25em] align-[-0.125em]";
 
-const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
-	<div className="flex flex-col sm:flex-row sm:justify-between gap-1 border-b py-3 last:border-b-0">
-		<span className="font-medium text-gray-700">{label}</span>
-		<span className="sm:text-right">{value}</span>
-	</div>
+const Row = ({ label, children }: { label: string; children: ReactNode }) => (
+	<tr>
+		<th className="text-left" scope="row">
+			{label}
+		</th>
+		<td>{children}</td>
+	</tr>
 );
 
+/** A row shown only when the account has a value for it. */
+const OptionalRow = ({
+	label,
+	value,
+}: {
+	label: string;
+	value: string | null | undefined;
+}) => (value ? <Row label={label}>{value}</Row> : null);
+
+const Details = ({ user }: { user: AccountUser }) => (
+	<table className="fb-table fb-table-striped">
+		<tbody>
+			<Row label="Shared (Group) Account?">{user.is_group ? "Yes" : "No"}</Row>
+			<Row label="Username">{user.username}</Row>
+			{user.emails.length > 0 && (
+				<Row label="Email Addresses">
+					{user.emails.map((email) => (
+						<Fragment key={email.id}>
+							<a href={`mailto:${email.email_address}`}>
+								{email.email_address}
+							</a>
+							{email.is_primary && " (Primary)"}{" "}
+						</Fragment>
+					))}
+				</Row>
+			)}
+			<Row label="Roles">{roleNames(user).join(", ")}</Row>
+			<Row label="Given Name">{user.first_name || "Not set"}</Row>
+			<Row label="Surname">{user.last_name || "Not set"}</Row>
+			<Row label="Company or Group Name">{user.group_name || "Not set"}</Row>
+			<Row label="Requested Role">
+				{user.requested_role ? ROLE_NAMES[user.requested_role] : "Unknown"}
+			</Row>
+			<OptionalRow label="Telephone" value={user.telephone} />
+			<OptionalRow label="Street 1" value={user.address?.street1} />
+			<OptionalRow label="Street 2" value={user.address?.street2} />
+			<OptionalRow label="Suburb" value={user.address?.suburb} />
+			<OptionalRow label="State" value={user.address?.state} />
+			<OptionalRow label="Postal Code" value={user.address?.postal_code} />
+			<OptionalRow label="Country" value={user.address?.country} />
+			{isPayingCustomer(user) && (
+				<>
+					<Row label="Renew On">{formatRenewalDate(user.renew_on)}</Row>
+					<Row label="Renew Amount">
+						{formatRenewalAmount(user.renew_amount) ?? "Not set"}
+					</Row>
+				</>
+			)}
+			<Row label="Enabled?">{user.is_enabled ? "Yes" : "No"}</Row>
+			<Row label="Last Seen On">{lastSeenDate(user)}</Row>
+		</tbody>
+	</table>
+);
+
+/** One account as an administrator sees it. */
 const AdminUserDetailPage = () => {
-	const { id } = useParams<{ id: string }>();
-	const { data: user, isLoading, isError } = useAdminUser(id);
+	const { id } = useParams();
+	const navigate = useNavigate();
+	const { data: user, isError } = useAdminUser(id);
+	const [deleting, setDeleting] = useState(false);
+
+	if (isError) return <Error404Page />;
+	if (!user) return null;
+
+	const representative =
+		user.is_group && user.last_name
+			? `Representative ${user.first_name ?? ""} ${user.last_name}`
+			: undefined;
 
 	return (
-		<div className="container mx-auto px-4 py-6">
-			<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-				<main className="lg:col-span-3 space-y-4">
-					<div className="flex items-center justify-between gap-3">
-						<h1 className="text-2xl font-bold">User Account</h1>
-						<Button asChild variant="outline" className="min-h-[44px]">
-							<Link to="/admin/users">Back to Users</Link>
-						</Button>
-					</div>
-
-					{isLoading && (
-						<p className="text-gray-500 py-6">Loading account...</p>
-					)}
-					{isError && (
-						<p className="text-red-600 py-6">
-							This account could not be found.
-						</p>
-					)}
-
-					{user && (
-						<Card>
-							<CardHeader>
-								<CardTitle>
-									{[user.first_name, user.last_name]
-										.filter(Boolean)
-										.join(" ") || user.username}
-								</CardTitle>
-							</CardHeader>
-							<CardContent>
-								<Row label="Username" value={user.username} />
-								<Row label="Email" value={user.email} />
-								<Row
-									label="Roles"
-									value={
-										user.roles.length > 0 ? (
-											<span className="flex flex-wrap gap-1 sm:justify-end">
-												{user.roles.map((role) => (
-													<span
-														key={role}
-														className="inline-block rounded bg-gray-100 px-2 py-0.5 text-xs"
-													>
-														{role}
-													</span>
-												))}
-											</span>
-										) : (
-											<em className="text-gray-500">None</em>
-										)
-									}
-								/>
-								{user.subscription && (
-									<>
-										<Row
-											label="Subscription"
-											value={
-												user.subscription.is_active ? "Active" : "Inactive"
-											}
-										/>
-										{user.subscription.expires_at && (
-											<Row
-												label="Expires"
-												value={user.subscription.expires_at}
-											/>
-										)}
-									</>
-								)}
-							</CardContent>
-						</Card>
-					)}
-				</main>
-
-				<div className="lg:col-span-1">
-					<AdminSidebar current="users" />
-				</div>
+		<PageLayout
+			preamble={
+				<Preamble>
+					<PageTitle subtitle={representative}>
+						{accountFullName(user)}
+					</PageTitle>
+				</Preamble>
+			}
+		>
+			<div className="mb-4 inline-flex" role="group" aria-label="Button group">
+				<Link
+					className={fbButton("secondary", "md", "rounded-r-none")}
+					to={`/admin/users?letter=${filingLetter(user)}`}
+				>
+					<FaUsers className={ICON} aria-hidden /> List by Surname
+				</Link>
+				<Link
+					className={fbButton("secondary", "md", "-ml-px rounded-l-none")}
+					to={`/admin/users/edit/${user.id}`}
+				>
+					<FaPencil className={ICON} aria-hidden /> Edit
+				</Link>
 			</div>
-		</div>
+			{needsRenewal(user) && (
+				<WarningAlert variant="info">
+					<p>
+						This account needs renewal. Visit the{" "}
+						<Link to="/admin/renewals">Renewals</Link> page to manage this
+						account.
+					</p>
+				</WarningAlert>
+			)}
+			{hasMissingData(user) && (
+				<WarningAlert>
+					<p>
+						<strong>Psst!</strong> This account is missing some crucial
+						information. The user sees this message if they access their Account
+						page when signed in.
+					</p>
+				</WarningAlert>
+			)}
+			{!user.is_enabled && (
+				<WarningAlert>
+					This account is <strong>disabled</strong>.
+				</WarningAlert>
+			)}
+			<Details user={user} />
+			<p>
+				<strong>Signed Up On:</strong> {signedUpDate(user)}
+			</p>
+			<hr className="my-4 border-t border-current opacity-25" />
+			<p>
+				<button
+					type="button"
+					className={fbButton("danger")}
+					title={`Delete the account of ${accountFullName(user)}`}
+					onClick={() => setDeleting(true)}
+				>
+					<FaTrash className={ICON} aria-hidden /> Delete
+				</button>
+			</p>
+			<DeleteUserDialog
+				user={deleting ? user : null}
+				onClose={() => setDeleting(false)}
+				onDeleted={() => navigate(`/admin/users?letter=${filingLetter(user)}`)}
+			/>
+		</PageLayout>
 	);
 };
 

@@ -1,78 +1,126 @@
 import { Link } from "react-router";
-import { useRenewals } from "@/features/admin";
-import { Button } from "@/shared/components/ui/button";
+import { FaEnvelope, FaUser } from "react-icons/fa6";
 import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@/shared/components/ui/card";
-import { Alert, AlertDescription } from "@/shared/components/ui/alert";
-import { AdminSidebar } from "./components/AdminSidebar";
+	AdminSidebar,
+	useRenewalAction,
+	useRenewals,
+	useToggleUserDisabled,
+	type RenewalAction,
+} from "@/features/admin";
+import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
+import {
+	PageLayout,
+	Preamble,
+} from "@/shared/components/layout/ContentContainer";
+import { FbCard, FbCardBody } from "@/shared/components/layout/FbCard";
+import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import type { AccountUser } from "@/shared/types";
+import { accountFullName, expiryNote } from "@/shared/utils/account.utils";
 
-// Accounts due for renewal. Renewal/notice/cancel actions are handled by the
-// backend; the controls are wired up alongside the auth work.
+const ICON = "inline-block h-[1em] w-[1.25em] align-[-0.125em]";
+const NOTE = "mt-1 mb-4 text-[0.875em] text-fb-muted";
 
-const AdminRenewalsPage = () => {
-	const { data, isLoading, isError } = useRenewals();
-	const renewals = data?.results ?? [];
-
+const RenewalCard = ({ user }: { user: AccountUser }) => {
+	const action = useRenewalAction();
+	const toggle = useToggleUserDisabled();
+	const run = (name: RenewalAction) =>
+		action.mutate({ id: user.id, action: name });
 	return (
-		<div className="container mx-auto px-4 py-6">
-			<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-				<main className="lg:col-span-3">
-					<h1 className="text-2xl font-bold mb-4">Account Renewals</h1>
-
-					{isLoading && <p className="text-gray-500 py-6">Loading...</p>}
-					{isError && (
-						<p className="text-red-600 py-6">Unable to load renewals.</p>
-					)}
-
-					{!isLoading && !isError && renewals.length === 0 && (
-						<Alert>
-							<AlertDescription>
-								There are no accounts needing renewal.
-							</AlertDescription>
-						</Alert>
-					)}
-
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						{renewals.map((user) => {
-							const name = [user.first_name, user.last_name]
-								.filter(Boolean)
-								.join(" ");
-							return (
-								<Card key={user.id} className="h-full">
-									<CardHeader>
-										<CardTitle className="text-lg">
-											{name || user.username}
-										</CardTitle>
-									</CardHeader>
-									<CardContent>
-										{user.subscription?.expires_at && (
-											<p className="text-gray-700 mb-4">
-												Account expires on {user.subscription.expires_at}.
-											</p>
-										)}
-										<Button
-											asChild
-											variant="outline"
-											className="w-full min-h-[44px]"
-										>
-											<Link to={`/admin/users/${user.id}`}>View</Link>
-										</Button>
-									</CardContent>
-								</Card>
-							);
-						})}
+		<div className="mb-4 w-full px-3 md:w-1/2">
+			<FbCard>
+				<FbCardBody>
+					<h3 className="mb-2 text-xl xl:text-xl">
+						{accountFullName(user)} ({user.username})
+					</h3>
+					<p>{expiryNote(user, "Your")}.</p>
+					<button
+						type="button"
+						className={fbButton("primary")}
+						onClick={() => run("send-notice")}
+					>
+						<FaEnvelope className={ICON} aria-hidden /> Send Renewal Notice
+					</button>
+					<div className={NOTE}>Sends the notice to the user by email.</div>
+					<button
+						type="button"
+						className={fbButton("secondary")}
+						onClick={() => run("renew")}
+					>
+						Renew
+					</button>
+					<div className={NOTE}>
+						Renews the account for a further 12 months.
 					</div>
-				</main>
-
-				<div className="lg:col-span-1">
-					<AdminSidebar current="renewals" />
-				</div>
-			</div>
+					<button
+						type="button"
+						className={fbButton("warning")}
+						onClick={() => run("cancel")}
+					>
+						Cancel Paid Account
+					</button>
+					<div className={NOTE}>
+						Cancels the paid account, returning it to a standard user account.
+					</div>
+					<button
+						type="button"
+						className={fbButton("warning")}
+						onClick={() => toggle.mutate(user.id)}
+					>
+						Disable
+					</button>
+					<div className={NOTE}>Disable the account.</div>
+					<Link
+						className={fbButton("secondary", "md", "mt-1")}
+						to={`/admin/users/${user.id}`}
+					>
+						<FaUser className={ICON} aria-hidden /> Show
+					</Link>
+				</FbCardBody>
+			</FbCard>
 		</div>
+	);
+};
+
+/** Paid accounts due for renewal in the next month. */
+const AdminRenewalsPage = () => {
+	const { data } = useRenewals();
+	const entries = data?.results ?? [];
+	return (
+		<PageLayout
+			preamble={
+				<Preamble>
+					<PageTitle>Manage Renewals</PageTitle>
+				</Preamble>
+			}
+			sidebar={<AdminSidebar active="renewals" />}
+		>
+			{data && entries.length === 0 && (
+				<WarningAlert variant="success" title="Congratulations!" titleAs="h2">
+					<p>There are no accounts needing renewal.</p>
+				</WarningAlert>
+			)}
+			{entries.length > 0 && (
+				<>
+					<p className="mb-1">
+						The following accounts are due for renewal in the next month. For
+						each user, you need to:
+					</p>
+					<ul>
+						<li>generate an invoice, and/or</li>
+						<li>
+							use the task options for each account to process the renewal.
+						</li>
+					</ul>
+					<h2>Renewals</h2>
+					<div className="-mx-3 flex flex-wrap">
+						{entries.map((user) => (
+							<RenewalCard key={user.id} user={user} />
+						))}
+					</div>
+				</>
+			)}
+		</PageLayout>
 	);
 };
 
