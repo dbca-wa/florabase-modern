@@ -134,7 +134,8 @@ export class AuthStore extends BaseStore<AuthStoreState> {
 		return { data: undefined, success: true };
 	}
 
-	async logout(): Promise<ServiceResult<void>> {
+	/** Ends the session and clears the user, without changing the page. */
+	async endSession(): Promise<void> {
 		await this.executeAsync(async () => {
 			try {
 				await authService.logout();
@@ -145,6 +146,10 @@ export class AuthStore extends BaseStore<AuthStoreState> {
 				});
 			}
 		}, "logout");
+	}
+
+	async logout(): Promise<ServiceResult<void>> {
+		await this.endSession();
 
 		if (this.navigate) {
 			this.navigate("/auth/login", { replace: true });
