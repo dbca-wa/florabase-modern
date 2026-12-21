@@ -5,7 +5,7 @@ import {
 	Error403Page,
 	Error404Page,
 	Error500Page,
-} from "@/pages/ErrorStatus.page";
+} from "@/shared/components/feedback/ErrorStatus";
 import Nav from "./Nav";
 import SiteNotices from "./SiteNotices";
 import HeaderSearch from "./HeaderSearch";
