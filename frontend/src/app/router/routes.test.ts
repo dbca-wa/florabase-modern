@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { matchRoutes, type RouteObject } from "react-router";
+import { rootStore } from "@/app/stores/root.store";
 import { routes } from "./routes";
 
 /** The route ids matched for a path, from the root down. */
@@ -81,7 +82,6 @@ describe("legacy address redirects", () => {
 		["/signup/complete?success=yes", "/auth/sign-up/complete?success=yes"],
 		["/account-password/edit", "/account-password"],
 		["/account-email/add", "/account-email"],
-		["/signout", "/"],
 		["/browse/photo/42", "/browse/image/42"],
 		["/browse/key/42", "/keys/taxon/42"],
 	])("redirects %s to %s", async (from, to) => {
@@ -94,5 +94,20 @@ describe("legacy address redirects", () => {
 		});
 		expect(response.status).toBe(302);
 		expect(response.headers.get("Location")).toBe(to);
+	});
+
+	it("ends the session before sending /signout to the home page", async () => {
+		const endSession = vi
+			.spyOn(rootStore.authStore, "endSession")
+			.mockResolvedValue();
+		const found = last(match("/signout"));
+		const loader = found?.route.loader as (args: unknown) => Promise<Response>;
+		const response = await loader({
+			request: new Request("http://localhost/signout"),
+			params: {},
+		});
+		expect(endSession).toHaveBeenCalledOnce();
+		expect(response.status).toBe(302);
+		expect(response.headers.get("Location")).toBe("/");
 	});
 });

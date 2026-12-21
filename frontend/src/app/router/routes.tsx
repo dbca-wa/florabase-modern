@@ -5,6 +5,7 @@ import {
 	type RouteObject,
 } from "react-router";
 import { rootAuthGuard, adminGuard } from "@/app/router/guards/auth.guards";
+import { rootStore } from "@/app/stores/root.store";
 
 // Layouts
 import MainLayout from "@/shared/components/layout/MainLayout";
@@ -104,6 +105,11 @@ const redirectTo =
 		return redirect(`${path}${search}`);
 	};
 
+/** Ends the session, as visiting the original sign out address did, then shows the home page. */
+const signOutLoader = async () => {
+	await rootStore.authStore.endSession();
+	return redirect("/");
+};
 /**
  * Addresses used by the original site that have a different home here. Each
  * one redirects so existing bookmarks and external links keep working.
@@ -115,7 +121,7 @@ const legacyRoutes: RouteObject[] = [
 	{ path: "signup-confirm", loader: redirectTo("/auth/sign-up/confirm") },
 	{ path: "account-password/edit", loader: redirectTo("/account-password") },
 	{ path: "account-email/add", loader: redirectTo("/account-email") },
-	{ path: "signout", loader: redirectTo("/") },
+	{ path: "signout", loader: signOutLoader },
 	{
 		path: "browse/photo/:id",
 		loader: redirectTo((p) => `/browse/image/${p.id}`),
