@@ -1,4 +1,4 @@
-import { Error403Page } from "@/pages/ErrorStatus.page";
+import { Error403Page } from "@/shared/components/feedback/ErrorStatus";
 
 /**
  * The administration area has no index page of its own: its address answers

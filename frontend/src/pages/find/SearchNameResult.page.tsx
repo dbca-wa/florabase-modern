@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { QuickSearch, pageFromParams } from "@/features/taxa";
-import { Error400Page } from "@/pages/ErrorStatus.page";
+import { Error400Page } from "@/shared/components/feedback/ErrorStatus";
 
 /** Names matching the quick search in the page header. */
 const SearchNameResultPage = () => {

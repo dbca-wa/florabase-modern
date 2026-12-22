@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { SpecimenSearch, specimenPageFromParams } from "@/features/taxa";
-import { Error400Page } from "@/pages/ErrorStatus.page";
+import { Error400Page } from "@/shared/components/feedback/ErrorStatus";
 
 /**
  * The herbarium specimen search, open to holders of a specimen role. Without

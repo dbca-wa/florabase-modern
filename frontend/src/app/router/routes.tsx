@@ -21,7 +21,7 @@ import {
 	Error400Page,
 	Error401Page,
 	Error500Page,
-} from "@/pages/ErrorStatus.page";
+} from "@/shared/components/feedback/ErrorStatus";
 
 import HelpPage from "@/pages/help/Help.page";
 import HelpConservationCodesPage from "@/pages/help/HelpConservationCodes.page";

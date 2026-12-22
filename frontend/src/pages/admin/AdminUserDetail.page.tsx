@@ -2,7 +2,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { FaPencil, FaTrash, FaUsers } from "react-icons/fa6";
 import { DeleteUserDialog, useAdminUser } from "@/features/admin";
-import { Error404Page } from "@/pages/ErrorStatus.page";
+import { Error404Page } from "@/shared/components/feedback/ErrorStatus";
 import { WarningAlert } from "@/shared/components/feedback/WarningAlert";
 import {
 	PageLayout,

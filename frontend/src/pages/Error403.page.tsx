@@ -1,3 +1,3 @@
-import { Error403Page } from "./ErrorStatus.page";
+import { Error403Page } from "@/shared/components/feedback/ErrorStatus";
 
 export default Error403Page;
