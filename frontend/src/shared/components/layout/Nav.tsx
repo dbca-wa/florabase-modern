@@ -96,7 +96,7 @@ const Caret = () => (
 );
 
 const MENU_CONTENT_CLASS =
-	"min-w-40 rounded-fb border border-black/[0.175] bg-white p-0 py-2 text-base text-fb-body shadow-none";
+	"z-[1040] animate-none! min-w-40 rounded-fb border border-black/[0.175] bg-white p-0 py-2 text-base text-fb-body shadow-none";
 
 const MENU_ITEM_CLASS =
 	"block w-full cursor-pointer rounded-none px-4 py-1 text-base text-fb-body no-underline whitespace-nowrap hover:bg-fb-light hover:text-fb-body focus:bg-fb-light data-[highlighted]:bg-fb-light";
