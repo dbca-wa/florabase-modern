@@ -6,6 +6,7 @@ import {
 	Preamble,
 } from "@/shared/components/layout/ContentContainer";
 import { PageTitle } from "@/shared/components/layout/PageTitle";
+import { mediaUrl } from "@/shared/utils";
 
 /** The photographs of a taxon at full size. */
 const BrowseImage = () => {
@@ -29,7 +30,7 @@ const BrowseImage = () => {
 				<figure key={photo.id} className="mb-4">
 					<img
 						className="inline max-w-none"
-						src={photo.url}
+						src={mediaUrl(photo.url)}
 						alt={`Photograph of ${data.name.full_name}`}
 					/>
 				</figure>

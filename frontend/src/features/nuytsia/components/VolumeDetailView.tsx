@@ -1,5 +1,6 @@
 import type { NuytsiaVolumeDetail } from "@/shared/types";
 import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import { mediaUrl } from "@/shared/utils";
 import { issueBreadcrumbTitle } from "../utils/nuytsia.format";
 import { ArticleSummary } from "./ArticleSummary";
 import { DisplayHeading, NuytsiaBreadcrumb } from "./NuytsiaLayout";
@@ -17,7 +18,7 @@ const VolumeSummary = ({ detail }: { detail: NuytsiaVolumeDetail }) => {
 			<div className="mb-8 text-sm text-black/50">{volume.doi}</div>
 			<p>
 				{volume.pdf_url ? (
-					<a href={volume.pdf_url} className={fbButton("primary")}>
+					<a href={mediaUrl(volume.pdf_url)} className={fbButton("primary")}>
 						PDF
 					</a>
 				) : (
@@ -54,7 +55,7 @@ export const VolumeDetailView = ({
 				<div className="-mx-3 flex flex-wrap">
 					<div className="w-full px-3 md:w-1/3">
 						<img
-							src={volume.cover_url}
+							src={mediaUrl(volume.cover_url)}
 							className="h-auto max-w-full"
 							alt={`Cover of Volume ${volume.number}`}
 						/>

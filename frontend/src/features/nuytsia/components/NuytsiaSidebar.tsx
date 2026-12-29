@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { FaSquareRss } from "react-icons/fa6";
-import { cn } from "@/shared/utils";
+import { cn, mediaUrl } from "@/shared/utils";
 import { useNuytsiaHome } from "../hooks/useNuytsia";
 /** Identifies the sidebar link to highlight for the page being shown. */
 export type NuytsiaSidebarPage =
@@ -60,7 +60,7 @@ export const NuytsiaSidebar = ({ page }: { page: NuytsiaSidebarPage }) => {
 		<div className="mt-12 flex flex-col rounded-fb border border-black/[0.176] bg-[#f8f9fa] lg:mt-0">
 			{volume?.cover_url && (
 				<img
-					src={volume.cover_url}
+					src={mediaUrl(volume.cover_url)}
 					width={600}
 					height={848}
 					className="h-auto w-full max-w-full rounded-t-[calc(0.2rem-1px)]"

@@ -1,4 +1,4 @@
-import { cn } from "@/shared/utils";
+import { cn, mediaUrl } from "@/shared/utils";
 import type { ProfilePhoto } from "@/shared/types";
 
 interface PhotoFiguresProps {
@@ -18,7 +18,7 @@ export const PhotoFigures = ({ photos, fullName }: PhotoFiguresProps) => (
 				)}
 			>
 				<img
-					src={photo.url}
+					src={mediaUrl(photo.url)}
 					className="mb-0 inline h-auto max-w-full leading-none"
 					title={`Photograph of ${fullName}`}
 					alt={`Photograph of ${fullName}`}

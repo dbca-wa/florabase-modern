@@ -11,6 +11,7 @@ import {
 } from "@/features/nuytsia";
 import { SafeHtml } from "@/shared/components/SafeHtml";
 import { fbButton } from "@/shared/components/ui/custom/fb-button";
+import { mediaUrl } from "@/shared/utils";
 const GROUP_ITEM =
 	"rounded-none first:rounded-l-fb last:rounded-r-fb -ml-px first:ml-0";
 /** One article: its abstract, PDF and Biodiversity Heritage Library links, and publication details. */
@@ -67,7 +68,7 @@ const NuytsiaArticleDetailPage = () => {
 					<div className="mb-4 inline-flex align-middle">
 						{detail.article.pdf_url ? (
 							<a
-								href={detail.article.pdf_url}
+								href={mediaUrl(detail.article.pdf_url)}
 								className={fbButton("primary", "md", GROUP_ITEM)}
 							>
 								PDF

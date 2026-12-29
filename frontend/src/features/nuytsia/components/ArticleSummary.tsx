@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { SafeHtml } from "@/shared/components/SafeHtml";
 import { fbButton } from "@/shared/components/ui/custom/fb-button";
 import type { NuytsiaArticle } from "@/shared/types";
-import { cn } from "@/shared/utils";
+import { cn, mediaUrl } from "@/shared/utils";
 import { yearOf } from "../utils/nuytsia.format";
 import { ReferenceAuthors, ShortReference } from "./ArticleReference";
 const GROUP_ITEM =
@@ -78,7 +78,7 @@ export const ArticleSummary = ({
 				</Link>
 				{article.pdf_url ? (
 					<a
-						href={article.pdf_url}
+						href={mediaUrl(article.pdf_url)}
 						className={fbButton("light", "md", GROUP_ITEM)}
 					>
 						PDF

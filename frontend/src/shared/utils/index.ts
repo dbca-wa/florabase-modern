@@ -15,3 +15,4 @@ export {
 	canSearchSpecimens,
 } from "./roles.utils";
 export { resolveCoordinates, type DisplayCoordinates } from "./specimen.utils";
+export { MEDIA_BASE_URL, mediaUrl } from "./media.utils";
