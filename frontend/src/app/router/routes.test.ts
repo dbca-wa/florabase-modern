@@ -49,6 +49,7 @@ describe("route table", () => {
 		"/account",
 		"/account-email",
 		"/account-password",
+		"/docs",
 		"/signin",
 		"/signup",
 		"/signup/complete",

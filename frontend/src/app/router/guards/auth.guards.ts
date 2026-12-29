@@ -7,6 +7,7 @@ const PUBLIC_ROUTES = [
 	"/", // Dashboard.page
 	"/403", // Error403.page (forbidden)
 	"/help", // Help.page
+	"/docs", // AdminDocs.page (developer documentation)
 
 	// Extra help pages
 	"/help/conservation-codes", // HelpConservationCodes.page

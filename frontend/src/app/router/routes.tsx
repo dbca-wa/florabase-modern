@@ -91,6 +91,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard.page";
 import AdminSearchUsersPage from "@/pages/admin/AdminSearchUsers.page";
 import AdminUsersPage from "@/pages/admin/AdminUsers.page";
 import AdminUserDetailPage from "@/pages/admin/AdminUserDetail.page";
+import AdminDocsPage from "@/pages/admin/AdminDocs.page";
 import AdminRenewalsPage from "@/pages/admin/AdminRenewals.page";
 import AdminPendingRegistrationPage from "@/pages/admin/AdminPendingRegistration.page";
 import BrowseWAFloraAlphabeticalResultPage from "@/pages/find/BrowseWAFloraAlphabeticalResult.page";
@@ -143,6 +144,7 @@ export const routes: RouteObject[] = [
 					{ path: "400", element: <Error400Page /> },
 					{ path: "401", element: <Error401Page /> },
 					{ path: "403", element: <Error403Page /> },
+					{ path: "docs", element: <AdminDocsPage /> },
 					{ path: "404", element: <Error404Page /> },
 					{ path: "500", element: <Error500Page /> },
 					...legacyRoutes,
