@@ -44,7 +44,7 @@ const PUBLIC_ROUTES = [
 	"/projects", // FloraProjects.page
 ];
 
-// Login, forgot password and signup flow (public)
+// Sign in and sign up flow (public)
 const AUTH_ROUTES = [
 	"/signin",
 	"/signup",

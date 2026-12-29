@@ -103,7 +103,4 @@ export const authHandlers = [
 			wants_specimen_access: true,
 		});
 	}),
-	http.post(url(ENDPOINTS.AUTH.FORGOT_PASSWORD), () =>
-		HttpResponse.json({ detail: "Reset instructions sent" })
-	),
 ];

@@ -110,4 +110,17 @@ describe("legacy address redirects", () => {
 		expect(response.status).toBe(302);
 		expect(response.headers.get("Location")).toBe("/");
 	});
+	it("ends the session when a forgotten password is completed", async () => {
+		const endSession = vi
+			.spyOn(rootStore.authStore, "endSession")
+			.mockResolvedValue();
+		const found = last(match("/help/forgotten/completed"));
+		const loader = found?.route.loader as (args: unknown) => Promise<unknown>;
+		const result = await loader({
+			request: new Request("http://localhost/help/forgotten/completed"),
+			params: {},
+		});
+		expect(endSession).toHaveBeenCalledOnce();
+		expect(result).toBeNull();
+	});
 });

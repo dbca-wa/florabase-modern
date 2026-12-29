@@ -4,7 +4,6 @@ import type {
 	CurrentUserResponse,
 	LoginRequest,
 	SignUpRequest,
-	ForgotPasswordRequest,
 	SignUpConfirmRequest,
 	SignUpConfirmResponse,
 } from "@/shared/types";
@@ -32,13 +31,6 @@ export const authService = {
 	): Promise<SignUpConfirmResponse> =>
 		apiClient.postPublic<SignUpConfirmResponse>(
 			ENDPOINTS.AUTH.SIGN_UP_CONFIRM,
-			payload
-		),
-	forgotPassword: (
-		payload: ForgotPasswordRequest
-	): Promise<{ detail: string }> =>
-		apiClient.postPublic<{ detail: string }>(
-			ENDPOINTS.AUTH.FORGOT_PASSWORD,
 			payload
 		),
 };

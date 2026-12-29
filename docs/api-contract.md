@@ -64,7 +64,6 @@ An account holds a list of roles (for example `["user", "specimen"]`). An endpoi
 | `POST /auth/logout` | Signed in | None | `204`. Ends the session. |
 | `POST /auth/sign-up` | Public | `SignUpRequest` (see "Form submissions") | `201` `{"detail": "Confirmation email sent"}`. `400` field errors; an address or username already held returns `{"emailAddress": ["This email address is unavailable."]}`. Sends the confirmation email. |
 | `POST /auth/sign-up/confirm` | Public | `{token}` | `200` `{detail, wants_specimen_access}`. `404` when the token is unknown or has timed out. `wants_specimen_access` is true when the person asked for specimen access, so the frontend can show the follow-up notice. |
-| `POST /auth/forgot-password` | Public | `{email}` | `200` `{"detail": "Reset instructions sent"}`. A service function exists but no page uses it; the forgotten-password flow under "Help" is the one in use. |
 | `POST /auth/reset-password` | Public | Not specified | Reserved. |
 
 `AccountUser`:

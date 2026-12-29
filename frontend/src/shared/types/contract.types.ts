@@ -240,10 +240,6 @@ export interface SignUpRequest {
 	securityAnswer: string;
 }
 
-export interface ForgotPasswordRequest {
-	email: string;
-}
-
 export type CurrentUserResponse = AccountUser | null;
 
 /** Admin user search parameters. */

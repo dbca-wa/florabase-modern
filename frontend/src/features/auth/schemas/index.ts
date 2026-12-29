@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-	MESSAGES,
 	confirmMatches,
 	email,
 	newPassword,
@@ -111,9 +110,3 @@ export const signUpDefaults: SignUpValues = {
 	securityQuestion: "",
 	securityAnswer: "",
 };
-
-export const forgotPasswordSchema = z.object({
-	email: z.string().email(MESSAGES.invalidEmail),
-});
-
-export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;

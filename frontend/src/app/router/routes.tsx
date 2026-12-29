@@ -109,6 +109,11 @@ const signOutLoader = async () => {
 	await rootStore.authStore.endSession();
 	return redirect("/");
 };
+/** Ends the session when a reset completes, as the original does at that step. */
+const forgottenCompletedLoader = async () => {
+	await rootStore.authStore.endSession();
+	return null;
+};
 /**
  * Addresses used by the original site that have a different home here. Each
  * one redirects so existing bookmarks and external links keep working.
@@ -191,6 +196,7 @@ export const routes: RouteObject[] = [
 							{ path: "forgotten/reset", element: <HelpForgottenResetPage /> },
 							{
 								path: "forgotten/completed",
+								loader: forgottenCompletedLoader,
 								element: <HelpForgottenCompletedPage />,
 							},
 						],

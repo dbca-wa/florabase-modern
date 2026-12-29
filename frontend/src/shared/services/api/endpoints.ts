@@ -11,7 +11,6 @@ export const ENDPOINTS = {
 		ME: "/auth/me",
 		SIGN_UP: "/auth/sign-up",
 		SIGN_UP_CONFIRM: "/auth/sign-up/confirm",
-		FORGOT_PASSWORD: "/auth/forgot-password",
 		RESET_PASSWORD: "/auth/reset-password",
 	},
 
