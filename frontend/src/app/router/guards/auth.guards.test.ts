@@ -25,7 +25,7 @@ const visit = async (path: string, username: string | null) => {
 describe("route classification", () => {
 	it("sorts addresses into public, auth, protected and admin", () => {
 		expect(isPublicRoute("/help/glossary")).toBe(true);
-		expect(isAuthRoute("/auth/sign-up/confirm")).toBe(true);
+		expect(isAuthRoute("/signup-confirm")).toBe(true);
 		expect(isProtectedRoute("/account-password")).toBe(true);
 		expect(isAdminRoute("/admin/users/3")).toBe(true);
 		expect(isPublicRoute("/admin/users")).toBe(false);
@@ -39,11 +39,9 @@ describe("rootAuthGuard", () => {
 	});
 
 	it("sends anonymous visitors to sign in, keeping where they were going", async () => {
-		expect(await visit("/account", null)).toBe(
-			"/auth/login?returnTo=%2Faccount"
-		);
+		expect(await visit("/account", null)).toBe("/signin?returnTo=%2Faccount");
 		expect(await visit("/admin/users?letter=t", null)).toBe(
-			"/auth/login?returnTo=%2Fadmin%2Fusers%3Fletter%3Dt"
+			"/signin?returnTo=%2Fadmin%2Fusers%3Fletter%3Dt"
 		);
 	});
 
@@ -66,6 +64,6 @@ describe("rootAuthGuard", () => {
 	});
 
 	it("still shows sign in to signed-in users, as the original does", async () => {
-		expect(await visit("/auth/login", "taplow.jed")).toBeNull();
+		expect(await visit("/signin", "taplow.jed")).toBeNull();
 	});
 });

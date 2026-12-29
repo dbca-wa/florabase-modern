@@ -64,8 +64,7 @@ const SignUpConfirmPage = () => {
 				<>
 					<p>
 						Your email address has now been confirmed!{" "}
-						<Link to="/auth/login">Sign in</Link> to get started with your
-						account.
+						<Link to="/signin">Sign in</Link> to get started with your account.
 					</p>
 					{confirm.data.wants_specimen_access && (
 						<>
@@ -90,13 +89,13 @@ const SignUpConfirmPage = () => {
 					<dl>
 						<dt className={TERM}>Have you confirmed your account already?</dt>
 						<dd className={DEFINITION}>
-							<Link to="/auth/login">Sign in to get started</Link>.
+							<Link to="/signin">Sign in to get started</Link>.
 						</dd>
 						<dt className={TERM}>If you signed up more than 48 hours ago</dt>
 						<dd className={DEFINITION}>
 							Your request has been timed out for security reasons. If this is
-							the case for you, please <Link to="/auth/sign-up">Sign Up</Link>{" "}
-							again and confirm your account registration promptly thereafter.
+							the case for you, please <Link to="/signup">Sign Up</Link> again
+							and confirm your account registration promptly thereafter.
 						</dd>
 					</dl>
 				</WarningAlert>

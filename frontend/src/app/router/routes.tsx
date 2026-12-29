@@ -79,7 +79,6 @@ import LoginPage from "@/pages/auth/Login.page";
 import SignUpPage from "@/pages/auth/SignUp.page";
 import SignUpCompletePage from "@/pages/auth/SignUpComplete.page";
 import SignUpConfirmPage from "@/pages/auth/SignUpConfirm.page";
-import ForgotPasswordPage from "@/pages/auth/ForgotPassword.page";
 
 // Protected Pages
 import SearchHerbariumPage from "@/pages/find/SearchHerbarium.page";
@@ -115,10 +114,6 @@ const signOutLoader = async () => {
  * one redirects so existing bookmarks and external links keep working.
  */
 const legacyRoutes: RouteObject[] = [
-	{ path: "signin", loader: redirectTo("/auth/login") },
-	{ path: "signup", loader: redirectTo("/auth/sign-up") },
-	{ path: "signup/complete", loader: redirectTo("/auth/sign-up/complete") },
-	{ path: "signup-confirm", loader: redirectTo("/auth/sign-up/confirm") },
 	{ path: "account-password/edit", loader: redirectTo("/account-password") },
 	{ path: "account-email/add", loader: redirectTo("/account-email") },
 	{ path: "signout", loader: signOutLoader },
@@ -318,29 +313,14 @@ export const routes: RouteObject[] = [
 						path: "projects",
 						element: <FloraProjectsPage />,
 					},
+					// Sign in and sign up, at the addresses the original site uses
+					{ path: "signin", element: <LoginPage /> },
+					{ path: "signup", element: <SignUpPage /> },
+					{ path: "signup/complete", element: <SignUpCompletePage /> },
+					{ path: "signup-confirm", element: <SignUpConfirmPage /> },
 					{ path: "*", element: <Error404Page /> },
 				],
 			},
-
-			// Auth routes - only show in development (or adjust for production)
-			...(import.meta.env.DEV
-				? [
-						{
-							path: "auth",
-							element: <MainLayout />,
-							children: [
-								{ path: "login", element: <LoginPage /> },
-								{ path: "sign-up", element: <SignUpPage /> },
-								{ path: "sign-up/complete", element: <SignUpCompletePage /> },
-								{ path: "sign-up/confirm", element: <SignUpConfirmPage /> },
-								{
-									path: "forgot-password",
-									element: <ForgotPasswordPage />,
-								},
-							],
-						},
-					]
-				: []),
 
 			// Protected routes (require authentication)
 			{

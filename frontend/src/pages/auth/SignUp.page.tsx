@@ -50,7 +50,7 @@ const SignUpPage = () => {
 		setFailed(false);
 		try {
 			await signUp.mutateAsync(values);
-			navigate("/auth/sign-up/complete?success=yes");
+			navigate("/signup/complete?success=yes");
 		} catch (error) {
 			if (!applyFieldErrors(error, FIELDS, setError)) setFailed(true);
 		}

@@ -267,11 +267,11 @@ const Nav = observer(() => {
 							<>
 								<li className="pb-0">
 									<Link
-										to="/auth/sign-up"
+										to="/signup"
 										onClick={close}
 										className={cn(
 											LINK_CLASS,
-											isInSection(pathname, ["/auth/sign-up"]) && ACTIVE_CLASS
+											isInSection(pathname, ["/signup"]) && ACTIVE_CLASS
 										)}
 									>
 										Sign Up
@@ -279,11 +279,11 @@ const Nav = observer(() => {
 								</li>
 								<li className="pb-0">
 									<Link
-										to="/auth/login"
+										to="/signin"
 										onClick={close}
 										className={cn(
 											LINK_CLASS,
-											isInSection(pathname, ["/auth/login"]) && ACTIVE_CLASS
+											isInSection(pathname, ["/signin"]) && ACTIVE_CLASS
 										)}
 									>
 										<FaRightToBracket

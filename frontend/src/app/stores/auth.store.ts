@@ -152,7 +152,7 @@ export class AuthStore extends BaseStore<AuthStoreState> {
 		await this.endSession();
 
 		if (this.navigate) {
-			this.navigate("/auth/login", { replace: true });
+			this.navigate("/signin", { replace: true });
 		}
 		return { data: undefined, success: true };
 	}
@@ -163,7 +163,7 @@ export class AuthStore extends BaseStore<AuthStoreState> {
 			this.state.user = null;
 		});
 		if (this.navigate) {
-			this.navigate("/auth/login", { replace: true });
+			this.navigate("/signin", { replace: true });
 		}
 	}
 

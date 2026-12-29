@@ -18,7 +18,7 @@ const renderPage = () => {
 	return render(
 		<QueryClientProvider client={queryClient}>
 			<StoreProvider>
-				<MemoryRouter initialEntries={["/auth/login"]}>
+				<MemoryRouter initialEntries={["/signin"]}>
 					<LoginPage />
 				</MemoryRouter>
 			</StoreProvider>

@@ -49,6 +49,10 @@ describe("route table", () => {
 		"/account",
 		"/account-email",
 		"/account-password",
+		"/signin",
+		"/signup",
+		"/signup/complete",
+		"/signup-confirm",
 	])("resolves %s", (path) => {
 		expect(match(path).length).toBeGreaterThan(0);
 	});
@@ -76,10 +80,6 @@ describe("route table", () => {
 
 describe("legacy address redirects", () => {
 	it.each([
-		["/signin", "/auth/login"],
-		["/signup", "/auth/sign-up"],
-		["/signup-confirm?c=abc", "/auth/sign-up/confirm?c=abc"],
-		["/signup/complete?success=yes", "/auth/sign-up/complete?success=yes"],
 		["/account-password/edit", "/account-password"],
 		["/account-email/add", "/account-email"],
 		["/browse/photo/42", "/browse/image/42"],

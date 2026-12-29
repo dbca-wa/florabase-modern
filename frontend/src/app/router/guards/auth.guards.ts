@@ -45,7 +45,12 @@ const PUBLIC_ROUTES = [
 ];
 
 // Login, forgot password and signup flow (public)
-const AUTH_ROUTES = ["/auth/login", "/auth/sign-up", "/auth/forgot-password"];
+const AUTH_ROUTES = [
+	"/signin",
+	"/signup",
+	"/signup/complete",
+	"/signup-confirm",
+];
 
 const PROTECTED_ROUTES = [
 	"/search/specimen",
@@ -85,7 +90,7 @@ const isPublicRoute = (pathname: string): boolean => {
 
 // Helper function to check if route is auth route
 const isAuthRoute = (pathname: string): boolean => {
-	return AUTH_ROUTES.includes(pathname) || pathname.startsWith("/auth/");
+	return AUTH_ROUTES.includes(pathname) || pathname.startsWith("/signup/");
 };
 
 // Helper function to check if route is protected
@@ -136,19 +141,16 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 		return null;
 	}
 
-	// Auth routes (development only) - redirect signed-in users away.
+	// Auth routes - redirect signed-in users away.
 	if (isAuthRoute(pathname)) {
-		if (import.meta.env.DEV) {
-			return authStore.isAuthenticated ? redirect("/") : null;
-		}
-		return redirect("/");
+		return authStore.isAuthenticated ? redirect("/") : null;
 	}
 
 	// Admin routes - require authentication and an admin/manager role.
 	if (isAdminRoute(pathname)) {
 		if (!authStore.isAuthenticated) {
 			const returnTo = encodeURIComponent(pathname + url.search);
-			return redirect(`/auth/login?returnTo=${returnTo}`);
+			return redirect(`/signin?returnTo=${returnTo}`);
 		}
 		if (!authStore.isManager) {
 			return redirect("/403");
@@ -160,7 +162,7 @@ const rootAuthGuard = async ({ request }: LoaderFunctionArgs) => {
 	if (isProtectedRoute(pathname)) {
 		if (!authStore.isAuthenticated) {
 			const returnTo = encodeURIComponent(pathname + url.search);
-			return redirect(`/auth/login?returnTo=${returnTo}`);
+			return redirect(`/signin?returnTo=${returnTo}`);
 		}
 		if (isSpecimenRoute(pathname) && !authStore.canSearchSpecimens) {
 			return redirect("/403");
@@ -193,7 +195,7 @@ const protectedRouteGuard = async ({ request }: LoaderFunctionArgs) => {
 
 	if (!authStore.isAuthenticated) {
 		const returnTo = encodeURIComponent(pathname + url.search);
-		return redirect(`/auth/login?returnTo=${returnTo}`);
+		return redirect(`/signin?returnTo=${returnTo}`);
 	}
 
 	return null;
