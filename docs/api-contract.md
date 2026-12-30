@@ -155,7 +155,9 @@ All account endpoints need one of `user`, `specimen_basic` or `specimen`.
 
 `Description`: `name_id`, `perennation`, `life_form`, `comments`, `phenology_full`, `references` (may contain HTML), `habit`, `habitat`, `height`, `flower_colour`, `phenology`, `soil_type`, `body`, `updated_by`, `updated_on`. Each is a string or null. `updated_by` and `updated_on` credit who last compiled the short description.
 
+`breadcrumbs` holds every ancestor from kingdom down to the name's parent (kingdom, division, class, order, family, genus and any species above an infraspecific name), in census tree order, excluding the name itself.
 `Distribution`: `{name_id, area_code, area_name, layer_code, entry_count}`.
+`layer_code` is `IBRA`, `IBRA_SUB`, `IMCRA` or `LGA`. For `LGA` rows `area_code` is the census label (for example `ALBANY, CITY OF`) and `area_name` the short name (`ALBANY`).
 
 `XRef`: `{id, xref_type, comments, old_name: Name, new_name: Name|null}`. Types are `ISY`, `TSY`, `NSY`, `OGV`, `CON`, `ERR`, `MIS`, `EXC`, `FOR`. A profile and a currency response list every cross-reference where the name is either the old or the new name.
 
@@ -240,6 +242,7 @@ Records without coordinates are omitted. Reserved: `GET /names/{id}/distribution
 ### Nuytsia
 
 `Volume`: `{id, number, year, title, published_date, is_completed, is_special, doi, cover_url, pdf_url}`.
+`cover_url` is the volume cover image and `pdf_url` the whole volume as one PDF; both are null when the volume has none (the original site has covers from volume 23 and one volume PDF). Both are media paths resolved against the media base URL.
 `Issue`: `{id, volume_id, volume, number, part, pages, published_date, doi}`. `part` is a label such as `2` or `1&2`, or null for a volume without parts.
 `Article`: `{id, issue_id, volume, part, title, title_html, authors, author_ids, page_start, page_end, article_type, abstract, published_date, doi, bhl_url, file_size, pdf_url, name_ids, received_date, accepted_date, corrigendum_id, corrigendum_reference_id}`. `corrigendum_id` is the corrigendum that amends the article; `corrigendum_reference_id` is the article a corrigendum amends.
 `Author`: `{id, name, article_count}`.
