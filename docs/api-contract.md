@@ -286,6 +286,10 @@ Records without coordinates are omitted. Reserved: `GET /names/{id}/distribution
 
 `GET /site/notices` returns `SiteNotice[]`: `{title, content, start, end}`, in configured order. The backend decides which notices are in effect, so the frontend shows whatever it receives. A notice is shown from 12 hours before `start` (as a warning) until 2 hours after `end`; a notice with a null `end` is shown from its warning period onward.
 
+### Site metrics
+
+`GET /site/metrics` returns `{specimen_count, census_count}`. The specimen count is the number of herbarium specimen records. The census count is the number of plant and fungus names at species rank and below, including lichens, bryophytes and algae. The search introductions quote both.
+
 ### Help and feedback
 
 Each of these validates the payload, sends an email and acknowledges with `{detail}`.

@@ -423,6 +423,14 @@ export interface UserEmail {
  * A notice shown to every visitor while it is in effect, such as planned
  * downtime. The API returns only notices whose period includes the current time.
  */
+/** Headline counts quoted in the search introductions. */
+export interface SiteMetrics {
+	/** Herbarium specimen records. */
+	specimen_count: number;
+	/** Plant and fungus names in the census, at species rank and below. */
+	census_count: number;
+}
+
 export interface SiteNotice {
 	title: string;
 	content: string;

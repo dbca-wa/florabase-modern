@@ -1,4 +1,10 @@
-import type { SiteNotice } from "@/shared/types";
+import type { SiteMetrics, SiteNotice } from "@/shared/types";
+
+/** The counts the original site configures for the search introductions. */
+export const SITE_METRICS: SiteMetrics = {
+	specimen_count: 868298,
+	census_count: 28060,
+};
 
 /** Notices as configured for the test site, including a past one. */
 export const siteNotices: SiteNotice[] = [

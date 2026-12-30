@@ -7,6 +7,7 @@ import type {
 	NameCurrency,
 	NameSearchResponse,
 	Paginated,
+	SiteMetrics,
 	Specimen,
 	StatisticsYear,
 	TaxonProfile,
@@ -253,6 +254,12 @@ describe("mock API", () => {
 			const usernames = pending.results.map((u) => u.username);
 			expect(usernames).toContain("fenwick.pia");
 			expect(usernames).not.toContain("penrose.nell");
+		});
+	});
+	describe("site metrics", () => {
+		it("returns the specimen and census counts", async () => {
+			const metrics = await apiClient.get<SiteMetrics>(ENDPOINTS.SITE.METRICS);
+			expect(metrics).toEqual({ specimen_count: 868298, census_count: 28060 });
 		});
 	});
 });

@@ -38,10 +38,11 @@ import {
 	TextField,
 } from "./form-controls";
 import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
+import { useSiteMetrics } from "@/shared/hooks/useSiteMetrics";
+import { formatCount } from "@/shared/utils/number.utils";
 
 const PAGE_SIZE = 20;
 const AVH_URL = "https://avh.chah.org.au/";
-const SPECIMEN_COUNT = "868,298";
 
 const STATES = [
 	"ACT",
@@ -430,14 +431,17 @@ const NothingFoundNotice = ({ children }: { children?: ReactNode }) => (
 	</WarningAlert>
 );
 
-const Lead = () => (
-	<p className="mb-4 text-xl font-light">
-		The Specimen database contains over {SPECIMEN_COUNT} records of label and
-		curatorial information from every specimen in the Western Australian
-		Herbarium. To search the database, fill in any fields below and click on the
-		Search button.
-	</p>
-);
+const Lead = () => {
+	const { data } = useSiteMetrics();
+	return (
+		<p className="mb-4 text-xl font-light">
+			The Specimen database contains over {formatCount(data?.specimen_count)}{" "}
+			records of label and curatorial information from every specimen in the
+			Western Australian Herbarium. To search the database, fill in any fields
+			below and click on the Search button.
+		</p>
+	);
+};
 
 interface SpecimenSearchProps {
 	params: URLSearchParams;

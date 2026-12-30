@@ -28,6 +28,7 @@ import {
 import { AdvancedSearchForm } from "./AdvancedSearchForm";
 import { NameResultTable } from "./NameResultTable";
 import { RareStatusNote } from "./RareStatusNote";
+import { useSiteMetrics } from "@/shared/hooks/useSiteMetrics";
 import { ResultPageNav } from "@/shared/components/navigation/ResultPageNav";
 
 const SearchAgain = () => (
@@ -125,14 +126,17 @@ const Results = ({ params, page, values, nothingFound }: ResultsProps) => {
 	);
 };
 
-const Lead = () => (
-	<p className="mb-4 text-xl font-light">
-		Search the Flora of Western Australia using extra name and descriptive
-		fields not available through Search Names. The database contains over 28060
-		records of name and descriptive information on the state’s flora, including
-		many lichens, bryophytes, algae and fungi.
-	</p>
-);
+const Lead = () => {
+	const { data } = useSiteMetrics();
+	return (
+		<p className="mb-4 text-xl font-light">
+			Search the Flora of Western Australia using extra name and descriptive
+			fields not available through Search Names. The database contains over{" "}
+			{data?.census_count} records of name and descriptive information on the
+			state’s flora, including many lichens, bryophytes, algae and fungi.
+		</p>
+	);
+};
 
 interface SearchProps {
 	params: URLSearchParams;

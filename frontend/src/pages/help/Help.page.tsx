@@ -1,5 +1,9 @@
 import { Link } from "react-router";
 import { HelpLayout } from "@/features/help";
+import { useSiteMetrics } from "@/shared/hooks/useSiteMetrics";
+
+/** The specimen count, left blank until it has loaded. */
+const SpecimenCount = () => <>{useSiteMetrics().data?.specimen_count}</>;
 
 const HelpPage = () => (
 	<HelpLayout subtitle="Introduction to Florabase" active="introduction">
@@ -15,7 +19,8 @@ const HelpPage = () => (
 		</p>
 		<p>
 			Florabase draws on the census of plant names managed by staff at the
-			Western Australian Herbarium and data associated with more than 868298
+			Western Australian Herbarium and data associated with more than{" "}
+			<SpecimenCount />
 			herbarium specimens collected from across the State and beyond. These data
 			can be accessed by registered users or via the{" "}
 			<a href="https://avh.chah.org.au/">Australasian Virtual Herbarium</a>.

@@ -16,3 +16,4 @@ export {
 } from "./roles.utils";
 export { resolveCoordinates, type DisplayCoordinates } from "./specimen.utils";
 export { MEDIA_BASE_URL, mediaUrl } from "./media.utils";
+export { formatCount } from "./number.utils";

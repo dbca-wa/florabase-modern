@@ -113,6 +113,7 @@ export const ENDPOINTS = {
 	// Site-wide notices shown under the menu bar
 	SITE: {
 		NOTICES: "/site/notices",
+		METRICS: "/site/metrics",
 	},
 	// Admin
 	ADMIN: {
