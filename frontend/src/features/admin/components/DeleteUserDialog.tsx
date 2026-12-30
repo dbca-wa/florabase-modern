@@ -14,7 +14,7 @@ export const DeleteUserDialog = ({
 	onClose: () => void;
 	onDeleted?: () => void;
 }) => {
-	const remove = useDeleteUser();
+	const remove = useDeleteUser(onDeleted !== undefined);
 	const toggle = useToggleUserDisabled();
 	const name = user ? accountFullName(user) : "";
 

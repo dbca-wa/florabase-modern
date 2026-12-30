@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageMessage } from "@/shared/components/feedback/PageMessage";
 import { cn } from "@/shared/utils";
 
 interface PageLayoutProps {
@@ -32,6 +33,7 @@ export const PageLayout = ({
 						mainClassName
 					)}
 				>
+					<PageMessage />
 					{children}
 				</main>
 				{sidebar}

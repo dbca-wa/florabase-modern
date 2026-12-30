@@ -2,15 +2,18 @@ import { makeObservable, observable } from "mobx";
 import { apiClient } from "@/shared/services/api";
 import { UIStore } from "./ui.store";
 import { AuthStore } from "./auth.store";
+import { MessageStore } from "./message.store";
 
 export interface RootStoreType {
 	uiStore: UIStore;
 	authStore: AuthStore;
+	messageStore: MessageStore;
 }
 
 export class RootStore implements RootStoreType {
 	uiStore: UIStore;
 	authStore: AuthStore;
+	messageStore: MessageStore;
 
 	// System state
 	isInitialised = false;
@@ -21,6 +24,7 @@ export class RootStore implements RootStoreType {
 	constructor() {
 		this.uiStore = new UIStore();
 		this.authStore = new AuthStore();
+		this.messageStore = new MessageStore();
 
 		// Route API 401s through the auth store (clear user + redirect to sign-in).
 		apiClient.setUnauthorizedHandler(() => {

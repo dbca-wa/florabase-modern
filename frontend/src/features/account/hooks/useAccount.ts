@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { rootStore } from "@/app/stores/root.store";
 import type { ApiError } from "@/shared/services/api";
 import { accountService } from "../services/account.service";
 import type { AddEmailPayload, ChangePasswordPayload } from "../types";
@@ -23,9 +23,10 @@ export const useAddEmail = () => {
 		mutationFn: (payload: AddEmailPayload) => accountService.addEmail(payload),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({ queryKey: accountKeys.all });
-			toast.success(
-				"Your email address was successfully added, please check your email account for a confirmation message."
-			);
+			rootStore.messageStore.showNext({
+				level: "info",
+				text: "Your email address was successfully added, please check your email account for a confirmation message.",
+			});
 		},
 	});
 };
@@ -36,7 +37,11 @@ export const useChangePassword = () =>
 		mutationFn: (payload: ChangePasswordPayload) =>
 			accountService.changePassword(payload),
 		onSuccess: () => {
-			toast.success("Password successfully changed");
+			rootStore.messageStore.showNext({
+				level: "info",
+				title: "Password successfully changed",
+				text: "Thanks! Your account password was successfully changed. As an additional precaution, you now need to sign in again to continue using your account.",
+			});
 		},
 	});
 
@@ -47,10 +52,19 @@ export const useDeleteAccount = () => {
 		mutationFn: accountService.remove,
 		onSuccess: () => {
 			queryClient.removeQueries({ queryKey: accountKeys.all });
-			toast.success("Account successfully deleted");
+			rootStore.messageStore.showNext({
+				level: "info",
+				title: "Account successfully deleted",
+				text: "Your account was successfully deleted. All the data we have on you is now deleted, and in time will also be gone from all our systems. We are sorry to see you go! If you ever decide to come back, just sign up to get going again.",
+			});
 		},
 		onError: (error: ApiError) => {
-			toast.error(error.message || "Your account could not be deleted.");
+			rootStore.messageStore.show({
+				level: "info",
+				text:
+					error.message ||
+					"We were unable to delete your account. This is an unexpected problem, please contact us directly through our feedback form. Sorry about this!",
+			});
 		},
 	});
 };

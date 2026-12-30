@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { rootStore } from "@/app/stores/root.store";
 import type { ApiError } from "@/shared/services/api";
 import type { AdminUserListParams } from "@/shared/types";
 import { adminService } from "../services/admin.service";
@@ -67,17 +67,23 @@ export const useRenewals = () =>
 
 const useAdminMutation = <TArgs, TResult>(
 	mutationFn: (args: TArgs) => Promise<TResult>,
-	success: string
+	success: string,
+	carryToNextPage = false
 ) => {
 	const queryClient = useQueryClient();
 	return useMutation({
 		mutationFn,
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({ queryKey: adminKeys.all });
-			toast.success(success);
+			const message = { level: "info", text: success } as const;
+			if (carryToNextPage) rootStore.messageStore.showNext(message);
+			else rootStore.messageStore.show(message);
 		},
 		onError: (error: ApiError) => {
-			toast.error(error.message || "The account could not be updated.");
+			rootStore.messageStore.show({
+				level: "danger",
+				text: error.message || "Unable to save user account data.",
+			});
 		},
 	});
 };
@@ -88,10 +94,12 @@ export const useToggleUserDisabled = () =>
 		"The account has been updated."
 	);
 
-export const useDeleteUser = () =>
+/** Deletes an account; set `carryToNextPage` when the page moves on afterwards. */
+export const useDeleteUser = (carryToNextPage = false) =>
 	useAdminMutation(
 		(id: number | string) => adminService.deleteUser(id),
-		"The account has been deleted."
+		"The account has been deleted.",
+		carryToNextPage
 	);
 
 export const useProcessPending = () =>

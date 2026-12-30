@@ -3,7 +3,6 @@ import { HelmetProvider } from "react-helmet-async";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
 import { StoreProvider } from "./store.provider";
 import { QueryProvider } from "./query.provider";
-import { Toaster } from "@/shared/components/ui/sonner";
 import { ErrorBoundary } from "@/shared/components/feedback/ErrorBoundary";
 import { observer } from "mobx-react-lite";
 import { useAppInitialisation } from "@/shared/hooks/useAppInitialisation";
@@ -30,7 +29,6 @@ const AppContent = ({ children }: RootProviderProps) => {
 					<QueryProvider>
 						<TooltipProvider>
 							<LoadingOrchestrator>{children}</LoadingOrchestrator>
-							<Toaster />
 						</TooltipProvider>
 					</QueryProvider>
 				</HelmetProvider>
