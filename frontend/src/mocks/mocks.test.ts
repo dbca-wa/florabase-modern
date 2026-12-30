@@ -151,6 +151,10 @@ describe("mock API", () => {
 				ENDPOINTS.NAMES.PROFILE(85)
 			);
 			expect(profile.breadcrumbs.map((n) => n.name1)).toEqual([
+				"Plantae",
+				"Cycadophyta",
+				"Cycadopsida",
+				"Cycadales",
 				"Zamiaceae",
 				"Macrozamia",
 			]);
