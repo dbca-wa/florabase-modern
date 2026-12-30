@@ -158,7 +158,14 @@ describe("mock API", () => {
 				"Zamiaceae",
 				"Macrozamia",
 			]);
-			expect(profile.specimen_count).toBeGreaterThan(0);
+			expect(profile.specimen_count).toBeGreaterThanOrEqual(15);
+		});
+		it("lists local government areas in a profile distribution", async () => {
+			const profile = await apiClient.get<TaxonProfile>(
+				ENDPOINTS.NAMES.PROFILE(85)
+			);
+			const lga = profile.distribution.filter((d) => d.layer_code === "LGA");
+			expect(lga.map((d) => d.area_code)).toContain("ALBANY, CITY OF");
 		});
 
 		it("returns cross-references for a name", async () => {
