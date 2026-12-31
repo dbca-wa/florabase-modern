@@ -147,7 +147,7 @@ const AccountTable = ({ account }: { account: AccountUser }) => {
 				<tr>
 					<th className={TH}>Account Password</th>
 					<td>
-						<em>hidden</em>
+						<em>{account.has_security_question ? "hidden" : "Not recorded"}</em>
 					</td>
 					<td>
 						<Link to="/account-password">Change</Link>

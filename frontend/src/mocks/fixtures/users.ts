@@ -27,7 +27,11 @@ interface Seed {
 	renewAmount?: number | null;
 	confirmed?: boolean;
 	suburb?: string;
+	/** Created by an administrator rather than by the person signing up. */
+	addedBy?: boolean;
+	noSecurityQuestion?: boolean;
 }
+const ADMIN_NAME = "Otto QUINCEY";
 
 const build = (seed: Seed): AccountUser => ({
 	id: seed.id,
@@ -49,6 +53,11 @@ const build = (seed: Seed): AccountUser => ({
 	role_reviewed_on: seed.reviewed ?? null,
 	telephone: "0400 000 000",
 	address: address(seed.suburb ?? "Perth", "6000"),
+	has_security_question: !seed.noSecurityQuestion,
+	added_by: seed.addedBy ? ADMIN_NAME : null,
+	added_on: seed.addedBy ? "2024-03-14" : null,
+	updated_by: seed.reviewed ? ADMIN_NAME : null,
+	updated_on: seed.reviewed ?? null,
 	emails: [
 		{
 			id: seed.id,
@@ -114,6 +123,7 @@ export const mockUsers: AccountUser[] = [
 	build({
 		id: 6,
 		username: "holloway.hugo",
+		addedBy: true,
 		given: "Hugo",
 		surname: "HOLLOWAY",
 		roles: ["user"],
@@ -128,6 +138,7 @@ export const mockUsers: AccountUser[] = [
 		roles: ["user"],
 		requested: "specimen",
 		confirmed: false,
+		noSecurityQuestion: true,
 	}),
 	// Paying accounts due for renewal.
 	build({

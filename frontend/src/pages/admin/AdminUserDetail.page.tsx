@@ -15,6 +15,7 @@ import {
 	ROLE_NAMES,
 	accountFullName,
 	filingLetter,
+	formatAccountMoment,
 	formatRenewalAmount,
 	formatRenewalDate,
 	hasMissingData,
@@ -155,6 +156,20 @@ const AdminUserDetailPage = () => {
 			<Details user={user} />
 			<p>
 				<strong>Signed Up On:</strong> {signedUpDate(user)}
+				{user.added_by && (
+					<>
+						<br />
+						<strong>Added By:</strong> {user.added_by}
+						{user.added_on && ` on ${formatAccountMoment(user.added_on)}`}
+					</>
+				)}
+				{user.updated_by && (
+					<>
+						<br />
+						<strong>Updated By:</strong> {user.updated_by}
+						{user.updated_on && ` on ${formatAccountMoment(user.updated_on)}`}
+					</>
+				)}
 			</p>
 			<hr className="my-4 border-t border-current opacity-25" />
 			<p>

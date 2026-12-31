@@ -79,13 +79,16 @@ An account holds a list of roles (for example `["user", "specimen"]`). An endpoi
   "signed_up_on": "timestamp|null", "last_seen_on": "timestamp|null",
   "role_reviewed_on": "timestamp|null",
   "telephone": "string|null",
+  "has_security_question": true,
+  "added_by": "full name|null", "added_on": "timestamp|null",
+  "updated_by": "full name|null", "updated_on": "timestamp|null",
   "address": {"street1": "", "street2": "", "suburb": "", "state": "", "postal_code": "", "country": ""},
   "emails": [{"id": 1, "email_address": "", "is_primary": true, "confirmed_on": "timestamp|null"}],
   "renew_on": "YYYY-MM-DD|null", "renew_amount": 0
 }
 ```
 
-`email` is the primary address. `group_name` replaces the surname for group accounts. `address` may be null.
+`email` is the primary address. `group_name` replaces the surname for group accounts. `address` may be null. `has_security_question` says only whether a question and answer are recorded; the question and answer are never returned. `added_by` and `updated_by` are the full names of the administrators who created and last changed the account, null for accounts that signed themselves up or have not been changed. The admin user detail shows them as "Added By" and "Updated By" rows. `has_security_question` says only whether a question and answer are recorded; the question and answer are never returned. `added_by` and `updated_by` are the full names of the administrators who created and last changed the account, null for accounts that signed themselves up or have not been changed. The admin user detail shows them as "Added By" and "Updated By" rows.
 
 ### Account
 

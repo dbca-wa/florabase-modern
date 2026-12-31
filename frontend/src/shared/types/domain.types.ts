@@ -404,6 +404,14 @@ export interface AccountUser {
 	role_reviewed_on: string | null;
 	telephone: string | null;
 	address: UserAddress | null;
+	/** Whether a security question and answer are recorded. Never the values. */
+	has_security_question: boolean;
+	/** Full name of the administrator who created the account, if one did. */
+	added_by: string | null;
+	added_on: string | null;
+	/** Full name of the administrator who last changed the account. */
+	updated_by: string | null;
+	updated_on: string | null;
 	emails: UserEmail[];
 	/** Renewal date and fee for paying accounts. */
 	renew_on: string | null;

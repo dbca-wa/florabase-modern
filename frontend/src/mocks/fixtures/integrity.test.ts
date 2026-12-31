@@ -129,6 +129,14 @@ describe("fixture integrity", () => {
 		});
 	});
 
+	describe("account audit fields", () => {
+		it("covers accounts added by an administrator and without a security question", () => {
+			expect(mockUsers.some((u) => u.added_by && u.added_on)).toBe(true);
+			expect(mockUsers.some((u) => u.updated_by && u.updated_on)).toBe(true);
+			expect(mockUsers.some((u) => !u.has_security_question)).toBe(true);
+			expect(mockUsers.some((u) => u.has_security_question)).toBe(true);
+		});
+	});
 	describe("personal data", () => {
 		const EMAIL = /[\w.+-]+@([\w-]+\.)+[a-z]{2,}/gi;
 		const PHONE = /(\+61|\(0\d\)|\b0[2-478])[\s-]?\d{4}[\s-]?\d{4}\b/g;
