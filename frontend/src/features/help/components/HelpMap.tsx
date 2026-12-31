@@ -1,6 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap } from "leaflet";
-import { loadLeaflet } from "@/shared/utils/leaflet.utils";
+import { useRegionGeometry } from "@/shared/hooks/useRegionGeometry";
+import {
+	addRegionLayer,
+	loadLeaflet,
+	REGION_STYLES,
+	type Leaflet,
+} from "@/shared/utils/leaflet.utils";
 
 /** Example specimen locations shown on the maps help page. */
 const EXAMPLE_POINTS: [number, number][] = [
@@ -15,6 +21,9 @@ const EXAMPLE_POINTS: [number, number][] = [
  */
 export const HelpMap = () => {
 	const container = useRef<HTMLDivElement>(null);
+	const [map, setMap] = useState<{ L: Leaflet; map: LeafletMap } | null>(null);
+	const { data: ibra } = useRegionGeometry("IBRA");
+	const { data: imcra } = useRegionGeometry("IMCRA");
 
 	useEffect(() => {
 		let cancelled = false;
@@ -39,12 +48,23 @@ export const HelpMap = () => {
 				L.marker(point).addTo(created as LeafletMap)
 			);
 			created.flyTo(markers[0].getLatLng(), 6);
+			setMap({ L, map: created });
 		});
 		return () => {
 			cancelled = true;
 			created?.remove();
+			setMap(null);
 		};
 	}, []);
+	useEffect(() => {
+		if (!map || !ibra || !imcra) return;
+		const layers = [ibra, imcra].map((regions) =>
+			addRegionLayer(map.L, map.map, regions, REGION_STYLES.help)
+		);
+		return () => {
+			layers.forEach((layer) => layer.remove());
+		};
+	}, [map, ibra, imcra]);
 
 	return (
 		<div

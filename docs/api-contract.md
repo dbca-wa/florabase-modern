@@ -225,6 +225,7 @@ Map data is public, but coordinates are obfuscated unless the viewer holds `spec
 | --- | --- |
 | `GET /names/{id}/map/polygons` | `MapPoint[]`: `{lat, lng, count}`, one entry per distinct location, for the name and every name beneath it. Coordinates are rounded (obfuscated) unless the viewer has `specimen`. |
 | `GET /names/{id}/map/features` | GeoJSON `FeatureCollection` of points, `properties.id` is the zero-padded eight-digit specimen id and `geometry.coordinates` is `[longitude, latitude]`. Same obfuscation rule. |
+| `GET /map/regions/{layer}` | `layer` is `IBRA` or `IMCRA` (case-insensitive); any other value is a 404. GeoJSON `FeatureCollection` of the areas that intersect the state boundary, simplified to about 0.02 degrees with coordinates rounded to three places. Each feature has `properties` `{layer, code, name}` and a `Polygon` or `MultiPolygon` geometry in `[longitude, latitude]` order. Public, identical for every viewer and cacheable. The outlines are drawn beneath the specimen layer on taxon maps and the maps help page. |
 
 Records without coordinates are omitted. Reserved: `GET /names/{id}/distribution` (the distribution list is returned inside `/profile`).
 

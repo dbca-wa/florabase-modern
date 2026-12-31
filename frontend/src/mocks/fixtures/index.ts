@@ -4,6 +4,7 @@ export * from "./keys";
 export * from "./names";
 export * from "./nuytsia";
 export * from "./profiles";
+export * from "./regions";
 export * from "./site";
 export * from "./specimens";
 export * from "./statistics";

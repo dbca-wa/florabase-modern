@@ -59,6 +59,10 @@ export const ENDPOINTS = {
 		MAP_POLYGONS: (nameId: string | number) => `/names/${nameId}/map/polygons`,
 	},
 
+	// Bioregion outlines drawn beneath every map
+	MAPS: {
+		REGIONS: (layer: string) => `/map/regions/${layer}`,
+	},
 	// Identification keys
 	KEYS: {
 		LIST: "/keys",

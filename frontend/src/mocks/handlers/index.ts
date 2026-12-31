@@ -5,6 +5,7 @@ import { floraHandlers } from "./flora.handlers";
 import { authHandlers } from "./auth.handlers";
 import { miscHandlers } from "./misc.handlers";
 import { siteHandlers } from "./site.handlers";
+import { mapsHandlers } from "./maps.handlers";
 
 export const handlers = [
 	...authHandlers,
@@ -14,6 +15,7 @@ export const handlers = [
 	...floraHandlers,
 	...miscHandlers,
 	...siteHandlers,
+	...mapsHandlers,
 ];
 
 export { setMockUser } from "./auth.handlers";

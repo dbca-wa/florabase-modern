@@ -153,6 +153,24 @@ export interface MapFeatureCollection {
 	features: MapFeature[];
 }
 
+/** Bioregion layers drawn as outlines on maps. */
+export type RegionLayer = "IBRA" | "IMCRA";
+
+/** An IBRA or IMCRA area outline. */
+export interface RegionFeature {
+	type: "Feature";
+	properties: { layer: RegionLayer; code: string; name: string };
+	geometry: {
+		type: "Polygon" | "MultiPolygon";
+		coordinates: number[][][] | number[][][][];
+	};
+}
+
+export interface RegionCollection {
+	type: "FeatureCollection";
+	features: RegionFeature[];
+}
+
 /** Aggregated taxon profile combining a name with its related content. */
 export interface TaxonProfile {
 	name: Name;

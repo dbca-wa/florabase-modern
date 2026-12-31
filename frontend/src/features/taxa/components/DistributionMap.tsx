@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap } from "leaflet";
-import { loadLeaflet, type Leaflet } from "@/shared/utils/leaflet.utils";
+import { useRegionGeometry } from "@/shared/hooks/useRegionGeometry";
+import {
+	addRegionLayer,
+	loadLeaflet,
+	REGION_STYLES,
+	type Leaflet,
+} from "@/shared/utils/leaflet.utils";
 import { useMapFeatures, useMapPoints } from "../hooks/useNames";
 
 interface DistributionMapProps {
@@ -24,6 +30,8 @@ export const DistributionMap = ({
 	const [map, setMap] = useState<{ L: Leaflet; map: LeafletMap } | null>(null);
 	const { data: features } = useMapFeatures(nameId, speciesOrLower);
 	const { data: points } = useMapPoints(nameId, !speciesOrLower);
+	const { data: ibra } = useRegionGeometry("IBRA");
+	const { data: imcra } = useRegionGeometry("IMCRA");
 
 	useEffect(() => {
 		let cancelled = false;
@@ -54,6 +62,15 @@ export const DistributionMap = ({
 		};
 	}, [maxZoom]);
 
+	useEffect(() => {
+		if (!map || !ibra || !imcra) return;
+		const layers = [ibra, imcra].map((regions) =>
+			addRegionLayer(map.L, map.map, regions, REGION_STYLES.profile)
+		);
+		return () => {
+			layers.forEach((layer) => layer.remove());
+		};
+	}, [map, ibra, imcra]);
 	useEffect(() => {
 		if (!map || !features || features.features.length === 0) return;
 		const layer = map.L.geoJSON(features, {
