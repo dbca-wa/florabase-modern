@@ -1,9 +1,8 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import type { MapPoint, Specimen } from "@/shared/types";
-import { names } from "../fixtures/names";
-import { specimenRecords } from "../fixtures/specimens";
-import type { SpecimenRecord } from "../fixtures/types";
+import { names, specimenRecords, type SpecimenRecord } from "../fixtures";
+
 import {
 	invalidPage,
 	notFound,

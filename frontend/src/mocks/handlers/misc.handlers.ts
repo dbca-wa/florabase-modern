@@ -12,8 +12,7 @@ import {
 	changePasswordSchema,
 } from "@/features/account/schemas";
 import { pendingTaskSchema } from "@/features/admin/schemas";
-import { curatedKeys } from "../fixtures/keys";
-import { mockUsers } from "../fixtures/users";
+import { curatedKeys, mockUsers } from "../fixtures";
 import type { AccountUser, Role } from "@/shared/types";
 import {
 	notFound,

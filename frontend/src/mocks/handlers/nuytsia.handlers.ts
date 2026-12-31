@@ -12,7 +12,7 @@ import {
 	nuytsiaIssues,
 	nuytsiaArticles,
 	nuytsiaAuthors,
-} from "../fixtures/nuytsia";
+} from "../fixtures";
 import {
 	invalidPage,
 	notFound,

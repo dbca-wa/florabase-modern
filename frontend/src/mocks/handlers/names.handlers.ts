@@ -13,16 +13,16 @@ import type {
 	TaxonProfile,
 	XRef,
 } from "@/shared/types";
-import { names } from "../fixtures/names";
 import {
 	descriptions,
 	distributions,
 	keys,
+	names,
 	photos,
+	specimenRecords,
 	weedNotes,
 	xrefRows,
-} from "../fixtures/profiles";
-import { specimenRecords } from "../fixtures/specimens";
+} from "../fixtures";
 import {
 	detailError,
 	invalidPage,

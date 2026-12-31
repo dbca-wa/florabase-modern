@@ -1,8 +1,11 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
-import { floraStatistics } from "../fixtures/flora";
-import { inFocusPosts, inFocusTags } from "../fixtures/in-focus";
-import { statisticsYears } from "../fixtures/statistics";
+import {
+	floraStatistics,
+	inFocusPosts,
+	inFocusTags,
+	statisticsYears,
+} from "../fixtures";
 import { notFound, paginate, readPageParams } from "../helpers";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;

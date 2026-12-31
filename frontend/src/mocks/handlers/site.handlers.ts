@@ -1,6 +1,6 @@
 import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
-import { SITE_METRICS, activeNotices } from "../fixtures/site";
+import { SITE_METRICS, activeNotices } from "../fixtures";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
 

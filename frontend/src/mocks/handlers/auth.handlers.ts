@@ -2,7 +2,7 @@ import { http, HttpResponse } from "msw";
 import { API_CONFIG, ENDPOINTS } from "@/shared/services/api";
 import type { AccountUser, LoginRequest } from "@/shared/types";
 import { signUpSchema } from "@/features/auth/schemas";
-import { mockUsers } from "../fixtures/users";
+import { mockUsers } from "../fixtures";
 import { notFound, validationErrors } from "../helpers";
 
 const url = (path: string) => `${API_CONFIG.BASE_URL}${path}`;
