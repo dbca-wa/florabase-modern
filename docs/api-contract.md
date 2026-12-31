@@ -149,11 +149,12 @@ All account endpoints need one of `user`, `specimen_basic` or `specimen`.
   "name": "Name", "description": "Description|null",
   "distribution": "Distribution[]", "specimen_count": 0,
   "breadcrumbs": "Name[] (highest rank first)", "photos": "ProfilePhoto[]",
-  "keys": "ProfileKey[]", "cross_references": "XRef[]", "weed_note": "HTML string|null"
+  "keys": "ProfileKey[]", "cross_references": "XRef[]", "weed_note": "HTML string|null",
+  "weed_note_compiler": "string|null", "weed_note_modified_on": "YYYY-MM-DD|null"
 }
 ```
 
-`Description`: `name_id`, `perennation`, `life_form`, `comments`, `phenology_full`, `references` (may contain HTML), `habit`, `habitat`, `height`, `flower_colour`, `phenology`, `soil_type`, `body`, `updated_by`, `updated_on`. Each is a string or null. `updated_by` and `updated_on` credit who last compiled the short description.
+`Description`: `name_id`, `perennation`, `life_form`, `comments`, `phenology_full`, `references` (may contain HTML), `habit`, `habitat`, `height`, `flower_colour`, `phenology`, `soil_type`, `body`, `updated_by`, `updated_on`, `compiler`, `modified_on`. Each is a string or null. `updated_by` and `updated_on` credit who last compiled the short description. `compiler` and `modified_on` (ISO date) credit the scientific description (`body`) and are shown in its footer. `weed_note_compiler` and `weed_note_modified_on` do the same for the management note and are null when `weed_note` is null.
 
 `breadcrumbs` holds every ancestor from kingdom down to the name's parent (kingdom, division, class, order, family, genus and any species above an infraspecific name), in census tree order, excluding the name itself.
 `Distribution`: `{name_id, area_code, area_name, layer_code, entry_count}`.

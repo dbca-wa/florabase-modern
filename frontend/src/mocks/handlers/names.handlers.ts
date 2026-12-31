@@ -21,6 +21,7 @@ import {
 	photos,
 	specimenRecords,
 	weedNotes,
+	compilerFor,
 	xrefRows,
 } from "../fixtures";
 import {
@@ -234,11 +235,17 @@ const crossReferencesFor = (id: number): XRef[] =>
 			];
 		});
 
-// The sample leaves out who compiled each description, so every description
-// is credited to the same made-up compiler.
+// The sample leaves out who compiled each description, so the short
+// description is credited to one made-up compiler and the scientific
+// description to an invented compiler chosen by name id.
 const describedBy = (description: Description | undefined) =>
 	description
-		? { ...description, updated_by: "Jed Taplow", updated_on: "2001-03-15" }
+		? {
+				...description,
+				updated_by: "Jed Taplow",
+				updated_on: "2001-03-15",
+				...compilerFor(description.name_id),
+			}
 		: null;
 
 export const namesHandlers = [
@@ -350,6 +357,7 @@ export const namesHandlers = [
 		const id = Number(params.id);
 		const name = nameById.get(id);
 		if (!name) return notFound("Name");
+		const weedNote = weedNotes.find((n) => n.name_id === id);
 		const profile: TaxonProfile = {
 			name,
 			description: describedBy(descriptions.find((d) => d.name_id === id)),
@@ -359,7 +367,9 @@ export const namesHandlers = [
 			photos: photos.filter((p) => p.name_id === id),
 			keys: keys.filter((k) => k.name_id === id),
 			cross_references: crossReferencesFor(id),
-			weed_note: weedNotes.find((n) => n.name_id === id)?.content ?? null,
+			weed_note: weedNote?.content ?? null,
+			weed_note_compiler: weedNote ? compilerFor(id).compiler : null,
+			weed_note_modified_on: weedNote ? compilerFor(id).modified_on : null,
 		};
 		return HttpResponse.json(profile);
 	}),

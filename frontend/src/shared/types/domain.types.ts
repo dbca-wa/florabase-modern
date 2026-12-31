@@ -137,6 +137,10 @@ export interface Description {
 	updated_by?: string | null;
 	/** When the short description was last updated (ISO date). */
 	updated_on?: string | null;
+	/** Who compiled the scientific description, shown under it. */
+	compiler?: string | null;
+	/** When the scientific description was last modified (ISO date). */
+	modified_on?: string | null;
 }
 
 /** A distribution statement entry, tied to an area/layer code. */

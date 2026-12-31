@@ -185,6 +185,10 @@ export interface TaxonProfile {
 	cross_references: XRef[];
 	/** Weed note HTML, for names covered by the weed project. */
 	weed_note: string | null;
+	/** Who compiled the weed note. Null when the note is absent. */
+	weed_note_compiler: string | null;
+	/** When the weed note was last modified (ISO date). */
+	weed_note_modified_on: string | null;
 }
 
 export type NameListResponse = Paginated<Name>;

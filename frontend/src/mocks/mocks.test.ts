@@ -13,6 +13,7 @@ import type {
 	TaxonProfile,
 } from "@/shared/types";
 import { specimenRecords } from "./fixtures/specimens";
+import { weedNotes } from "./fixtures/profiles";
 import { setMockUser } from "./handlers";
 
 const searchNames = (params: Record<string, string | number>) =>
@@ -168,6 +169,19 @@ describe("mock API", () => {
 			expect(lga.map((d) => d.area_code)).toContain("ALBANY, CITY OF");
 		});
 
+		it("credits the scientific description and management note", async () => {
+			const described = await apiClient.get<TaxonProfile>(
+				ENDPOINTS.NAMES.PROFILE(85)
+			);
+			expect(described.description?.compiler).toBeTruthy();
+			expect(described.description?.modified_on).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+			const noted = await apiClient.get<TaxonProfile>(
+				ENDPOINTS.NAMES.PROFILE(weedNotes[0].name_id)
+			);
+			expect(noted.weed_note_compiler).toBeTruthy();
+			expect(noted.weed_note_modified_on).toBeTruthy();
+			expect(described.weed_note_compiler).toBeNull();
+		});
 		it("returns cross-references for a name", async () => {
 			const result = await apiClient.get<NameCurrency>(
 				ENDPOINTS.NAMES.CURRENCY(85)

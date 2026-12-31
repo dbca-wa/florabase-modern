@@ -245,6 +245,13 @@ export const TaxonProfileView = ({
 				<div className="mt-8 mb-6">
 					<h2 className="mb-4">Scientific Description</h2>
 					<SafeHtml as="div" html={description.body} />
+					{description.compiler && (
+						<footer className="mt-1 text-right text-base text-[#6c757d]">
+							{description.compiler}
+							{description.modified_on &&
+								`, ${formatLongDate(new Date(description.modified_on))}`}
+						</footer>
+					)}
 				</div>
 			)}
 			{distributions.length > 0 && (
@@ -311,6 +318,14 @@ export const TaxonProfileView = ({
 						className="[&>p:last-of-type]:mb-0"
 					/>
 					<footer className="mt-1 text-right text-base text-[#6c757d]">
+						{profile.weed_note_compiler && (
+							<>
+								{profile.weed_note_compiler}
+								{profile.weed_note_modified_on &&
+									`, ${formatLongDate(new Date(profile.weed_note_modified_on))}`}
+								<br />
+							</>
+						)}
 						<Link to="/projects/swanweeds">
 							Project information and acknowledgements
 						</Link>
