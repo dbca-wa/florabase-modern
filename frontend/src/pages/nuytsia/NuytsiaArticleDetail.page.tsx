@@ -54,7 +54,10 @@ const NuytsiaArticleDetailPage = () => {
 						<SafeHtml inline html={detail.article.title_html} />
 						<br />
 						<small className="inline-block text-[0.666667em] leading-[1.3333] text-fb-secondary">
-							<ReferenceAuthors authors={detail.article.authors} />
+							<ReferenceAuthors
+								authors={detail.article.authors}
+								orcids={detail.article.author_orcids}
+							/>
 						</small>
 					</DisplayHeading>
 					{detail.article.abstract && (

@@ -243,6 +243,8 @@ export interface NuytsiaArticle {
 	title_html: string;
 	authors: string[];
 	author_ids: number[];
+	/** ORCID iD URL for each author, in the same order as `authors`; null when unknown. */
+	author_orcids: (string | null)[];
 	page_start: number | null;
 	page_end: number | null;
 	article_type: string | null;
@@ -264,6 +266,8 @@ export interface NuytsiaAuthor {
 	id: number;
 	name: string;
 	article_count: number;
+	/** ORCID iD URL, when the author has one. */
+	orcid?: string | null;
 }
 
 /** An "In Focus" (Plant of the Month) feature post. */

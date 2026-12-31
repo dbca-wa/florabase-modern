@@ -39,7 +39,10 @@ export const ArticleSummary = ({
 				<SafeHtml inline html={article.title_html} />
 			</Heading>
 			<p className="mb-2 p-0">
-				<ReferenceAuthors authors={article.authors} />
+				<ReferenceAuthors
+					authors={article.authors}
+					orcids={article.author_orcids}
+				/>
 				{article.authors.length > 0 && ", "}
 				<ShortReference article={article} />
 				{year && ` (${year})`}

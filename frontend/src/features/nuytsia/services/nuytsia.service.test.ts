@@ -37,6 +37,12 @@ describe("nuytsiaService", () => {
 		});
 	});
 
+	it("lists one ORCID entry per author on every article", () => {
+		for (const article of nuytsiaArticles) {
+			expect(article.author_orcids).toHaveLength(article.authors.length);
+		}
+		expect(nuytsiaAuthors.some((author) => author.orcid)).toBe(true);
+	});
 	it("returns a single article", async () => {
 		const target = nuytsiaArticles[0];
 		const detail = await nuytsiaService.getArticle(target.id);

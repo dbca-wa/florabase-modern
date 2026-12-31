@@ -246,7 +246,7 @@ Records without coordinates are omitted. Reserved: `GET /names/{id}/distribution
 `Volume`: `{id, number, year, title, published_date, is_completed, is_special, doi, cover_url, pdf_url}`.
 `cover_url` is the volume cover image and `pdf_url` the whole volume as one PDF; both are null when the volume has none (the original site has covers from volume 23 and one volume PDF). Both are media paths resolved against the media base URL.
 `Issue`: `{id, volume_id, volume, number, part, pages, published_date, doi}`. `part` is a label such as `2` or `1&2`, or null for a volume without parts.
-`Article`: `{id, issue_id, volume, part, title, title_html, authors, author_ids, page_start, page_end, article_type, abstract, published_date, doi, bhl_url, file_size, pdf_url, name_ids, received_date, accepted_date, corrigendum_id, corrigendum_reference_id}`. `corrigendum_id` is the corrigendum that amends the article; `corrigendum_reference_id` is the article a corrigendum amends.
+`Article`: `{id, issue_id, volume, part, title, title_html, authors, author_ids, author_orcids, page_start, page_end, article_type, abstract, published_date, doi, bhl_url, file_size, pdf_url, name_ids, received_date, accepted_date, corrigendum_id, corrigendum_reference_id}`. `corrigendum_id` is the corrigendum that amends the article; `corrigendum_reference_id` is the article a corrigendum amends. `author_orcids` holds one ORCID iD URL (or null) per entry of `authors`, in the same order; a linked icon follows the author name in references.
 `Author`: `{id, name, article_count}`.
 
 | Method and path | Response |
@@ -258,7 +258,7 @@ Records without coordinates are omitted. Reserved: `GET /names/{id}/distribution
 | `GET /nuytsia/volumes` | `Volume[]`, newest first. |
 | `GET /nuytsia/volumes/{id}` | `{volume, issues: [{issue, volume, articles}]}`, issues oldest first. `404` when the volume has no issues. |
 | `GET /nuytsia/articles/{id}` | `{article, issue, volume}`. |
-| `GET /nuytsia/authors` | `Author[]` ordered by name. |
+| `GET /nuytsia/authors` | `Author[]` ordered by name: `{id, name, article_count, orcid}` where `orcid` is an ORCID iD URL or null. |
 | `GET /nuytsia/search` | Paged `Article`, ordered by volume then id. Parameters: `search` (title or abstract), `title`, `abstract`, `author` (any author), `volume` (number), `part` (`1-2` is matched as `1&2`), `year` (prefix of `published_date`), `type` (`article_type`). Same term matching as name search. |
 | `GET /nuytsia/resources` | Reserved. |
 
